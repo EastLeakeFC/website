@@ -1,0 +1,12 @@
+# Mirrors clubsPlatform's website/public/_headers, minus the allowances this
+# site has no use for: there is no PostHog (so no p.touchlinehq.co.uk in
+# script-src/connect-src, and no inline-script hash) and no API to call.
+#
+# 'unsafe-inline' in style-src is required — Mantine injects inline styles.
+# img-src stays 'self' data:, so the crest must be served from this origin.
+/*
+  X-Frame-Options: DENY
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'

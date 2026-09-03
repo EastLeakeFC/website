@@ -1,0 +1,9 @@
+# Cloudflare Pages, direct upload — the deploy runs from GitHub Actions
+# (.github/workflows/deploy.yml), not from a Cloudflare Git integration.
+#
+# Deliberately minimal next to clubsPlatform's wrangler.toml: this site is
+# static, so there are no Pages Functions, no D1 bindings, no nodejs_compat
+# flag and no per-environment var blocks.
+name = "eastleakefc"
+compatibility_date = "2024-09-23"
+pages_build_output_dir = "dist"
