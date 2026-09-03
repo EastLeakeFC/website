@@ -59,11 +59,18 @@ The copy lives in `src/ComingSoon.tsx` and is a handful of plain strings.
 ## Deploying
 
 Cloudflare Pages is connected to this repository through its **Git integration**. It
-clones, builds and deploys `main` on every push, on its own:
+clones, builds and deploys `main` on every push, on its own.
 
-- Build command `npm run build`, output directory `dist`.
-- Node comes from `.nvmrc`. (Pages' build image defaults to Node 22 anyway, but the file
-  pins it.)
+**All build settings live in the Cloudflare dashboard**, under *Settings → Build*:
+
+| Setting | Value |
+| --- | --- |
+| Build command | `npm run build` |
+| Build output directory | `dist` |
+| Root directory | *(blank — the repo root)* |
+
+Node comes from `.nvmrc`. Pages' build image defaults to Node 22 anyway, but the file pins
+it; override with a `NODE_VERSION` build variable if that ever needs to change.
 
 **There are no Cloudflare credentials in this repository, and none are needed.** Cloudflare
 holds its own authorization for the repo, so there is no `CLOUDFLARE_API_TOKEN`, no account
@@ -72,12 +79,16 @@ ID, and no deploy workflow. `.github/workflows/test.yml` only type-checks, tests
 
 To point the club's domain at the site, use *Custom domains* on the Pages project.
 
-### wrangler.toml is the source of truth
+### Why there is no wrangler.toml
 
-Because `wrangler.toml` sets `pages_build_output_dir`, Cloudflare
-[treats that file as authoritative](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
-for the settings it declares — those fields can no longer be edited in the dashboard. Two
-consequences worth remembering:
+There was one, and it caused more trouble than it was worth. A Wrangler file that sets
+`pages_build_output_dir` becomes the
+[source of truth](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
+for the settings it declares, which locks the matching dashboard fields and makes the
+build fail if its `name` does not exactly match the Pages project — something Cloudflare
+[calls a top cause of build failures](https://developers.cloudflare.com/changelog/post/2025-02-20-builds-name-conflict/).
 
-- Its `name` must stay `eastleakefc`, matching the Pages project. A mismatch fails the build.
-- Change the build output directory here, not in the dashboard.
+That file earns its place when a project has Pages Functions or bindings to declare. This
+site is static — no Functions, no D1, no KV — so it had nothing to configure and only a
+failure mode to contribute. If Functions are ever added, reintroduce it then, and make sure
+`name` matches the Pages project exactly.
