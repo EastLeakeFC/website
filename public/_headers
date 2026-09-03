@@ -10,3 +10,26 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+
+# The site's address is https://eastleakefc.co.uk. Cloudflare also serves it on
+# the *.pages.dev hostname it assigns, and these two rules keep that copy out of
+# search results so the wrong address never becomes the one people find.
+#
+# This is belt and braces, NOT the block: noindex asks crawlers not to list a
+# page, it does not stop anyone reaching it. Access to pages.dev is turned off
+# in the Cloudflare dashboard, on the Pages project's custom domains settings.
+# These rules matter for the window before that toggle takes effect, and if it
+# is ever switched back on.
+#
+# Two rules because there are two shapes of pages.dev hostname: the project's
+# own, and the per-deployment previews under it. Previews should never be
+# indexed either. The `:project` placeholder is Cloudflare's documented form and
+# deliberately avoids hard-coding the Pages project name.
+#
+# Header rules merge rather than replace, so requests to pages.dev still get the
+# whole `/*` block above as well as this.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

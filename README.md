@@ -97,7 +97,23 @@ holds its own authorization for the repo, so there is no `CLOUDFLARE_API_TOKEN`,
 ID, and no deploy workflow. `.github/workflows/test.yml` only type-checks, tests and builds
 — it never deploys.
 
-To point the club's domain at the site, use *Custom domains* on the Pages project.
+### Reaching the site
+
+The public address is **https://eastleakefc.co.uk**, set up under *Custom domains* on the
+Pages project.
+
+Cloudflare also serves the same build on the `*.pages.dev` hostname it assigns. That copy is
+turned off with **Disable access to `pages.dev` subdomain**, in the Pages project's custom
+domain settings — that setting, not anything in this repository, is what makes it unreachable.
+
+`public/_headers` additionally marks the `pages.dev` hostnames `X-Robots-Tag: noindex`, which
+is belt and braces rather than a block: it keeps the wrong address out of search results in
+the window before that setting takes effect, and if it is ever switched back on. The rules are
+scoped by hostname, so `eastleakefc.co.uk` is unaffected and stays indexable.
+
+**Deliberately not a `robots.txt`.** That file is served from the same build output to every
+hostname, so a blanket `Disallow` in it would deindex the real site along with `pages.dev`. A
+host-scoped `X-Robots-Tag` is the only one of the two that can tell the addresses apart.
 
 ### Why there is no wrangler.toml
 
