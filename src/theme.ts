@@ -2,30 +2,42 @@ import { createTheme } from '@mantine/core';
 import type { MantineColorsTuple } from '@mantine/core';
 
 /**
- * Design tokens shared with the clubs platform.
+ * Design tokens taken from the East Leake Bantams crest.
  *
- * These values are copied verbatim from `website/src/theme.ts` in
- * touchlineHQ/clubsPlatform so this holding page and the club site it precedes
- * cannot drift apart on colour or type. When the real site lands, the platform's
- * own theme takes over and this file goes away.
+ * This file began as a verbatim copy of `website/src/theme.ts` in
+ * touchlineHQ/clubsPlatform, so the holding page and the club site it precedes
+ * could not drift apart on colour. It has since diverged on purpose: the site
+ * is themed on the Bantams crest rather than on the platform's palette.
  *
- * Not copied: `createClubTheme`, `clubCssVariablesResolver` and the
- * `utils/colorShades.ts` machinery behind them. Those derive a full Mantine
- * palette from whatever colour a club admin picks in the editor; one hard-coded
- * club has nothing to derive.
+ * Two differences from the platform, both measured off the crest artwork rather
+ * than guessed at:
+ *
+ *   - Orange is `#f37b01`, the crest's own, not the platform's `#f07820`.
+ *   - Dark surfaces are near-black, matching the crest's outline (`#050504` to
+ *     `#141414`). The platform uses a dark navy, `#1a2332`, which the crest has
+ *     nothing of.
+ *
+ * The neutral ramp is likewise neutral grey, not the platform's blue-tinted
+ * slate, so no text reads faintly blue against a neutral black ground.
+ *
+ * Still not copied from the platform: `createClubTheme`,
+ * `clubCssVariablesResolver` and the `utils/colorShades.ts` machinery. Those
+ * derive a palette from whatever colour a club admin picks in the editor; one
+ * hard-coded club has nothing to derive.
  */
 
+/** Anchored at index 5 = #f37b01, sampled from the crest. */
 const ORANGE_SHADES: MantineColorsTuple = [
-  '#fff4eb',
-  '#ffe8d2',
-  '#ffd0a8',
-  '#ffb578',
-  '#f89445',
-  '#f07820',
-  '#e96a1a',
-  '#c85510',
-  '#a8440d',
-  '#8a350b',
+  '#fff4e6',
+  '#ffe6cc',
+  '#ffcb99',
+  '#ffae61',
+  '#fb9433',
+  '#f37b01',
+  '#e57200',
+  '#c26000',
+  '#9e4e00',
+  '#7d3d00',
 ];
 
 const HEADING_FONT = '"Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif';
@@ -48,26 +60,26 @@ export const clubDesign = {
     body: BODY_FONT,
   },
   color: {
-    dark: '#1a2332',
-    dark2: '#273347',
-    dark3: '#2d3d52',
-    n1: '#f8fafc',
-    n2: '#f1f5f9',
-    n3: '#e2e8f0',
-    n4: '#cbd5e1',
-    n5: '#94a3b8',
-    n6: '#64748b',
-    n7: '#475569',
-    n8: '#334155',
-    n9: '#1e293b',
+    dark: '#0d0d0d',
+    dark2: '#181818',
+    dark3: '#242424',
+    n1: '#fafafa',
+    n2: '#f5f5f5',
+    n3: '#e5e5e5',
+    n4: '#d4d4d4',
+    n5: '#a3a3a3',
+    n6: '#737373',
+    n7: '#525252',
+    n8: '#404040',
+    n9: '#262626',
   },
   gradient: {
-    dark: 'linear-gradient(135deg, #1a2332 0%, #273347 100%)',
+    dark: 'linear-gradient(135deg, #0d0d0d 0%, #1f1f1f 100%)',
   },
   radius: {
     card: 14,
     pill: 9999,
   },
-  /** The platform's brand orange — ORANGE_SHADES[5]. */
-  accent: '#f07820',
+  /** The Bantams crest orange — ORANGE_SHADES[5]. */
+  accent: '#f37b01',
 } as const;

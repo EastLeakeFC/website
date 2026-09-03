@@ -1,0 +1,43 @@
+<!--
+  Neutral tab icon — deliberately neither club's crest.
+
+  The page carries the Bantams and Robins crests side by side as equals, so
+  promoting one of them to the favicon would pick a side. This is a plain
+  hexagon in the Bantams orange the site themes on, with no lettering: it reads
+  as a football badge at 16px without claiming to be either club's mark.
+
+  Serves as favicon, apple-touch-icon and Open Graph image (see index.html). If
+  a combined or club-wide mark ever exists, replace this file and all three
+  update together.
+-->
+<svg
+  xmlns="http://www.w3.org/2000/svg"
+  viewBox="0 0 240 280"
+  width="240"
+  height="280"
+  role="img"
+  aria-label="East Leake FC"
+>
+  <defs>
+    <linearGradient id="mark" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#f7902a" />
+      <stop offset="100%" stop-color="#e57200" />
+    </linearGradient>
+  </defs>
+
+  <path
+    d="M120 4 236 70 236 210 120 276 4 210 4 70 Z"
+    fill="url(#mark)"
+    stroke="#0d0d0d"
+    stroke-width="8"
+    stroke-linejoin="round"
+  />
+  <path
+    d="M120 46 200 92 200 188 120 234 40 188 40 92 Z"
+    fill="none"
+    stroke="#0d0d0d"
+    stroke-width="10"
+    stroke-linejoin="round"
+    opacity="0.55"
+  />
+</svg>

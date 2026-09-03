@@ -37,24 +37,44 @@ npm run build
 npx wrangler pages dev dist
 ```
 
-## Replacing the crest
+## Crests, links and copy
 
-`public/images/badge.svg` is a **placeholder** — a plain hexagonal `ELFC` monogram in
-the platform orange. Drop the club's official artwork in its place.
+All three live at the top of `src/ComingSoon.tsx`, as `CRESTS` and `TEAMS`, so they can
+be edited without reading the layout.
 
-Keeping the filename is the easy path: `index.html` points the favicon, the
-apple-touch-icon and the Open Graph image at it, and `src/ComingSoon.tsx` renders it.
-If you'd rather use a PNG or WebP, update `BADGE_SRC` in `src/ComingSoon.tsx` and the
-three `href`/`content` references in `index.html`.
+### The crests
+
+| File | Club | Notes |
+| --- | --- | --- |
+| `public/images/bantams.webp` | East Leake Bantams F.C. | 300×381, transparent surround |
+| `public/images/robins.png` | East Leake Robins Football Club | 270×268, transparent surround |
+
+They are shown side by side as equals. Because a hexagon and a circle of the same
+*height* do not read as the same size — a circle fills its box far more — they are
+matched on **width** instead: heights of 168 and 134 give 132px against 135px. If you
+swap either file, keep that width match rather than the heights, or one crest will
+visually dominate.
+
+`public/images/favicon.svg` is deliberately **neither crest** — a plain orange hexagon
+with no lettering, used for the favicon, apple-touch-icon and link preview. The page
+gives both clubs equal billing, so the tab icon picks neither. Replace it if a
+club-wide mark ever exists; all three references update together.
 
 Two constraints worth knowing:
 
-- The crest must be served from this origin. `public/_headers` sets
-  `img-src 'self' data:`, so a crest hotlinked from elsewhere will be blocked.
-- If the path is ever wrong, the page falls back to a football glyph rather than
-  showing a broken image.
+- Crests must be served from this origin. `public/_headers` sets `img-src 'self' data:`,
+  so artwork hotlinked from elsewhere will be blocked.
+- If a path is ever wrong that crest hides itself, and the page falls back to a football
+  glyph only if both fail — never a broken image.
 
-The copy lives in `src/ComingSoon.tsx` and is a handful of plain strings.
+### The team links
+
+Three teams, two crests: there is no Ladies artwork. That is why the links are a flat
+row of three rather than hung off the crests — every team gets identical treatment, so
+the Ladies are not visibly second-class for lacking a badge. Edit `TEAMS` to change
+them; the tests assert the exact URLs.
+
+The copy is a handful of plain strings in the same file.
 
 ## Deploying
 
