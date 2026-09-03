@@ -102,14 +102,28 @@ ID, and no deploy workflow. `.github/workflows/test.yml` only type-checks, tests
 The public address is **https://eastleakefc.co.uk**, set up under *Custom domains* on the
 Pages project.
 
-Cloudflare also serves the same build on the `*.pages.dev` hostname it assigns. That copy is
-turned off with **Disable access to `pages.dev` subdomain**, in the Pages project's custom
-domain settings — that setting, not anything in this repository, is what makes it unreachable.
+Cloudflare also serves the same build on the `*.pages.dev` hostname it assigns, and Pages
+offers **no dashboard setting to switch that hostname off**. So `functions/_middleware.ts`
+does it: a 301 from `<project>.pages.dev` to the custom domain, carrying the path and query
+across so existing links still land where they pointed.
 
-`public/_headers` additionally marks the `pages.dev` hostnames `X-Robots-Tag: noindex`, which
-is belt and braces rather than a block: it keeps the wrong address out of search results in
-the window before that setting takes effect, and if it is ever switched back on. The rules are
-scoped by hostname, so `eastleakefc.co.uk` is unaffected and stays indexable.
+Preview deployments are deliberately exempt. They sit one label deeper
+(`<version>.<project>.pages.dev`) and are protected with Access, so the middleware separates
+them by label count — three means production and gets redirected, four means a preview and is
+served as normal. `functions/_middleware.test.ts` pins that in both directions, because
+getting it wrong either way is silent.
+
+`public/_headers` additionally marks the `pages.dev` hostnames `X-Robots-Tag: noindex`. With
+the redirect in place that matters mainly for previews, which are served rather than
+redirected; on the production hostname it is a backstop should the middleware ever be removed.
+The rules are scoped by hostname, so `eastleakefc.co.uk` is unaffected and stays indexable.
+
+**Security headers survive the middleware.** Cloudflare warns that `_headers` does not apply
+to Pages Functions, but that covers responses a Function *generates* — not static assets
+served through `next()`. Verified with `wrangler pages dev`: with the middleware active, a
+request to the custom domain still returns the full CSP, HSTS, `X-Frame-Options` and
+`Referrer-Policy`. If this middleware ever starts building its own asset responses, those
+headers have to be attached by hand.
 
 **Deliberately not a `robots.txt`.** That file is served from the same build output to every
 hostname, so a blanket `Disallow` in it would deindex the real site along with `pages.dev`. A
