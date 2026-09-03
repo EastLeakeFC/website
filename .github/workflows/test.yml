@@ -1,0 +1,32 @@
+name: CI
+
+# Type-check, test and build only — this workflow never deploys.
+#
+# Cloudflare Pages is connected to this repository through its Git integration,
+# so Cloudflare clones, builds and deploys `main` on every push using its own
+# authorization. That means the repo holds no Cloudflare credentials and needs
+# none: there is deliberately no CLOUDFLARE_API_TOKEN or wrangler step here.
+#
+# What this catches is a break reaching Cloudflare at all — `npm run build` is
+# `tsc && vite build`, so it is the type-check as well as the bundle.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+
+      - run: npm ci
+
+      - run: npm test
+
+      - run: npm run build

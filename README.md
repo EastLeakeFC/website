@@ -58,18 +58,26 @@ The copy lives in `src/ComingSoon.tsx` and is a handful of plain strings.
 
 ## Deploying
 
-`.github/workflows/deploy.yml` builds and deploys on every push to `main`, and can be
-run by hand from the Actions tab.
+Cloudflare Pages is connected to this repository through its **Git integration**. It
+clones, builds and deploys `main` on every push, on its own:
 
-Before the first deploy:
+- Build command `npm run build`, output directory `dist`.
+- Node comes from `.nvmrc`. (Pages' build image defaults to Node 22 anyway, but the file
+  pins it.)
 
-1. **Create the Cloudflare Pages project.** Name it `eastleakefc`, as a *direct upload*
-   project — not a Git integration. The workflow uploads `dist/` itself; Cloudflare's
-   own build settings are never used.
-2. **Add two repository secrets** (Settings → Secrets and variables → Actions):
-   `CLOUDFLARE_API_TOKEN` (with the *Cloudflare Pages: Edit* permission) and
-   `CLOUDFLARE_ACCOUNT_ID`.
-3. **Make sure `main` exists.** This repository was empty before this branch, so
-   whichever branch was pushed first became the default. The workflow triggers on
-   `main`, so merge into `main` (or rename the branch) before expecting a deploy.
-4. Point the club's domain at the Pages project under *Custom domains*.
+**There are no Cloudflare credentials in this repository, and none are needed.** Cloudflare
+holds its own authorization for the repo, so there is no `CLOUDFLARE_API_TOKEN`, no account
+ID, and no deploy workflow. `.github/workflows/test.yml` only type-checks, tests and builds
+— it never deploys.
+
+To point the club's domain at the site, use *Custom domains* on the Pages project.
+
+### wrangler.toml is the source of truth
+
+Because `wrangler.toml` sets `pages_build_output_dir`, Cloudflare
+[treats that file as authoritative](https://developers.cloudflare.com/pages/functions/wrangler-configuration/)
+for the settings it declares — those fields can no longer be edited in the dashboard. Two
+consequences worth remembering:
+
+- Its `name` must stay `eastleakefc`, matching the Pages project. A mismatch fails the build.
+- Change the build output directory here, not in the dashboard.
