@@ -32,14 +32,49 @@ export function FixturesPage() {
   const [params, setParams] = useSearchParams();
   const raw = params.get(LINKS.slugs.section);
   const selected = isSectionId(raw) ? raw : LINKS.slugs.all;
+  const view = params.get(LINKS.slugs.view) === LINKS.slugs.results ? LINKS.slugs.results : LINKS.slugs.upcoming;
   const now = new Date();
   const source = selected === LINKS.slugs.all ? fixtures : fixturesFor(fixtures, selected);
+  const showingResults = view === LINKS.slugs.results;
+
+  function setQuery(patch: { section?: string; view?: string }) {
+    const next = new URLSearchParams(params);
+    if (patch.section !== undefined) {
+      if (patch.section === LINKS.slugs.all) next.delete(LINKS.slugs.section);
+      else next.set(LINKS.slugs.section, patch.section);
+    }
+    if (patch.view !== undefined) {
+      if (patch.view === LINKS.slugs.upcoming) next.delete(LINKS.slugs.view);
+      else next.set(LINKS.slugs.view, patch.view);
+    }
+    setParams(next);
+  }
 
   return (
     <div className="wrap page">
       <h1>{COPY.fixturesPage.title}</h1>
       <p className="lede">{COPY.fixturesPage.lede}</p>
       {policy ? <p className="unconfirmed">{policy}</p> : null}
+      <div className="filters" role="tablist" aria-label={COPY.fixturesPage.viewLabel}>
+        <button
+          type="button"
+          className="filter"
+          role="tab"
+          aria-selected={!showingResults}
+          onClick={() => setQuery({ view: LINKS.slugs.upcoming })}
+        >
+          {COPY.fixturesPage.upcoming}
+        </button>
+        <button
+          type="button"
+          className="filter"
+          role="tab"
+          aria-selected={showingResults}
+          onClick={() => setQuery({ view: LINKS.slugs.results })}
+        >
+          {COPY.fixturesPage.results}
+        </button>
+      </div>
       <div className="filters" role="group" aria-label={COPY.fixtures.filterLabel}>
         {FILTERS.map((filter) => (
           <button
@@ -47,31 +82,21 @@ export function FixturesPage() {
             type="button"
             className="filter"
             aria-pressed={selected === filter.id}
-            onClick={() => {
-              if (filter.id === LINKS.slugs.all) setParams({});
-              else setParams({ [LINKS.slugs.section]: filter.id });
-            }}
+            onClick={() => setQuery({ section: filter.id })}
           >
             {filter.label}
           </button>
         ))}
       </div>
 
-      <h2 className="block-title block-follow">{COPY.fixturesPage.upcoming}</h2>
-      <Board
-        status={status}
-        fixtures={thisWeekFixtures(source, now)}
-        showSection={selected === LINKS.slugs.all}
-        empty={COPY.fixturesPage.emptyUpcoming}
-      />
-
-      <h2 className="block-title block-follow">{COPY.fixturesPage.results}</h2>
-      <Board
-        status={status}
-        fixtures={recentResults(source, now)}
-        showSection={selected === LINKS.slugs.all}
-        empty={COPY.fixturesPage.emptyResults}
-      />
+      <div role="tabpanel">
+        <Board
+          status={status}
+          fixtures={showingResults ? recentResults(source, now) : thisWeekFixtures(source, now)}
+          showSection={selected === LINKS.slugs.all}
+          empty={showingResults ? COPY.fixturesPage.emptyResults : COPY.fixturesPage.emptyUpcoming}
+        />
+      </div>
     </div>
   );
 }

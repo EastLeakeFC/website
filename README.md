@@ -44,9 +44,9 @@ and `links.json`. `src/content/site.ts` only reads those files.
 Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
 `functions/api/fixtures.ts` fetches
 `https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`. `npm run dev`
-proxies that same path. U11-and-below opposition, venues and scores stay
-redacted, because the feed already redacts them. The fixtures page shows seven
-days ahead and seven back, not the whole season.
+proxies that same path. U11 and below are left off the site. What remains is
+ordered youngest age group first. Upcoming and results are separate tabs. The
+fixtures page shows seven days ahead and seven back, not the whole season.
 
 `/club` lists the other public files and the committee in `committee` inside
 `src/content/links.json`. The Bantams matchday sheet is shown on Find us. A

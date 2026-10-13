@@ -504,7 +504,8 @@ button {
   font-size: 14px;
 }
 
-.filter[aria-pressed='true'] {
+.filter[aria-pressed='true'],
+.filter[aria-selected='true'] {
   background: var(--accent);
   border-color: var(--accent);
   color: var(--accent-ink);

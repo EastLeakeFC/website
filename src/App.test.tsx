@@ -11,6 +11,26 @@ const FEED: ClubFeed = {
   },
   fixtures: [
     {
+      id: 'u12',
+      date: '2026-10-17',
+      time: '14:30',
+      team: 'East Leake Bantams White U12',
+      home_away: 'home',
+      opponent: 'Keyworth United',
+      venue: 'EAST LEAKE PLAYING FIELDS',
+      division: 'U12 Saturday',
+    },
+    {
+      id: 'u15',
+      date: '2026-10-17',
+      time: '15:00',
+      team: 'East Leake Bantams Black U15',
+      home_away: 'away',
+      opponent: 'Cotgrave',
+      venue: 'COTGRAVE WELFARE',
+      division: 'U15 Saturday',
+    },
+    {
       id: 'u8',
       date: '2026-10-17',
       time: '10:00',
@@ -140,30 +160,39 @@ describe('public site', () => {
     }
   });
 
-  it('filters the card and keeps a redacted youth game redacted', async () => {
+  it('leaves U11 and below off the card, and keeps results on their own tab', async () => {
     renderAt('/fixtures?section=ladies');
     expect(screen.getByRole('button', { name: 'Ladies' })).toHaveAttribute('aria-pressed', 'true');
     expect(await screen.findByText('Ravenshead Reds')).toBeInTheDocument();
     expect(screen.queryByText('Ashland Rovers')).not.toBeInTheDocument();
+    expect(screen.queryByText('Stapleford Town FC Ladies')).not.toBeInTheDocument();
 
+    fireEvent.click(screen.getByRole('tab', { name: 'Results' }));
+    expect(await screen.findByText('Stapleford Town FC Ladies')).toBeInTheDocument();
+    expect(screen.queryByText('Ravenshead Reds')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('tab', { name: 'Upcoming' }));
     fireEvent.click(screen.getByRole('button', { name: 'All' }));
-    expect(await screen.findByText('Opponent not published')).toBeInTheDocument();
-    expect(screen.getByText('Played')).toBeInTheDocument();
+    expect(await screen.findByText('Keyworth United')).toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
+    expect(screen.queryByText('Opponent not published')).not.toBeInTheDocument();
+    expect(screen.queryByText('Bantams Black U11')).not.toBeInTheDocument();
   });
 
   it('can switch the filter', async () => {
     renderAt('/fixtures');
     fireEvent.click(screen.getByRole('button', { name: 'Bantams' }));
-    expect(await screen.findByText('Bantams Black U8')).toBeInTheDocument();
+    expect(await screen.findByText('Bantams White U12')).toBeInTheDocument();
     expect(screen.queryByText('Ravenshead Reds')).not.toBeInTheDocument();
   });
 
   it('gives a section its sides, not only a fixture list', async () => {
     renderAt('/teams/bantams');
-    expect(await screen.findByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Bantams Black U11' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Bantams White U12' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bantams Black U15' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Bantams Black U8' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Bantams Black U11' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'All Bantams matchdays' })).toHaveAttribute('href', '/fixtures?section=bantams');
   });
 

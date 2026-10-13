@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  ageGroup,
   fixturesFor,
   fixturesFromFeed,
   formatMatchDate,
@@ -23,6 +24,26 @@ const NOW = new Date(2026, 9, 13, 12, 0, 0);
 
 const FEED: ClubFeed = {
   fixtures: [
+    {
+      id: 'u12',
+      date: '2026-10-17',
+      time: '14:30',
+      team: 'East Leake Bantams White U12',
+      home_away: 'home',
+      opponent: 'Keyworth United',
+      venue: 'EAST LEAKE PLAYING FIELDS',
+      division: 'U12 Saturday',
+    },
+    {
+      id: 'u15',
+      date: '2026-10-17',
+      time: '15:00',
+      team: 'East Leake Bantams Black U15',
+      home_away: 'away',
+      opponent: 'Cotgrave',
+      venue: 'COTGRAVE WELFARE',
+      division: 'U15 Saturday',
+    },
     {
       id: 'u8',
       date: '2026-10-17',
@@ -107,16 +128,12 @@ describe('feed mapping', () => {
     expect(sectionForTeam('East Leake FC Robins Vets')).toBe('robins');
   });
 
-  it('drops the opponent and venue the feed redacted, and does not invent a score', () => {
-    const youth = CARD.find((fixture) => fixture.id === 'u8')!;
-    expect(youth.opponent).toBe(OPPONENT_WITHHELD);
-    expect(youth.venue).toBe('');
-    expect(youth.restricted).toBe(true);
-    expect(scoreLine(youth)).toBeNull();
-    const played = CARD.find((fixture) => fixture.id === 'u11-played')!;
-    expect(played.kind).toBe('participation');
-    expect(played.opponent).toBe(OPPONENT_WITHHELD);
-    expect(scoreLine(played)).toBeNull();
+  it('omits U11 and below instead of printing a redacted row', () => {
+    expect(CARD.map((fixture) => fixture.id)).not.toContain('u8');
+    expect(CARD.map((fixture) => fixture.id)).not.toContain('u11-played');
+    expect(CARD.some((fixture) => fixture.opponent === OPPONENT_WITHHELD)).toBe(false);
+    expect(ageGroup('East Leake FC U10 Bantams Girls Red')).toBe(10);
+    expect(ageGroup('East Leake Robins')).toBeNull();
   });
 
   it('keeps a real result, home goals first', () => {
@@ -130,7 +147,8 @@ describe('feed mapping', () => {
     const poster = nextPosterFixture(CARD, NOW);
     expect(poster?.id).toBe('robins');
     expect(upcomingFixtures(CARD, NOW).map((fixture) => fixture.id)).toEqual([
-      'u8',
+      'u12',
+      'u15',
       'robins',
       'reserves',
       'ladies-next',
@@ -181,17 +199,17 @@ describe('feed mapping', () => {
     const all = [...CARD, ...later];
     expect(thisWeekFixtures(all, NOW).map((fixture) => fixture.id)).not.toContain('march');
     expect(thisWeekFixtures(all, NOW).map((fixture) => fixture.id)).toContain('robins');
-    expect(recentResults(all, NOW).map((fixture) => fixture.id)).toEqual(['ladies-result', 'u11-played']);
+    expect(recentResults(all, NOW).map((fixture) => fixture.id)).toEqual(['ladies-result']);
     expect(nextPosterFixture(all, NOW)?.id).toBe('robins');
   });
 
-  it('lists each side once, first team before the rest', () => {
+  it('lists each side once, youngest age group first', () => {
     const sides = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
     expect(sides.map((side) => side.team)).toEqual([
-      'East Leake Bantams Black U11',
-      'East Leake Bantams Black U8',
+      'East Leake Bantams White U12',
+      'East Leake Bantams Black U15',
     ]);
-    expect(sides[1]?.next?.id).toBe('u8');
+    expect(sides[0]?.next?.id).toBe('u12');
     expect(sides[0]?.latest).toBeUndefined();
   });
 });

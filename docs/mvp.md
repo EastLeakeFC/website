@@ -26,8 +26,9 @@ an explicit reason, not a quiet addition.
 - No database. The fixture card is read from the existing Full-Time feed
   (`fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`) through
   `/api/fixtures`. It is not typed in by hand, and it is not stored here.
-- U11 and below stay redacted the way the feed already redacts them. This site
-  does not fill an opponent, a venue or a score back in.
+- U11 and below are left off the site. The feed may still carry them, redacted.
+  This site does not list the match, and it does not fill an opponent, a venue
+  or a score back in.
 - The fixtures page shows seven days ahead and seven days back. It is not the
   season. A team page may still name that side’s next match if it falls later.
   Full-Time keeps the rest.

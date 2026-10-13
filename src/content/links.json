@@ -24,7 +24,10 @@
   },
   "slugs": {
     "all": "all",
-    "section": "section"
+    "section": "section",
+    "view": "view",
+    "upcoming": "upcoming",
+    "results": "results"
   },
   "nav": [
     { "to": "/", "label": "Home", "end": true },

@@ -6,8 +6,8 @@ import { COPY, LINKS, SECTIONS, type SectionId } from './site';
  * CORS both forbid it — so the pages request `/api/fixtures`, and
  * `functions/api/fixtures.ts` fetches the feed.
  *
- * U11 and below are already redacted in the feed. This file does not put an
- * opponent, a venue or a score back.
+ * U11 and below are omitted. The FA rules for those ages are strict, so a
+ * redacted row is not shown as "opponent not published" either.
  */
 
 export const OPPONENT_WITHHELD = COPY.fixtures.opponentWithheld;
@@ -27,7 +27,7 @@ export interface Fixture {
   competition: string;
   homeGoals: number | null;
   awayGoals: number | null;
-  /** FA youth redaction. Opponent and venue must not be shown. */
+  /** FA youth redaction. These rows are dropped before the card is built. */
   restricted: boolean;
   kind: FixtureKind;
 }
@@ -68,6 +68,21 @@ export function sectionForTeam(team: string): SectionId {
   return fallback.id;
 }
 
+/** Youngest age group this site is allowed to publish. U11 and below are omitted. */
+export const YOUNGEST_PUBLISHED_AGE = 12;
+
+/** "Black U8" and "U10 Bantams" both count. No number means a senior side. */
+export function ageGroup(team: string): number | null {
+  const match = team.match(/\bU\s?(\d{1,2})\b/i);
+  return match ? Number(match[1]) : null;
+}
+
+function isOmittedYouth(row: FeedRow, kind: FixtureKind): boolean {
+  if (kind === 'participation' || row.publication_restricted === true) return true;
+  const age = ageGroup(row.team);
+  return age !== null && age < YOUNGEST_PUBLISHED_AGE;
+}
+
 function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
   const restricted = kind === 'participation' || row.publication_restricted === true;
   const goalsKnown = kind === 'result' && typeof row.home_score === 'number' && typeof row.away_score === 'number';
@@ -89,11 +104,16 @@ function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
 }
 
 export function fixturesFromFeed(feed: ClubFeed): Fixture[] {
-  return [
-    ...(feed.fixtures ?? []).map((row) => mapRow(row, 'fixture')),
-    ...(feed.results ?? []).map((row) => mapRow(row, 'result')),
-    ...(feed.participation ?? []).map((row) => mapRow(row, 'participation')),
-  ];
+  const rows: Fixture[] = [];
+  const take = (list: FeedRow[] | undefined, kind: FixtureKind) => {
+    for (const row of list ?? []) {
+      if (!isOmittedYouth(row, kind)) rows.push(mapRow(row, kind));
+    }
+  };
+  take(feed.fixtures, 'fixture');
+  take(feed.results, 'result');
+  take(feed.participation, 'participation');
+  return rows;
 }
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
@@ -121,15 +141,29 @@ export function scoreLine(fixture: Fixture): string | null {
   return `${fixture.homeGoals}–${fixture.awayGoals}`;
 }
 
-/** Same kick-off: the first team is the poster, a redacted youth game is not. */
+/** Same kick-off: the first team is the poster. */
 function posterRank(fixture: Fixture): number {
-  if (fixture.restricted) return 2;
   const poster = SECTIONS.find((section) => section.poster && section.leadTeam === fixture.team);
-  if (poster) return 0;
-  return 1;
+  return poster ? 0 : 1;
+}
+
+/** Youngest age group first. Sides with no age number follow the youth. */
+function byAge(a: Fixture, b: Fixture): number {
+  const ageA = ageGroup(a.team) ?? Number.POSITIVE_INFINITY;
+  const ageB = ageGroup(b.team) ?? Number.POSITIVE_INFINITY;
+  return (
+    ageA - ageB ||
+    shortTeam(a.team).localeCompare(shortTeam(b.team)) ||
+    a.time.localeCompare(b.time) ||
+    posterRank(a) - posterRank(b)
+  );
 }
 
 function byKickoff(a: Fixture, b: Fixture): number {
+  return a.date.localeCompare(b.date) || byAge(a, b);
+}
+
+function byTime(a: Fixture, b: Fixture): number {
   return a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || posterRank(a) - posterRank(b);
 }
 
@@ -139,7 +173,9 @@ export function upcomingFixtures(fixtures: readonly Fixture[], now: Date): Fixtu
 }
 
 export function resultFixtures(fixtures: readonly Fixture[]): Fixture[] {
-  return fixtures.filter((fixture) => fixture.kind !== 'fixture').sort((a, b) => byKickoff(b, a));
+  return fixtures
+    .filter((fixture) => fixture.kind !== 'fixture')
+    .sort((a, b) => b.date.localeCompare(a.date) || byAge(a, b));
 }
 
 /**
@@ -168,8 +204,10 @@ export function recentResults(fixtures: readonly Fixture[], now: Date): Fixture[
 
 /** Soonest fixture whose opponent the feed is allowed to name. */
 export function nextPosterFixture(fixtures: readonly Fixture[], now: Date): Fixture | undefined {
-  const upcoming = upcomingFixtures(fixtures, now);
-  return upcoming.find((fixture) => !fixture.restricted) ?? upcoming[0];
+  const today = localISODate(now);
+  return fixtures
+    .filter((fixture) => fixture.kind === 'fixture' && fixture.date >= today && !fixture.restricted)
+    .sort(byTime)[0];
 }
 
 export function latestResult(fixtures: readonly Fixture[]): Fixture | undefined {
@@ -222,6 +260,9 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
       return { team, next: nextPosterFixture(rows, now), latest: latestResult(rows) };
     })
     .sort((a, b) => {
+      const ageA = ageGroup(a.team) ?? Number.POSITIVE_INFINITY;
+      const ageB = ageGroup(b.team) ?? Number.POSITIVE_INFINITY;
+      if (ageA !== ageB) return ageA - ageB;
       const rank = Number(HEADLINE_TEAMS.has(b.team)) - Number(HEADLINE_TEAMS.has(a.team));
       return rank || shortTeam(a.team).localeCompare(shortTeam(b.team));
     });
