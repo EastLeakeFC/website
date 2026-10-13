@@ -50,10 +50,10 @@
   "committee": [
     { "name": "Shane Litchfield", "role": "Chairman", "email": "chair@eastleakefc.co.uk" },
     { "name": "Greg Tyler", "role": "Vice Chair", "email": "vice-chair@eastleakefc.co.uk" },
-    { "name": "Heather Gill", "role": "Secretary", "email": ["secretary@eastleakefc.co.uk", "info@eastleakefc.co.uk"] },
+    { "name": "Heather Gill", "role": "Secretary", "email": "secretary@eastleakefc.co.uk" },
     { "name": "Kelly James", "role": "Vice Secretary", "email": "vice-secretary@eastleakefc.co.uk" },
     { "name": "Ash Lovett", "role": "Treasurer", "email": "treasurer@eastleakefc.co.uk" },
-    { "name": "Kerrie Grayman Smith", "role": "Welfare Officer", "email": ["welfare-officer@eastleakefc.co.uk", "safeguarding@eastleakefc.co.uk"] },
+    { "name": "Kerrie Grayman Smith", "role": "Welfare Officer", "email": "welfare-officer@eastleakefc.co.uk" },
     { "name": "Dan Wilmott", "role": "Managers Rep, Bantams", "email": null },
     { "name": "Joe Marshall", "role": "Managers Rep, Adults", "email": null },
     { "name": "Luke O'Neill", "role": "Playing Fields Rep", "email": null },

@@ -19,6 +19,7 @@ describe('club content', () => {
       for (const email of emails) {
         expect(email).toMatch(new RegExp(`^[^\\s@]+@${LINKS.emailDomain.replace(/\./g, '\\.')}$`));
         expect(email).not.toMatch(/^admin@/);
+        expect(email).not.toMatch(/^(info|safeguarding)@/);
         expect(email).not.toMatch(/purelymail/);
       }
     }
