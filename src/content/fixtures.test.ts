@@ -8,6 +8,7 @@ import {
   nextPosterFixture,
   teamFixturesHidden,
   recentResults,
+  resultFixtures,
   scoreLine,
   thisWeekFixtures,
   sectionForTeam,
@@ -141,6 +142,56 @@ describe('feed mapping', () => {
     expect(teamFixturesHidden('East Leake Bantams White U12')).toBe(false);
   });
 
+  it('orders a day of results by kickoff, then youngest age', () => {
+    const results = resultFixtures(
+      fixturesFromFeed({
+        results: [
+          {
+            id: 'late-u12',
+            date: '2026-10-11',
+            time: '11:00',
+            team: 'East Leake Bantams White U12',
+            home_away: 'home',
+            opponent: 'Later Youth',
+            home_score: 1,
+            away_score: 0,
+          },
+          {
+            id: 'early-u15',
+            date: '2026-10-11',
+            time: '10:00',
+            team: 'East Leake Bantams Black U15',
+            home_away: 'home',
+            opponent: 'Early Older',
+            home_score: 2,
+            away_score: 1,
+          },
+          {
+            id: 'early-u13',
+            date: '2026-10-11',
+            time: '10:00',
+            team: 'East Leake Bantams Black U13',
+            home_away: 'away',
+            opponent: 'Early Younger',
+            home_score: 0,
+            away_score: 0,
+          },
+          {
+            id: 'early-u7',
+            date: '2026-10-11',
+            time: '10:00',
+            team: 'East Leake Bantams Black U7',
+            home_away: 'home',
+            opponent: 'Must Not Show',
+            home_score: 5,
+            away_score: 0,
+          },
+        ],
+      }),
+    );
+    expect(results.map((fixture) => fixture.id)).toEqual(['early-u13', 'early-u15', 'late-u12']);
+  });
+
   it('keeps a real result, home goals first', () => {
     const latest = latestResult(CARD);
     expect(latest?.id).toBe('ladies-result');
@@ -152,10 +203,10 @@ describe('feed mapping', () => {
     const poster = nextPosterFixture(CARD, NOW);
     expect(poster?.id).toBe('robins');
     expect(upcomingFixtures(CARD, NOW).map((fixture) => fixture.id)).toEqual([
-      'u12',
-      'u15',
       'robins',
       'reserves',
+      'u12',
+      'u15',
       'ladies-next',
     ]);
   });

@@ -45,8 +45,8 @@ Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
 `functions/api/fixtures.ts` fetches
 `https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`. `npm run dev`
 proxies that same path. U7 to U11 are listed on their section page. Their
-fixtures are not. What is published is ordered youngest age group first.
-Upcoming and results are separate tabs. The fixtures page shows seven days
+fixtures are not. A published matchday is ordered by kickoff, then youngest
+age group. Upcoming and results are separate tabs. The fixtures page shows seven days
 ahead and seven back, not the whole season.
 
 `/club` lists the other public files and the committee in `committee` inside

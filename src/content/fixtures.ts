@@ -140,20 +140,20 @@ function posterRank(fixture: Fixture): number {
   return poster ? 0 : 1;
 }
 
-/** Youngest age group first. Sides with no age number follow the youth. */
-function byAge(a: Fixture, b: Fixture): number {
+/** Within a day: kickoff first, then the youngest age group, then the side name. */
+function byTimeThenAge(a: Fixture, b: Fixture): number {
   const ageA = ageGroup(a.team) ?? Number.POSITIVE_INFINITY;
   const ageB = ageGroup(b.team) ?? Number.POSITIVE_INFINITY;
   return (
+    a.time.localeCompare(b.time) ||
     ageA - ageB ||
     shortTeam(a.team).localeCompare(shortTeam(b.team)) ||
-    a.time.localeCompare(b.time) ||
     posterRank(a) - posterRank(b)
   );
 }
 
 function byKickoff(a: Fixture, b: Fixture): number {
-  return a.date.localeCompare(b.date) || byAge(a, b);
+  return a.date.localeCompare(b.date) || byTimeThenAge(a, b);
 }
 
 function byTime(a: Fixture, b: Fixture): number {
@@ -174,7 +174,7 @@ export function upcomingFixtures(fixtures: readonly Fixture[], now: Date): Fixtu
 export function resultFixtures(fixtures: readonly Fixture[]): Fixture[] {
   return fixtures
     .filter((fixture) => fixture.kind !== 'fixture' && isPublished(fixture))
-    .sort((a, b) => b.date.localeCompare(a.date) || byAge(a, b));
+    .sort((a, b) => b.date.localeCompare(a.date) || byTimeThenAge(a, b));
 }
 
 /**
