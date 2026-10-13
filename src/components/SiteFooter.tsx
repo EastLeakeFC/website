@@ -11,6 +11,10 @@ export function SiteFooter() {
           {' · '}
           <Link to={LINKS.routes.privacy}>{COPY.chrome.footerPrivacy}</Link>
           {' · '}
+          <a href={LINKS.shopUrl} target="_blank" rel="noopener noreferrer">
+            {COPY.chrome.shop}
+          </a>
+          {' · '}
           {FEES_URL ? (
             <a href={FEES_URL} target="_blank" rel="noopener noreferrer">
               {COPY.chrome.footerFees}

@@ -9,6 +9,7 @@
     "homeLabel": "East Leake FC, home",
     "skip": "Skip to content",
     "payFees": "Pay fees",
+    "shop": "Shop",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "primaryNav": "Primary",
@@ -85,6 +86,7 @@
     "findUs": "Find us",
     "fixtures": "Fixtures",
     "fees": "Fees and registration",
+    "shop": "Shop",
     "openDoc": "Open {title}"
   },
   "join": {

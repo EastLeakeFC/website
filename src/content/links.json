@@ -6,6 +6,7 @@
   "feedUrl": "https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json",
   "fixturesApi": "/api/fixtures",
   "feesUrl": null,
+  "shopUrl": "https://www.clubwebshop.com/a-z/clubs/eastleakebantamsfc/",
   "fontsHref": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
   "fontsOrigin": "https://fonts.googleapis.com",
   "fontsStatic": "https://fonts.gstatic.com",

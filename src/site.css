@@ -790,9 +790,12 @@ address {
   }
 
   .doors,
-  .club-sections,
-  .club-next {
+  .club-sections {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .club-next {
+    grid-template-columns: repeat(4, 1fr);
   }
 
   .match-grid,

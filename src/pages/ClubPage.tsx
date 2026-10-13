@@ -79,6 +79,11 @@ export function ClubPage() {
           <Link to={fixturesPath()}>{COPY.club.fixtures}</Link>
         </li>
         <li>
+          <a href={LINKS.shopUrl} target="_blank" rel="noopener noreferrer">
+            {COPY.club.shop}
+          </a>
+        </li>
+        <li>
           {FEES_URL ? (
             <a href={FEES_URL} target="_blank" rel="noopener noreferrer">
               {COPY.club.fees}

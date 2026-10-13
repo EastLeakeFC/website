@@ -146,6 +146,17 @@ describe('public site', () => {
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
 
+  it('sends Shop out to the club webshop', () => {
+    renderAt('/');
+    const links = screen.getAllByRole('link', { name: 'Shop' });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', LINKS.shopUrl);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
   it('opens on the next named fixture and gives the three sections equal doors', async () => {
     renderAt('/');
 

@@ -5,6 +5,14 @@ import { IconMenu2, IconX } from '@tabler/icons-react';
 import { COPY, FEES_URL, LINKS, NAV, SECTIONS } from '../content/site';
 import { Crest } from './Crest';
 
+export function ShopLink({ className }: { className?: string }) {
+  return (
+    <a className={className} href={LINKS.shopUrl} target="_blank" rel="noopener noreferrer">
+      {COPY.chrome.shop}
+    </a>
+  );
+}
+
 export function FeesLink({ className }: { className?: string }) {
   if (FEES_URL) {
     return (
@@ -67,6 +75,7 @@ export function SiteHeader() {
               {item.label}
             </NavLink>
           ))}
+          <ShopLink className="nav-link" />
           <FeesLink className="fees-link" />
         </nav>
         <button
@@ -93,7 +102,8 @@ export function SiteHeader() {
                   {item.label}
                 </NavLink>
               ))}
-              <FeesLink className="fees-link" />
+              <ShopLink className="nav-link" />
+          <FeesLink className="fees-link" />
             </nav>,
             document.body,
           )
