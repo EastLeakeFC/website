@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { TrainingGroups } from '../components/TrainingGroups';
-import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, LINKS, SECTIONS, teamPath, TRAINING } from '../content/site';
+import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, LINKS, memberEmails, SECTIONS, teamPath, TRAINING } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 function initials(name: string): string {
@@ -56,7 +56,11 @@ export function ClubPage() {
                 </span>
                 <span className="committee-name">{member.name}</span>
               </span>
-              {member.email ? <a href={`mailto:${member.email}`}>{member.email}</a> : null}
+              {memberEmails(member).map((email) => (
+                <a key={email} href={`mailto:${email}`}>
+                  {email}
+                </a>
+              ))}
             </li>
           ))}
         </ul>

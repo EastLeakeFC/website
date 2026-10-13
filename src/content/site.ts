@@ -72,7 +72,12 @@ export const DOCUMENTS = linksJson.documents as readonly ClubDocument[];
 export interface CommitteeMember {
   name: string;
   role: string;
-  email: string | null;
+  email: string | readonly string[] | null;
+}
+
+export function memberEmails(member: CommitteeMember): readonly string[] {
+  if (member.email === null) return [];
+  return typeof member.email === 'string' ? [member.email] : member.email;
 }
 
 export const COMMITTEE = linksJson.committee as readonly CommitteeMember[];

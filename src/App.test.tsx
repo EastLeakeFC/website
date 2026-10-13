@@ -4,7 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
 import { fixturesFromFeed } from './content/fixtures';
 import { FEED_CACHE_KEY } from './content/FixturesProvider';
-import { COMMITTEE, FEES_URL, LINKS, SECTIONS } from './content/site';
+import { COMMITTEE, FEES_URL, LINKS, memberEmails, SECTIONS } from './content/site';
 import type { ClubFeed } from './content/fixtures';
 
 const FEED: ClubFeed = {
@@ -278,8 +278,8 @@ describe('public site', () => {
     }
     for (const member of COMMITTEE) {
       expect(screen.getAllByText(member.name).length).toBeGreaterThan(0);
-      if (member.email) {
-        expect(screen.getByRole('link', { name: member.email })).toHaveAttribute('href', `mailto:${member.email}`);
+      for (const email of memberEmails(member)) {
+        expect(screen.getByRole('link', { name: email })).toHaveAttribute('href', `mailto:${email}`);
       }
     }
     expect(screen.queryByText('Example Officer')).not.toBeInTheDocument();

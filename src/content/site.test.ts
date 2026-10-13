@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMMITTEE, DOCUMENTS, LINKS, PUBLIC_ORIGIN, SECTION_IDS, SECTIONS, TRAINING } from './site';
+import { COMMITTEE, DOCUMENTS, LINKS, memberEmails, PUBLIC_ORIGIN, SECTION_IDS, SECTIONS, TRAINING } from './site';
 
 describe('club content', () => {
   it('only links documents that are on the public host or this site', () => {
@@ -15,8 +15,11 @@ describe('club content', () => {
       expect(member.name.trim().length).toBeGreaterThan(1);
       expect(member.role.trim().length).toBeGreaterThan(1);
       expect(member.name).not.toMatch(/\d/);
-      if (member.email !== null) {
-        expect(member.email).toMatch(new RegExp(`^[^\\s@]+@${LINKS.emailDomain.replace(/\./g, '\\.')}$`));
+      const emails = memberEmails(member);
+      for (const email of emails) {
+        expect(email).toMatch(new RegExp(`^[^\\s@]+@${LINKS.emailDomain.replace(/\./g, '\\.')}$`));
+        expect(email).not.toMatch(/^admin@/);
+        expect(email).not.toMatch(/purelymail/);
       }
     }
   });

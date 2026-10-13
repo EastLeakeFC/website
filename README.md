@@ -56,8 +56,9 @@ does not answer, the browser shows the last card it loaded. It does not put
 an outage message on the page.
 
 `/club` lists the other public files and the 2026/27 committee. Phone numbers
-are not published. A committee email, when one is known, has to be
-`@eastleakefc.co.uk`. Scott Adams is the only officer with one on the page.
+are not published. A committee email has to be `@eastleakefc.co.uk`.
+`admin@` and the Purelymail address are not on the page. Managers’ reps,
+playing fields and football development have no mailbox yet.
 The Bantams matchday sheet is shown on Find us. Home games for all three
 sections are at Costock Road. Pay fees leaves the site for the current
 payments page. Do not link a public file that is not there.

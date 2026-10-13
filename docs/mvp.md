@@ -60,7 +60,7 @@ Nothing below is guessed in the UI.
 | 6 | A Ladies crest, or keep the wordmark | `crest: null` on the Ladies section | Someone commissioning artwork |
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
-| 9 | Committee @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Names and roles are the 2026/27 list. Phone numbers are not published. Only Scott Adams has a club email on the page so far |
+| 9 | Committee @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Role mailboxes are on the page. Managers’ reps, playing fields and football development have none. `admin@` and the Purelymail address are not published |
 | 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | `documents` in `src/content/links.json` | Whoever uploads the file. Do not link a path that 404s |
 
 **Pay fees** opens the current payments page on clubs.touchlinehq.co.uk. It is
@@ -71,7 +71,7 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 
 - [ ] Answer the open decisions above before this replaces the holding page on `main`.
 - [ ] Replace `feesUrl` with the club’s Team Fee Pay link when that is collecting. Until then it stays on the current payments page.
-- [ ] Add @eastleakefc.co.uk addresses for the committee. Do not add phone numbers, and do not invent an inbox.
+- [ ] Add a mailbox for any committee role that still has none, if the club wants one published. Do not add phone numbers, `admin@`, or the Purelymail address.
 - [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `documents`. The Bantams matchday sheet is already linked.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.
 - [ ] Drop a Ladies crest in `public/images/` and point the Ladies section at it, or record that the wordmark stays.

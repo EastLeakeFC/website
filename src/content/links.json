@@ -48,17 +48,17 @@
     }
   ],
   "committee": [
-    { "name": "Shane Litchfield", "role": "Chairman", "email": null },
-    { "name": "Greg Tyler", "role": "Vice Chair", "email": null },
-    { "name": "Heather Gill", "role": "Secretary", "email": null },
-    { "name": "Kelly James", "role": "Vice Secretary", "email": null },
-    { "name": "Ash Lovett", "role": "Treasurer", "email": null },
-    { "name": "Kerrie Grayman Smith", "role": "Welfare Officer", "email": null },
+    { "name": "Shane Litchfield", "role": "Chairman", "email": "chair@eastleakefc.co.uk" },
+    { "name": "Greg Tyler", "role": "Vice Chair", "email": "vice-chair@eastleakefc.co.uk" },
+    { "name": "Heather Gill", "role": "Secretary", "email": ["secretary@eastleakefc.co.uk", "info@eastleakefc.co.uk"] },
+    { "name": "Kelly James", "role": "Vice Secretary", "email": "vice-secretary@eastleakefc.co.uk" },
+    { "name": "Ash Lovett", "role": "Treasurer", "email": "treasurer@eastleakefc.co.uk" },
+    { "name": "Kerrie Grayman Smith", "role": "Welfare Officer", "email": ["welfare-officer@eastleakefc.co.uk", "safeguarding@eastleakefc.co.uk"] },
     { "name": "Dan Wilmott", "role": "Managers Rep, Bantams", "email": null },
     { "name": "Joe Marshall", "role": "Managers Rep, Adults", "email": null },
     { "name": "Luke O'Neill", "role": "Playing Fields Rep", "email": null },
     { "name": "Scott Adams", "role": "Social media and IT", "email": "digital@eastleakefc.co.uk" },
     { "name": "Joe Marshall and Luke O'Neill", "role": "Football Development", "email": null },
-    { "name": "Tom Simpson", "role": "Sponsorship and Funding", "email": null }
+    { "name": "Tom Simpson", "role": "Sponsorship and Funding", "email": "fundraising@eastleakefc.co.uk" }
   ]
 }
