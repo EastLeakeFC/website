@@ -12,13 +12,10 @@ export function ClubPage() {
       <h2 className="block-title block-follow">Documents</h2>
       <p className="lede">Files the club has published. This site links them. It does not store a second copy.</p>
       <div className="doc-list">
-        {DOCUMENTS.map((doc) => {
+        {DOCUMENTS.filter((doc) => !doc.image).map((doc) => {
           const external = doc.href.startsWith('http');
           return (
             <article key={doc.href} className="doc-card">
-              {doc.image ? (
-                <img src={doc.href} alt={`${doc.title}. ${doc.note}`} />
-              ) : null}
               <h3>{doc.title}</h3>
               <p>{doc.note}</p>
               <a href={doc.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>

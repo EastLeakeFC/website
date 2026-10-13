@@ -624,6 +624,14 @@ button {
   background: #fff;
 }
 
+.visit-sheet {
+  margin: 28px 0 0;
+}
+
+.visit-sheet figcaption {
+  margin: 0;
+}
+
 .doc-card a,
 .committee a {
   color: var(--ink);

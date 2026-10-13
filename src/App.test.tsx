@@ -167,13 +167,17 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: 'All Bantams matchdays' })).toHaveAttribute('href', '/fixtures?section=bantams');
   });
 
-  it('links the published matchday sheet and does not invent a committee', () => {
-    renderAt('/club');
+  it('shows the matchday sheet on Find us, not on the club page', () => {
+    const visit = renderAt('/visit');
+    expect(screen.getByRole('img', { name: /pitches, parking and the pavilion/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Open Bantams matchday' })).toHaveAttribute(
       'href',
       'https://public.eastleakefc.co.uk/matchdays.jpeg',
     );
-    expect(screen.getByRole('img', { name: /pitches, parking and the pavilion/i })).toBeInTheDocument();
+    visit.unmount();
+
+    renderAt('/club');
+    expect(screen.queryByRole('img', { name: /pitches, parking and the pavilion/i })).not.toBeInTheDocument();
     if (COMMITTEE.length === 0) {
       expect(screen.getByText(/not published on this page yet/)).toBeInTheDocument();
     }
