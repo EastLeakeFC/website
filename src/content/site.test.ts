@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMMITTEE, DOCUMENTS, PUBLIC_ORIGIN } from './site';
+import { COMMITTEE, DOCUMENTS, LINKS, PUBLIC_ORIGIN } from './site';
 
 describe('club content', () => {
   it('only links documents that are on the public host or this site', () => {
@@ -14,7 +14,7 @@ describe('club content', () => {
     for (const member of COMMITTEE) {
       expect(member.name.trim().length).toBeGreaterThan(1);
       expect(member.role.trim().length).toBeGreaterThan(1);
-      expect(member.email).toMatch(/^[^\s@]+@eastleakefc\.co\.uk$/);
+      expect(member.email).toMatch(new RegExp(`^[^\\s@]+@${LINKS.emailDomain.replace(/\./g, '\\.')}$`));
     }
   });
 });

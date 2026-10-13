@@ -1,16 +1,16 @@
-import { COMMITTEE, DOCUMENTS } from '../content/site';
+import { COMMITTEE, COPY, DOCUMENTS, fill } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 export function ClubPage() {
-  usePageTitle('The club');
+  usePageTitle(COPY.club.title);
 
   return (
     <div className="wrap page">
-      <h1>The club</h1>
-      <p className="lede">Public documents, and the people who run East Leake FC.</p>
+      <h1>{COPY.club.title}</h1>
+      <p className="lede">{COPY.club.lede}</p>
 
-      <h2 className="block-title block-follow">Documents</h2>
-      <p className="lede">Files the club has published. This site links them. It does not store a second copy.</p>
+      <h2 className="block-title block-follow">{COPY.club.documentsTitle}</h2>
+      <p className="lede">{COPY.club.documentsLede}</p>
       <div className="doc-list">
         {DOCUMENTS.filter((doc) => !doc.image).map((doc) => {
           const external = doc.href.startsWith('http');
@@ -19,18 +19,16 @@ export function ClubPage() {
               <h3>{doc.title}</h3>
               <p>{doc.note}</p>
               <a href={doc.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                {external ? `Open ${doc.title}` : doc.title}
+                {external ? fill(COPY.club.openDoc, { title: doc.title }) : doc.title}
               </a>
             </article>
           );
         })}
       </div>
 
-      <h2 className="block-title block-follow">Committee</h2>
+      <h2 className="block-title block-follow">{COPY.club.committeeTitle}</h2>
       {COMMITTEE.length === 0 ? (
-        <p className="lede">
-          Club officers use @eastleakefc.co.uk addresses. The names are not published on this page yet.
-        </p>
+        <p className="lede">{COPY.club.committeeEmpty}</p>
       ) : (
         <ul className="committee">
           {COMMITTEE.map((member) => (

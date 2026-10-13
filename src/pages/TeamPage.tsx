@@ -3,7 +3,7 @@ import { Crest } from '../components/Crest';
 import { MatchCard } from '../components/MatchCard';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, formatMatchDate, nextPosterFixture, scoreLine, shortTeam, sidesFor } from '../content/fixtures';
-import { isSectionId, sectionById, type SectionId } from '../content/site';
+import { COPY, fill, fixturesPath, isSectionId, sectionById, type SectionId } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -38,26 +38,26 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       <dl className="facts">
         {section.league ? (
           <div>
-            <dt>League</dt>
+            <dt>{COPY.team.league}</dt>
             <dd>{section.league}</dd>
           </div>
         ) : null}
         {section.ground ? (
           <div>
-            <dt>Ground</dt>
+            <dt>{COPY.team.ground}</dt>
             <dd>{section.ground}</dd>
           </div>
         ) : null}
         {section.email ? (
           <div>
-            <dt>Email</dt>
+            <dt>{COPY.team.email}</dt>
             <dd>
               <a href={`mailto:${section.email}`}>{section.email}</a>
             </dd>
           </div>
         ) : null}
         <div>
-          <dt>Facebook</dt>
+          <dt>{COPY.team.facebook}</dt>
           <dd>
             <a href={section.facebook.href} target="_blank" rel="noopener noreferrer">
               {section.facebook.label}
@@ -66,13 +66,13 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
         </div>
       </dl>
 
-      <h2 className="block-title block-follow">Next</h2>
-      {status === 'loading' ? <p className="empty">Loading fixtures…</p> : null}
-      {status === 'error' ? <p className="empty">Fixtures could not be loaded.</p> : null}
+      <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
+      {status === 'loading' ? <p className="empty">{COPY.fixtures.loading}</p> : null}
+      {status === 'error' ? <p className="empty">{COPY.fixtures.error}</p> : null}
       {status === 'ready' && next ? <MatchCard fixture={next} showSection={false} /> : null}
-      {status === 'ready' && !next ? <p className="empty">Nothing listed here yet.</p> : null}
+      {status === 'ready' && !next ? <p className="empty">{COPY.team.nothingYet}</p> : null}
 
-      <h2 className="block-title block-follow">Sides</h2>
+      <h2 className="block-title block-follow">{COPY.team.sidesTitle}</h2>
       {status === 'ready' && sides.length > 0 ? (
         <ul className="side-grid">
           {sides.map((side) => {
@@ -83,25 +83,27 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
                 <h3>{shortTeam(side.team)}</h3>
                 {side.next ? (
                   <p>
-                    Next · {formatMatchDate(side.next.date)} · {side.next.time} · {side.next.at === 'home' ? 'Home' : 'Away'}
+                    {fill(COPY.team.nextLine, {
+                      date: formatMatchDate(side.next.date),
+                      time: side.next.time,
+                      where: side.next.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away,
+                    })}
                   </p>
                 ) : (
-                  <p>No upcoming fixture in the feed.</p>
+                  <p>{COPY.team.noUpcoming}</p>
                 )}
                 {last && score ? (
-                  <p>
-                    Last · {score} against {shortTeam(last.opponent)}
-                  </p>
+                  <p>{fill(COPY.team.lastLine, { score, opponent: shortTeam(last.opponent) })}</p>
                 ) : null}
               </li>
             );
           })}
         </ul>
       ) : null}
-      {status === 'ready' && sides.length === 0 ? <p className="empty">No sides in the feed yet.</p> : null}
+      {status === 'ready' && sides.length === 0 ? <p className="empty">{COPY.team.noSides}</p> : null}
 
       <p className="link-row">
-        <Link to={`/fixtures?section=${section.id}`}>All {section.name} matchdays</Link>
+        <Link to={fixturesPath(section.id)}>{fill(COPY.team.allMatchdays, { name: section.name })}</Link>
       </p>
     </div>
   );

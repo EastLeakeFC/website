@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
 import { fixturesFromFeed, type ClubFeed, type Fixture } from './fixtures';
+import { LINKS } from './site';
 
 export type FeedStatus = 'loading' | 'ready' | 'error';
 
@@ -18,7 +19,7 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     let cancelled = false;
-    fetch('/api/fixtures')
+    fetch(LINKS.fixturesApi)
       .then((response) => {
         if (!response.ok) throw new Error(String(response.status));
         return response.json() as Promise<ClubFeed>;

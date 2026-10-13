@@ -1,10 +1,11 @@
+import { COPY } from '../content/site';
 import { formatMatchDate, groupByDate, type Fixture } from '../content/fixtures';
 import { MatchCard } from './MatchCard';
 
 export function MatchdayBoard({
   fixtures,
   showSection,
-  empty = 'Nothing listed here yet.',
+  empty = COPY.fixtures.nothingYet,
 }: {
   fixtures: readonly Fixture[];
   showSection: boolean;

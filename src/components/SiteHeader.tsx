@@ -2,20 +2,20 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconMenu2, IconX } from '@tabler/icons-react';
-import { FEES_URL, NAV, SECTIONS } from '../content/site';
+import { COPY, FEES_URL, LINKS, NAV, SECTIONS } from '../content/site';
 import { Crest } from './Crest';
 
 export function FeesLink({ className }: { className?: string }) {
   if (FEES_URL) {
     return (
       <a className={className} href={FEES_URL} target="_blank" rel="noopener noreferrer">
-        Pay fees
+        {COPY.chrome.payFees}
       </a>
     );
   }
   return (
-    <Link className={className} to="/join">
-      Pay fees
+    <Link className={className} to={LINKS.routes.join}>
+      {COPY.chrome.payFees}
     </Link>
   );
 }
@@ -47,16 +47,16 @@ export function SiteHeader() {
   return (
     <header className="site-header">
       <a className="skip" href="#content">
-        Skip to content
+        {COPY.chrome.skip}
       </a>
       <div className="wrap bar">
-        <Link className="brand" to="/" aria-label="East Leake FC, home">
+        <Link className="brand" to={LINKS.routes.home} aria-label={COPY.chrome.homeLabel}>
           {crests.map((crest) => (
             <Crest key={crest.src} crest={crest} variant="brand" />
           ))}
-          <span className="brand-name">East Leake FC</span>
+          <span className="brand-name">{COPY.chrome.brand}</span>
         </Link>
-        <nav className="desktop-nav" aria-label="Primary">
+        <nav className="desktop-nav" aria-label={COPY.chrome.primaryNav}>
           {NAV.map((item) => (
             <NavLink
               key={item.to}
@@ -77,12 +77,12 @@ export function SiteHeader() {
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <IconX size={22} /> : <IconMenu2 size={22} />}
-          <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
+          <span className="visually-hidden">{open ? COPY.chrome.closeMenu : COPY.chrome.openMenu}</span>
         </button>
       </div>
       {open
         ? createPortal(
-            <nav id="site-menu" className="mobile-nav" aria-label="Menu">
+            <nav id="site-menu" className="mobile-nav" aria-label={COPY.chrome.menuNav}>
               {NAV.map((item) => (
                 <NavLink
                   key={item.to}

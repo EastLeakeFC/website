@@ -1,14 +1,15 @@
 import { Link } from 'react-router-dom';
+import { COPY, LINKS } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 export function NotFoundPage() {
-  usePageTitle('Page not found');
+  usePageTitle(COPY.notFound.title);
   return (
     <div className="wrap page prose">
-      <h1>Page not found</h1>
-      <p>That page is not on this site.</p>
+      <h1>{COPY.notFound.title}</h1>
+      <p>{COPY.notFound.body}</p>
       <p>
-        <Link to="/">Back to the club</Link>
+        <Link to={LINKS.routes.home}>{COPY.notFound.back}</Link>
       </p>
     </div>
   );

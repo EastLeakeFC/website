@@ -1,22 +1,22 @@
 import { Link } from 'react-router-dom';
-import { FEES_URL } from '../content/site';
+import { COPY, FEES_URL, LINKS } from '../content/site';
 
 export function SiteFooter() {
   return (
     <footer className="site-footer">
       <div className="wrap">
-        <span>East Leake, Nottinghamshire</span>
+        <span>{COPY.chrome.footerPlace}</span>
         <span>
-          <Link to="/club">Club</Link>
+          <Link to={LINKS.routes.club}>{COPY.chrome.footerClub}</Link>
           {' · '}
-          <Link to="/privacy">Privacy</Link>
+          <Link to={LINKS.routes.privacy}>{COPY.chrome.footerPrivacy}</Link>
           {' · '}
           {FEES_URL ? (
             <a href={FEES_URL} target="_blank" rel="noopener noreferrer">
-              Fees and registration
+              {COPY.chrome.footerFees}
             </a>
           ) : (
-            <Link to="/join">Fees and registration</Link>
+            <Link to={LINKS.routes.join}>{COPY.chrome.footerFees}</Link>
           )}
         </span>
       </div>

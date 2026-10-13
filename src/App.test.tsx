@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
-import { COMMITTEE, FEES_URL, SECTIONS } from './content/site';
+import { COMMITTEE, FEES_URL, LINKS, SECTIONS } from './content/site';
 import type { ClubFeed } from './content/fixtures';
 
 const FEED: ClubFeed = {
@@ -82,7 +82,7 @@ describe('public site', () => {
     vi.stubGlobal(
       'fetch',
       vi.fn(async (url: string) => {
-        if (url !== '/api/fixtures') throw new Error(url);
+        if (url !== LINKS.fixturesApi) throw new Error(url);
         return { ok: true, json: async () => FEED };
       }),
     );

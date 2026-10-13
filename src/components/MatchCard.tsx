@@ -1,10 +1,10 @@
-import { sectionById } from '../content/site';
+import { COPY, sectionById } from '../content/site';
 import { scoreLine, shortTeam, tidyPlace, tie, type Fixture } from '../content/fixtures';
 
 export function MatchCard({ fixture, showSection }: { fixture: Fixture; showSection: boolean }) {
   const sides = tie(fixture);
   const score = scoreLine(fixture);
-  const where = fixture.at === 'home' ? 'Home' : 'Away';
+  const where = fixture.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away;
   const section = showSection ? `${sectionById(fixture.sectionId).name} · ` : '';
 
   return (
@@ -19,7 +19,7 @@ export function MatchCard({ fixture, showSection }: { fixture: Fixture; showSect
       {fixture.kind === 'participation' ? (
         <div className="match-card-tie">
           <span>{shortTeam(fixture.team)}</span>
-          <span className="match-card-vs">Played</span>
+          <span className="match-card-vs">{COPY.fixtures.played}</span>
         </div>
       ) : (
         <div className="match-card-tie">
@@ -27,7 +27,7 @@ export function MatchCard({ fixture, showSection }: { fixture: Fixture; showSect
           {score ? (
             <span className="match-card-score">{score}</span>
           ) : (
-            <span className="match-card-vs">vs</span>
+            <span className="match-card-vs">{COPY.fixtures.versus}</span>
           )}
           <span>{shortTeam(sides.away)}</span>
         </div>

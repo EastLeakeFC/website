@@ -39,7 +39,8 @@ npx wrangler pages dev dist
 
 ## Crests and section facts
 
-Public copy, Facebook URLs and the crest references live in `src/content/site.ts`.
+Public copy, slugs and URLs live in `src/content/copy.json`, `sections.json`
+and `links.json`. `src/content/site.ts` only reads those files.
 Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
 `functions/api/fixtures.ts` fetches
 `https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`. `npm run dev`

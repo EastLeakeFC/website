@@ -1,0 +1,72 @@
+[
+  {
+    "id": "bantams",
+    "match": "bantams",
+    "name": "Bantams",
+    "tieName": "East Leake Bantams",
+    "kicker": "Youth",
+    "line": "Youth football at the club.",
+    "about": "East Leake’s youth section. Age groups are on the fixtures page, which is filled from the club’s Full-Time feed.",
+    "lead": false,
+    "leadTeam": null,
+    "poster": false,
+    "crest": {
+      "src": "/images/bantams.webp",
+      "alt": "East Leake Bantams F.C. crest",
+      "heroClass": "crest-bantams",
+      "brandClass": "brand-crest-bantams"
+    },
+    "facebook": {
+      "href": "https://www.facebook.com/eastleakebantamsfc",
+      "label": "Bantams on Facebook"
+    },
+    "email": null,
+    "league": null,
+    "ground": "Costock Road, East Leake"
+  },
+  {
+    "id": "ladies",
+    "match": "ladies",
+    "name": "Ladies",
+    "tieName": "East Leake Ladies",
+    "kicker": "Women’s",
+    "line": "Seniors Division 3.",
+    "about": "East Leake’s women’s section, in the Nottinghamshire Girls and Ladies League. There is no crest yet, so the name is used instead of a badge.",
+    "lead": true,
+    "leadTeam": "East Leake FC Ladies",
+    "poster": false,
+    "crest": null,
+    "facebook": {
+      "href": "https://www.facebook.com/groups/639543017812958",
+      "label": "Ladies on Facebook"
+    },
+    "email": null,
+    "league": "Nottinghamshire Girls and Ladies League, Seniors Division 3",
+    "ground": null
+  },
+  {
+    "id": "robins",
+    "match": "",
+    "name": "Robins",
+    "tieName": "East Leake Robins",
+    "kicker": "Men’s",
+    "line": "Nottinghamshire Senior League, Division One.",
+    "about": "The men’s first team. Reserves, vets and the older youth sides that the feed names as Robins are listed with them.",
+    "lead": true,
+    "leadTeam": "East Leake Robins",
+    "poster": true,
+    "crest": {
+      "src": "/images/robins.png",
+      "alt": "East Leake Robins Football Club crest",
+      "heroClass": "crest-robins",
+      "brandClass": "brand-crest-robins"
+    },
+    "facebook": {
+      "href": "https://www.facebook.com/p/East-Leake-Robins-Football-Club-61560046614439",
+      "label": "Robins on Facebook"
+    },
+    "email": "eastleakerobinsfc@gmail.com",
+    "league": "Nottinghamshire Senior League, Division One",
+    "ground": "Costock Road, East Leake"
+  }
+]

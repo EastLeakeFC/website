@@ -2,10 +2,13 @@ import { useSearchParams } from 'react-router-dom';
 import { MatchdayBoard } from '../components/MatchdayBoard';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, recentResults, thisWeekFixtures, type Fixture } from '../content/fixtures';
-import { isSectionId, SECTIONS } from '../content/site';
+import { COPY, fixturesPath, isSectionId, LINKS, SECTIONS } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
-const FILTERS = [{ id: 'all', label: 'All' }, ...SECTIONS.map((section) => ({ id: section.id, label: section.name }))];
+const FILTERS = [
+  { id: LINKS.slugs.all, label: COPY.fixtures.all },
+  ...SECTIONS.map((section) => ({ id: section.id, label: section.name })),
+];
 
 function Board({
   status,
@@ -18,26 +21,26 @@ function Board({
   showSection: boolean;
   empty: string;
 }) {
-  if (status === 'loading') return <p className="empty">Loading fixtures…</p>;
-  if (status === 'error') return <p className="empty">Fixtures could not be loaded.</p>;
+  if (status === 'loading') return <p className="empty">{COPY.fixtures.loading}</p>;
+  if (status === 'error') return <p className="empty">{COPY.fixtures.error}</p>;
   return <MatchdayBoard fixtures={fixtures} showSection={showSection} empty={empty} />;
 }
 
 export function FixturesPage() {
-  usePageTitle('Fixtures');
+  usePageTitle(COPY.fixturesPage.title);
   const { status, fixtures, policy } = useFixtures();
   const [params, setParams] = useSearchParams();
-  const raw = params.get('section');
-  const selected = isSectionId(raw) ? raw : 'all';
+  const raw = params.get(LINKS.slugs.section);
+  const selected = isSectionId(raw) ? raw : LINKS.slugs.all;
   const now = new Date();
-  const source = selected === 'all' ? fixtures : fixturesFor(fixtures, selected);
+  const source = selected === LINKS.slugs.all ? fixtures : fixturesFor(fixtures, selected);
 
   return (
     <div className="wrap page">
-      <h1>Fixtures</h1>
-      <p className="lede">The next week, and the week just gone. The rest of the season stays on Full-Time.</p>
+      <h1>{COPY.fixturesPage.title}</h1>
+      <p className="lede">{COPY.fixturesPage.lede}</p>
       {policy ? <p className="unconfirmed">{policy}</p> : null}
-      <div className="filters" role="group" aria-label="Filter by section">
+      <div className="filters" role="group" aria-label={COPY.fixtures.filterLabel}>
         {FILTERS.map((filter) => (
           <button
             key={filter.id}
@@ -45,8 +48,8 @@ export function FixturesPage() {
             className="filter"
             aria-pressed={selected === filter.id}
             onClick={() => {
-              if (filter.id === 'all') setParams({});
-              else setParams({ section: filter.id });
+              if (filter.id === LINKS.slugs.all) setParams({});
+              else setParams({ [LINKS.slugs.section]: filter.id });
             }}
           >
             {filter.label}
@@ -54,11 +57,21 @@ export function FixturesPage() {
         ))}
       </div>
 
-      <h2 className="block-title block-follow">Upcoming</h2>
-      <Board status={status} fixtures={thisWeekFixtures(source, now)} showSection={selected === 'all'} empty="Nothing in the next week." />
+      <h2 className="block-title block-follow">{COPY.fixturesPage.upcoming}</h2>
+      <Board
+        status={status}
+        fixtures={thisWeekFixtures(source, now)}
+        showSection={selected === LINKS.slugs.all}
+        empty={COPY.fixturesPage.emptyUpcoming}
+      />
 
-      <h2 className="block-title block-follow">Results</h2>
-      <Board status={status} fixtures={recentResults(source, now)} showSection={selected === 'all'} empty="Nothing in the past week." />
+      <h2 className="block-title block-follow">{COPY.fixturesPage.results}</h2>
+      <Board
+        status={status}
+        fixtures={recentResults(source, now)}
+        showSection={selected === LINKS.slugs.all}
+        empty={COPY.fixturesPage.emptyResults}
+      />
     </div>
   );
 }

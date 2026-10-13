@@ -1,0 +1,56 @@
+{
+  "clubName": "East Leake FC",
+  "emailDomain": "eastleakefc.co.uk",
+  "canonicalOrigin": "https://eastleakefc.co.uk",
+  "publicOrigin": "https://public.eastleakefc.co.uk",
+  "feedUrl": "https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json",
+  "fixturesApi": "/api/fixtures",
+  "feesUrl": null,
+  "fontsHref": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
+  "fontsOrigin": "https://fonts.googleapis.com",
+  "fontsStatic": "https://fonts.gstatic.com",
+  "favicon": "/images/favicon.svg",
+  "namePrefixes": ["East Leake FC ", "East Leake "],
+  "defaultSection": "robins",
+  "routes": {
+    "home": "/",
+    "teams": "/teams",
+    "team": "/teams/:sectionId",
+    "fixtures": "/fixtures",
+    "visit": "/visit",
+    "club": "/club",
+    "join": "/join",
+    "privacy": "/privacy"
+  },
+  "slugs": {
+    "all": "all",
+    "section": "section"
+  },
+  "nav": [
+    { "to": "/", "label": "Home", "end": true },
+    { "to": "/teams", "label": "Teams", "end": false },
+    { "to": "/fixtures", "label": "Fixtures", "end": false },
+    { "to": "/visit", "label": "Find us", "end": false },
+    { "to": "/club", "label": "Club", "end": false }
+  ],
+  "ground": {
+    "name": "Costock Road",
+    "lines": ["Costock Road", "East Leake, Nottinghamshire", "LE12 6LY"],
+    "mapsHref": "https://maps.google.com/?q=Costock+Road+Playing+Fields,+East+Leake,+LE12+6LY"
+  },
+  "documents": [
+    {
+      "title": "Bantams matchday",
+      "href": "https://public.eastleakefc.co.uk/matchdays.jpeg",
+      "note": "Pitches, parking and the pavilion at Costock Road. The Bantams’ own sheet.",
+      "image": true
+    },
+    {
+      "title": "Privacy",
+      "href": "/privacy",
+      "note": "What this website stores, which is nothing about you.",
+      "image": false
+    }
+  ],
+  "committee": []
+}

@@ -1,12 +1,12 @@
 import { Link } from 'react-router-dom';
-import { SECTIONS } from '../content/site';
+import { SECTIONS, teamPath } from '../content/site';
 import { Crest } from './Crest';
 
 export function SectionDoors() {
   return (
     <div className="doors">
       {SECTIONS.map((section) => (
-        <Link key={section.id} to={`/teams/${section.id}`} className="door" aria-label={section.name}>
+        <Link key={section.id} to={teamPath(section.id)} className="door" aria-label={section.name}>
           <span className="door-kicker">{section.kicker}</span>
           <span className="door-mark">
             {section.crest ? (

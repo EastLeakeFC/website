@@ -1,18 +1,15 @@
-import { DOCUMENTS, GROUND } from '../content/site';
+import { COPY, DOCUMENTS, fill, GROUND } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 const MATCHDAY = DOCUMENTS.find((doc) => doc.image);
 
 export function VisitPage() {
-  usePageTitle('Find us');
+  usePageTitle(COPY.visit.title);
   return (
     <div className="wrap page">
       <div className="prose">
-        <h1>Find us</h1>
-        <p>
-          Costock Road is published for the Robins. The Bantams’ matchday sheet uses the same pavilion and
-          pitches. A Ladies ground is not on this site yet.
-        </p>
+        <h1>{COPY.visit.title}</h1>
+        <p>{COPY.visit.intro}</p>
         <address>
           {GROUND.lines.map((line) => (
             <span key={line}>
@@ -23,7 +20,7 @@ export function VisitPage() {
         </address>
         <p>
           <a href={GROUND.mapsHref} target="_blank" rel="noopener noreferrer">
-            Open Costock Road in Google Maps
+            {COPY.visit.maps}
           </a>
         </p>
       </div>
@@ -32,7 +29,7 @@ export function VisitPage() {
           <img src={MATCHDAY.href} alt={`${MATCHDAY.title}. ${MATCHDAY.note}`} />
           <figcaption>
             <a href={MATCHDAY.href} target="_blank" rel="noopener noreferrer">
-              Open {MATCHDAY.title}
+              {fill(COPY.visit.openDoc, { title: MATCHDAY.title })}
             </a>
           </figcaption>
         </figure>

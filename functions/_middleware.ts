@@ -25,8 +25,10 @@
  * building its own asset responses, those headers must be attached by hand.
  */
 
+import links from '../src/content/links.json';
+
 /** The one address the site should be reached at. */
-const CANONICAL_ORIGIN = 'https://eastleakefc.co.uk';
+const CANONICAL_ORIGIN = links.canonicalOrigin;
 
 /**
  * True only for the bare `<project>.pages.dev` production hostname.

@@ -1,0 +1,116 @@
+{
+  "meta": {
+    "title": "East Leake FC",
+    "description": "East Leake FC — Bantams, Ladies and Robins. Fixtures, teams and how to find the club.",
+    "socialDescription": "Bantams, Ladies and Robins. Fixtures, teams and how to find the club."
+  },
+  "chrome": {
+    "brand": "East Leake FC",
+    "homeLabel": "East Leake FC, home",
+    "skip": "Skip to content",
+    "payFees": "Pay fees",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "primaryNav": "Primary",
+    "menuNav": "Menu",
+    "footerPlace": "East Leake, Nottinghamshire",
+    "footerClub": "Club",
+    "footerPrivacy": "Privacy",
+    "footerFees": "Fees and registration"
+  },
+  "fixtures": {
+    "home": "Home",
+    "away": "Away",
+    "played": "Played",
+    "versus": "vs",
+    "versusWord": " versus ",
+    "opponentWithheld": "Opponent not published",
+    "loading": "Loading fixtures…",
+    "error": "Fixtures could not be loaded.",
+    "nothingYet": "Nothing listed here yet.",
+    "all": "All",
+    "filterLabel": "Filter by section"
+  },
+  "home": {
+    "title": "East Leake FC",
+    "loading": "Loading fixtures…",
+    "error": "Fixtures could not be loaded.",
+    "none": "No fixture published yet.",
+    "allFixtures": "All fixtures",
+    "doorsTitle": "Bantams, Ladies and Robins.",
+    "doorsLede": "The public site for all three. Fees, registrations and team chat are not on here.",
+    "latest": "Latest result"
+  },
+  "teams": {
+    "title": "Teams",
+    "lede": "Three sections, one club. Squad lists are not published here — coaches and parents use Team Fee Pay for that."
+  },
+  "team": {
+    "nextTitle": "Next",
+    "sidesTitle": "Sides",
+    "nothingYet": "Nothing listed here yet.",
+    "noUpcoming": "No upcoming fixture in the feed.",
+    "noSides": "No sides in the feed yet.",
+    "nextLine": "Next · {date} · {time} · {where}",
+    "lastLine": "Last · {score} against {opponent}",
+    "allMatchdays": "All {name} matchdays",
+    "league": "League",
+    "ground": "Ground",
+    "email": "Email",
+    "facebook": "Facebook"
+  },
+  "fixturesPage": {
+    "title": "Fixtures",
+    "lede": "The next week, and the week just gone. The rest of the season stays on Full-Time.",
+    "upcoming": "Upcoming",
+    "results": "Results",
+    "emptyUpcoming": "Nothing in the next week.",
+    "emptyResults": "Nothing in the past week."
+  },
+  "visit": {
+    "title": "Find us",
+    "intro": "Costock Road is published for the Robins. The Bantams’ matchday sheet uses the same pavilion and pitches. A Ladies ground is not on this site yet.",
+    "maps": "Open Costock Road in Google Maps",
+    "openDoc": "Open {title}"
+  },
+  "club": {
+    "title": "The club",
+    "lede": "Public documents, and the people who run East Leake FC.",
+    "documentsTitle": "Documents",
+    "documentsLede": "Files the club has published. This site links them. It does not store a second copy.",
+    "committeeTitle": "Committee",
+    "committeeEmpty": "Club officers use @eastleakefc.co.uk addresses. The names are not published on this page yet.",
+    "openDoc": "Open {title}"
+  },
+  "join": {
+    "title": "Fees and registration",
+    "intro": "This website does not take payments, and it does not register players. Membership, safeguarding and parent messages are moving to Team Fee Pay.",
+    "continue": "Continue to Team Fee Pay",
+    "notConnected": "The club’s Team Fee Pay link is not connected yet.",
+    "reach": "Reach a section",
+    "until": "Until that link is live, the section Facebook pages are the way in."
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "This is a public website for East Leake FC. It does not ask you to create an account, and it has no registration form.",
+    "sections": [
+      {
+        "heading": "What this site holds",
+        "body": "Nothing about you. There is no database behind these pages. Player names, parent contact details, medical information and payment details are not collected here and must not be added to the pages."
+      },
+      {
+        "heading": "Who else you might reach",
+        "body": "Facebook links leave this site. When fees are connected, the Pay fees button leaves this site for Team Fee Pay, which has its own privacy notice. Those organisations, not this website, handle anything you then submit."
+      },
+      {
+        "heading": "Hosting",
+        "body": "The pages are served by Cloudflare. That is the host, not a membership system."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Page not found",
+    "body": "That page is not on this site.",
+    "back": "Back to the club"
+  }
+}

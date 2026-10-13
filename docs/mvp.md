@@ -75,7 +75,7 @@ is not connected and points at the three Facebook pages.
 
 ## What is already safe to edit
 
-- Copy and addresses in `src/content/site.ts`.
+- Copy, section slugs and URLs in `src/content/copy.json`, `sections.json` and `links.json`.
 - Crest files in `public/images/`. Keep the Bantams and Robins width match described in the README. The favicon stays the plain orange hexagon until a club-wide mark exists.
 
 Facebook URLs are asserted exactly in `src/App.test.tsx`. Change the test in the same commit as the address.

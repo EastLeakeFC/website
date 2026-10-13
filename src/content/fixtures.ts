@@ -1,4 +1,4 @@
-import { type SectionId } from './site';
+import { COPY, LINKS, SECTIONS, type SectionId } from './site';
 
 /**
  * The club card comes from the Full-Time scrape published at
@@ -10,7 +10,7 @@ import { type SectionId } from './site';
  * opponent, a venue or a score back.
  */
 
-export const OPPONENT_WITHHELD = 'Opponent not published';
+export const OPPONENT_WITHHELD = COPY.fixtures.opponentWithheld;
 
 export type FixtureKind = 'fixture' | 'result' | 'participation';
 
@@ -61,9 +61,11 @@ export interface ClubFeed {
  */
 export function sectionForTeam(team: string): SectionId {
   const name = team.toLowerCase();
-  if (name.includes('ladies')) return 'ladies';
-  if (name.includes('bantams')) return 'bantams';
-  return 'robins';
+  const found = SECTIONS.find((section) => section.match.length > 0 && name.includes(section.match));
+  if (found) return found.id;
+  const fallback = SECTIONS.find((section) => section.id === LINKS.defaultSection);
+  if (!fallback) throw new Error('No default section');
+  return fallback.id;
 }
 
 function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
@@ -122,7 +124,8 @@ export function scoreLine(fixture: Fixture): string | null {
 /** Same kick-off: the first team is the poster, a redacted youth game is not. */
 function posterRank(fixture: Fixture): number {
   if (fixture.restricted) return 2;
-  if (fixture.team === 'East Leake Robins') return 0;
+  const poster = SECTIONS.find((section) => section.poster && section.leadTeam === fixture.team);
+  if (poster) return 0;
   return 1;
 }
 
@@ -179,7 +182,8 @@ export function fixturesFor(fixtures: readonly Fixture[], sectionId: SectionId):
 
 /** "East Leake FC Ladies" → "Ladies". Opponents are left as the feed wrote them. */
 export function shortTeam(team: string): string {
-  return team.replace(/^East Leake FC\s+/i, '').replace(/^East Leake\s+/i, '');
+  const prefix = LINKS.namePrefixes.find((item) => team.toLowerCase().startsWith(item.toLowerCase()));
+  return prefix ? team.slice(prefix.length) : team;
 }
 
 /** Full-Time shouts venue names. Leave anything that already has lowercase alone. */
@@ -205,7 +209,9 @@ export interface SideSummary {
   latest?: Fixture;
 }
 
-const HEADLINE_TEAMS = new Set(['East Leake Robins', 'East Leake FC Ladies']);
+const HEADLINE_TEAMS = new Set(
+  SECTIONS.flatMap((section) => (section.lead && section.leadTeam ? [section.leadTeam] : [])),
+);
 
 /** One card per side in a section, from the names the feed uses. */
 export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[] {

@@ -1,15 +1,13 @@
 import { SectionDoors } from '../components/SectionDoors';
+import { COPY } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 export function TeamsPage() {
-  usePageTitle('Teams');
+  usePageTitle(COPY.teams.title);
   return (
     <div className="wrap page">
-      <h1>Teams</h1>
-      <p className="lede">
-        Three sections, one club. Squad lists are not published here — coaches and parents use Team Fee
-        Pay for that.
-      </p>
+      <h1>{COPY.teams.title}</h1>
+      <p className="lede">{COPY.teams.lede}</p>
       <SectionDoors />
     </div>
   );
