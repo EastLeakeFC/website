@@ -14,6 +14,7 @@ import {
   upcomingFixtures,
   groupSidesByAge,
   shortTeam,
+  playingDays,
   sidesFor,
   tidyPlace,
   type ClubFeed,
@@ -277,8 +278,41 @@ describe('feed mapping', () => {
       ['U15', ['East Leake Bantams Black U15']],
     ]);
     expect(grouped.rest.map((side) => side.team)).toEqual([
-      'East Leake Bantams Black U11',
       'East Leake Bantams White U12',
+      'East Leake Bantams Black U11',
     ]);
+  });
+
+  it('puts Saturday sides before Sunday sides and keeps the day', () => {
+    const sides = sidesFor(
+      fixturesFromFeed({
+        fixtures: [
+          {
+            id: 'sun',
+            date: '2026-10-18',
+            time: '10:00',
+            team: 'East Leake Bantams U10',
+            home_away: 'home',
+            opponent: 'Sunday Opposition',
+          },
+          {
+            id: 'sat',
+            date: '2026-10-17',
+            time: '10:00',
+            team: 'East Leake Bantams Orange U10',
+            home_away: 'home',
+            opponent: 'Saturday Opposition',
+          },
+        ],
+      }),
+      NOW,
+    );
+    const grouped = groupSidesByAge(sides, ['U10']);
+    expect(grouped.ages[0]?.teams.map((side) => side.team)).toEqual([
+      'East Leake Bantams Orange U10',
+      'East Leake Bantams U10',
+    ]);
+    expect(playingDays([{ date: '2026-10-17' }])).toEqual([6]);
+    expect(grouped.ages[0]?.teams[1]?.playingDays).toEqual([0]);
   });
 });

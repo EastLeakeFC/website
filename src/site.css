@@ -634,6 +634,15 @@ button {
   margin: 0;
 }
 
+.playing-days {
+  margin: 0;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 .age-board {
   display: flex;
   flex-wrap: wrap;
@@ -643,40 +652,39 @@ button {
 
 .age-group {
   display: flex;
-  align-items: center;
+  flex: 1 1 100%;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
   min-height: 44px;
-  padding: 8px 14px;
+  padding: 16px 18px;
   background: var(--bg-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius);
 }
 
-.age-group h3 {
+.age-group h3,
+.age-group:not(.has-teams) h3 {
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 16px;
+  font-size: 20px;
   letter-spacing: -0.03em;
 }
 
-.age-group.is-training:not(.has-teams) {
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 2px;
+.age-group.has-teams h3 {
+  font-size: 16px;
 }
 
 .age-note {
   margin: 0;
   color: var(--muted);
-  font-size: 13px;
+  font-size: 14px;
 }
 
 .age-group.has-teams {
-  flex: 1 1 100%;
-  flex-direction: column;
   align-items: stretch;
   gap: 12px;
-  padding: 16px 18px;
 }
 
 .age-group .side-grid {

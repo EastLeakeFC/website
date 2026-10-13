@@ -224,8 +224,36 @@ export interface SideSummary {
   /** U7 to U11. The name is public. The matches are not. */
   fixturesHidden: boolean;
   trainingOnly: boolean;
+  /** Weekdays this side actually plays, Saturday first. 0 is Sunday. */
+  playingDays: number[];
   next?: Fixture;
   latest?: Fixture;
+}
+
+/** Saturday, then Sunday, then the rest of the week. */
+const DAY_FROM_SATURDAY = [6, 0, 1, 2, 3, 4, 5];
+
+export function weekday(iso: string): number {
+  const [year, month, day] = iso.split('-').map(Number);
+  return new Date(year, month - 1, day).getDay();
+}
+
+export function playingDays(rows: readonly { date: string }[]): number[] {
+  const found = new Set(rows.map((row) => weekday(row.date)));
+  return DAY_FROM_SATURDAY.filter((day) => found.has(day));
+}
+
+function dayRank(day: number | undefined): number {
+  if (day === undefined) return 99;
+  const index = DAY_FROM_SATURDAY.indexOf(day);
+  return index === -1 ? 99 : index;
+}
+
+function byDayThenName(a: SideSummary, b: SideSummary): number {
+  const day = dayRank(a.playingDays[0]) - dayRank(b.playingDays[0]);
+  if (day !== 0) return day;
+  const rank = Number(HEADLINE_TEAMS.has(b.team)) - Number(HEADLINE_TEAMS.has(a.team));
+  return rank || shortTeam(a.team).localeCompare(shortTeam(b.team));
 }
 
 const HEADLINE_TEAMS = new Set(
@@ -244,11 +272,11 @@ export function groupSidesByAge(
   const used = new Set<string>();
   const grouped = ages.map((label) => {
     const age = ageGroup(label);
-    const teams = age === null ? [] : sides.filter((side) => ageGroup(side.team) === age);
+    const teams = age === null ? [] : sides.filter((side) => ageGroup(side.team) === age).sort(byDayThenName);
     for (const team of teams) used.add(team.team);
     return { label, teams, trainingOnly: age !== null && training.has(age) };
   });
-  return { ages: grouped, rest: sides.filter((side) => !used.has(side.team)) };
+  return { ages: grouped, rest: sides.filter((side) => !used.has(side.team)).sort(byDayThenName) };
 }
 
 /** One card per side in a section, from the names the feed uses. */
@@ -262,6 +290,7 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
         team,
         fixturesHidden: hidden,
         trainingOnly: isTrainingOnly(team),
+        playingDays: playingDays(rows),
         next: hidden ? undefined : nextPosterFixture(rows, now),
         latest: hidden ? undefined : latestResult(rows),
       };

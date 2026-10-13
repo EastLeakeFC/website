@@ -49,6 +49,7 @@
     "nothingYet": "Nothing listed here yet.",
     "noUpcoming": "No upcoming fixture in the feed.",
     "trainingOnly": "Training only.",
+    "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
     "noSides": "No sides in the feed yet.",
     "nextLine": "Next · {date} · {time} · {where}",
     "lastLine": "Last · {where} · {score} against {opponent}",

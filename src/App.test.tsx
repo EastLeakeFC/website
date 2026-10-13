@@ -255,6 +255,8 @@ describe('public site', () => {
     expect(within(u6 as HTMLElement).queryByText(/Next ·/)).not.toBeInTheDocument();
     const u8 = screen.getByRole('heading', { name: 'U8' }).closest('section');
     expect(within(u8 as HTMLElement).getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
+    const u12 = screen.getByRole('heading', { name: 'Bantams White U12' }).closest('li');
+    expect(within(u12 as HTMLElement).getByText('Saturday')).toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'All Bantams matchdays' })).not.toBeInTheDocument();

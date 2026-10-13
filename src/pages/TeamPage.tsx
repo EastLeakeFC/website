@@ -8,11 +8,20 @@ import { COPY, fill, isSectionId, sectionById, trainingFor, type SectionId } fro
 import { usePageTitle } from '../usePageTitle';
 import { NotFoundPage } from './NotFoundPage';
 
+function playingDayLabel(days: readonly number[]): string {
+  return days
+    .map((day) => COPY.team.weekdays[day] ?? '')
+    .filter(Boolean)
+    .join(' · ');
+}
+
 function SideCard({ side }: { side: SideSummary }) {
   const last = side.latest;
   const score = last ? scoreLine(last) : null;
+  const days = playingDayLabel(side.playingDays);
   return (
     <li className="side-card">
+      {days ? <p className="playing-days">{days}</p> : null}
       <h4>{shortTeam(side.team)}</h4>
       {side.fixturesHidden ? null : side.next ? (
         <p>
