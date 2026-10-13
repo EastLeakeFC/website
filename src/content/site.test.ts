@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { COMMITTEE, DOCUMENTS, LINKS, PUBLIC_ORIGIN, SECTION_IDS, TRAINING } from './site';
+import { COMMITTEE, DOCUMENTS, LINKS, PUBLIC_ORIGIN, SECTION_IDS, SECTIONS, TRAINING } from './site';
 
 describe('club content', () => {
   it('only links documents that are on the public host or this site', () => {
@@ -19,10 +19,17 @@ describe('club content', () => {
   });
 
   it('lists training groups without attaching them to a fixture', () => {
-    expect(TRAINING.map((group) => group.name)).toEqual(['U6s', 'Casual football']);
+    expect(TRAINING.map((group) => group.name)).toEqual(['Casual football']);
     for (const group of TRAINING) {
       expect(group.line.toLowerCase()).toContain('no fixtures');
       if (group.sectionId !== null) expect(SECTION_IDS).toContain(group.sectionId);
     }
+  });
+
+  it('gives each section its age groups, including an empty list', () => {
+    const ages = Object.fromEntries(SECTIONS.map((section) => [section.id, section.ages]));
+    expect(ages.bantams).toEqual(['U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15']);
+    expect(ages.robins).toEqual(['U16', 'U18']);
+    expect(ages.ladies).toEqual([]);
   });
 });

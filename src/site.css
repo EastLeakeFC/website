@@ -608,6 +608,7 @@ button {
 }
 
 .side-card h3,
+.side-card h4,
 .doc-card h3,
 .committee-name {
   margin: 0;
@@ -633,6 +634,42 @@ button {
   margin: 0;
 }
 
+.age-board {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.age-group {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 8px 14px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.age-group h3 {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 16px;
+  letter-spacing: -0.03em;
+}
+
+.age-group.has-teams {
+  flex: 1 1 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+  padding: 16px 18px;
+}
+
+.age-group .side-grid {
+  margin-top: 0;
+}
 .doc-card a,
 .committee a,
 .club-next a {

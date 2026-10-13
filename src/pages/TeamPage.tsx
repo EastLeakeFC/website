@@ -3,10 +3,36 @@ import { Crest } from '../components/Crest';
 import { MatchCard } from '../components/MatchCard';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, formatMatchDate, nextPosterFixture, scoreLine, shortTeam, sidesFor } from '../content/fixtures';
+import { fixturesFor, formatMatchDate, groupSidesByAge, nextPosterFixture, scoreLine, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
 import { COPY, fill, fixturesPath, isSectionId, sectionById, trainingFor, type SectionId } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 import { NotFoundPage } from './NotFoundPage';
+
+function SideCard({ side }: { side: SideSummary }) {
+  const last = side.latest;
+  const score = last ? scoreLine(last) : null;
+  return (
+    <li className="side-card">
+      <h4>{shortTeam(side.team)}</h4>
+      {side.fixturesHidden ? (
+        <p>{COPY.team.fixturesHidden}</p>
+      ) : side.next ? (
+        <p>
+          {fill(COPY.team.nextLine, {
+            date: formatMatchDate(side.next.date),
+            time: side.next.time,
+            where: side.next.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away,
+          })}
+        </p>
+      ) : (
+        <p>{COPY.team.noUpcoming}</p>
+      )}
+      {!side.fixturesHidden && last && score ? (
+        <p>{fill(COPY.team.lastLine, { score, opponent: shortTeam(last.opponent) })}</p>
+      ) : null}
+    </li>
+  );
+}
 
 export function TeamPage() {
   const { sectionId } = useParams();
@@ -23,6 +49,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const next = status === 'ready' ? nextPosterFixture(rows, now) : undefined;
   const sides = status === 'ready' ? sidesFor(rows, now) : [];
   const training = trainingFor(section.id);
+  const grouped = groupSidesByAge(sides, section.ages);
 
   return (
     <div className="wrap page">
@@ -81,36 +108,39 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       {status === 'ready' && !next ? <p className="empty">{COPY.team.nothingYet}</p> : null}
 
       <h2 className="block-title block-follow">{COPY.team.sidesTitle}</h2>
-      {status === 'ready' && sides.length > 0 ? (
-        <ul className="side-grid">
-          {sides.map((side) => {
-            const last = side.latest;
-            const score = last ? scoreLine(last) : null;
-            return (
-              <li key={side.team} className="side-card">
-                <h3>{shortTeam(side.team)}</h3>
-                {side.fixturesHidden ? (
-                  <p>{COPY.team.fixturesHidden}</p>
-                ) : side.next ? (
-                  <p>
-                    {fill(COPY.team.nextLine, {
-                      date: formatMatchDate(side.next.date),
-                      time: side.next.time,
-                      where: side.next.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away,
-                    })}
-                  </p>
-                ) : (
-                  <p>{COPY.team.noUpcoming}</p>
-                )}
-                {!side.fixturesHidden && last && score ? (
-                  <p>{fill(COPY.team.lastLine, { score, opponent: shortTeam(last.opponent) })}</p>
+      {section.ages.length > 0 ? (
+        <>
+          <div className="age-board">
+            {grouped.ages.map((group) => (
+              <section key={group.label} className={group.teams.length > 0 ? 'age-group has-teams' : 'age-group'}>
+                <h3>{group.label}</h3>
+                {group.teams.length > 0 ? (
+                  <ul className="side-grid">
+                    {group.teams.map((side) => (
+                      <SideCard key={side.team} side={side} />
+                    ))}
+                  </ul>
                 ) : null}
-              </li>
-            );
-          })}
+              </section>
+            ))}
+          </div>
+          {grouped.rest.length > 0 ? (
+            <ul className="side-grid">
+              {grouped.rest.map((side) => (
+                <SideCard key={side.team} side={side} />
+              ))}
+            </ul>
+          ) : null}
+        </>
+      ) : status === 'ready' && sides.length > 0 ? (
+        <ul className="side-grid">
+          {sides.map((side) => (
+            <SideCard key={side.team} side={side} />
+          ))}
         </ul>
+      ) : status === 'ready' ? (
+        <p className="empty">{COPY.team.noSides}</p>
       ) : null}
-      {status === 'ready' && sides.length === 0 ? <p className="empty">{COPY.team.noSides}</p> : null}
 
       <p className="link-row">
         <Link to={fixturesPath(section.id)}>{fill(COPY.team.allMatchdays, { name: section.name })}</Link>

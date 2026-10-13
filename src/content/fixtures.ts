@@ -252,6 +252,21 @@ const HEADLINE_TEAMS = new Set(
   SECTIONS.flatMap((section) => (section.lead && section.leadTeam ? [section.leadTeam] : [])),
 );
 
+/** File feed sides under the section's age list. Anything left is a senior side. */
+export function groupSidesByAge(
+  sides: readonly SideSummary[],
+  ages: readonly string[],
+): { ages: { label: string; teams: SideSummary[] }[]; rest: SideSummary[] } {
+  const used = new Set<string>();
+  const grouped = ages.map((label) => {
+    const age = ageGroup(label);
+    const teams = age === null ? [] : sides.filter((side) => ageGroup(side.team) === age);
+    for (const team of teams) used.add(team.team);
+    return { label, teams };
+  });
+  return { ages: grouped, rest: sides.filter((side) => !used.has(side.team)) };
+}
+
 /** One card per side in a section, from the names the feed uses. */
 export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[] {
   const teams = [...new Set(fixtures.map((fixture) => fixture.team))];

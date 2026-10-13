@@ -15,6 +15,7 @@ import {
   tie,
   upcomingFixtures,
   groupByDate,
+  groupSidesByAge,
   shortTeam,
   sidesFor,
   tidyPlace,
@@ -272,5 +273,19 @@ describe('feed mapping', () => {
     expect(sides[1]?.fixturesHidden).toBe(true);
     expect(sides[2]?.next?.id).toBe('u12');
     expect(sides[2]?.fixturesHidden).toBe(false);
+  });
+
+  it('keeps an age with no side, and files a side under its age', () => {
+    const sides = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
+    const grouped = groupSidesByAge(sides, ['U6', 'U8', 'U15']);
+    expect(grouped.ages.map((group) => [group.label, group.teams.map((team) => team.team)])).toEqual([
+      ['U6', []],
+      ['U8', ['East Leake Bantams Black U8']],
+      ['U15', ['East Leake Bantams Black U15']],
+    ]);
+    expect(grouped.rest.map((side) => side.team)).toEqual([
+      'East Leake Bantams Black U11',
+      'East Leake Bantams White U12',
+    ]);
   });
 });

@@ -6,7 +6,7 @@
     "tieName": "East Leake Bantams",
     "kicker": "Youth",
     "line": "Youth football at the club.",
-    "about": "East Leake’s youth section. Match age groups come from the Full-Time feed. Training groups are listed on this page.",
+    "about": "East Leake’s youth section. Age groups are listed here. Match details come from the Full-Time feed.",
     "lead": false,
     "leadTeam": null,
     "poster": false,
@@ -22,7 +22,8 @@
     },
     "email": null,
     "league": null,
-    "ground": "Costock Road, East Leake"
+    "ground": "Costock Road, East Leake",
+    "ages": ["U6", "U7", "U8", "U9", "U10", "U11", "U12", "U13", "U14", "U15"]
   },
   {
     "id": "ladies",
@@ -42,7 +43,8 @@
     },
     "email": null,
     "league": "Nottinghamshire Girls and Ladies League, Seniors Division 3",
-    "ground": null
+    "ground": null,
+    "ages": []
   },
   {
     "id": "robins",
@@ -67,6 +69,7 @@
     },
     "email": "eastleakerobinsfc@gmail.com",
     "league": "Nottinghamshire Senior League, Division One",
-    "ground": "Costock Road, East Leake"
+    "ground": "Costock Road, East Leake",
+    "ages": ["U16", "U18"]
   }
 ]

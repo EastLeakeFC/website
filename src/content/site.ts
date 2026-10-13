@@ -35,6 +35,8 @@ export interface Section {
   email: string | null;
   league: string | null;
   ground: string | null;
+  /** Age groups to show even when the feed has no team for them. */
+  ages: readonly string[];
 }
 
 export const SECTIONS = sectionsJson as readonly Section[];

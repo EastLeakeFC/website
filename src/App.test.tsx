@@ -206,13 +206,13 @@ describe('public site', () => {
 
   it('lists training groups, and keeps them off the fixture card', async () => {
     const teams = renderAt('/teams');
-    expect(screen.getByRole('heading', { name: 'U6s' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Casual football' })).toBeInTheDocument();
     teams.unmount();
 
     renderAt('/fixtures');
     expect(await screen.findByText('Ashland Rovers')).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'U6s' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
     expect(screen.queryByText('Casual football')).not.toBeInTheDocument();
   });
 
@@ -243,6 +243,13 @@ describe('public site', () => {
     expect(screen.queryByText('Ravenshead Reds')).not.toBeInTheDocument();
   });
 
+  it('lists the Robins ages even when those sides are not in the feed', async () => {
+    renderAt('/teams/robins');
+    expect(await screen.findByRole('heading', { name: 'U16' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'U18' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
+  });
+
   it('gives a section its sides, not only a fixture list', async () => {
     renderAt('/teams/bantams');
     expect(await screen.findByRole('heading', { name: 'Bantams White U12' })).toBeInTheDocument();
@@ -250,10 +257,14 @@ describe('public site', () => {
     expect(screen.getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Bantams Black U11' })).toBeInTheDocument();
     expect(screen.getAllByText('Fixtures are not published for this age.')).toHaveLength(2);
-    const u6 = screen.getByRole('heading', { name: 'U6s' }).closest('li');
+    expect(screen.getByRole('heading', { name: 'U6' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'U7' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'U15' })).toBeInTheDocument();
+    const u6 = screen.getByRole('heading', { name: 'U6' }).closest('section');
     expect(u6).not.toBeNull();
-    expect(within(u6 as HTMLElement).getByText('Training only. No fixtures.')).toBeInTheDocument();
     expect(within(u6 as HTMLElement).queryByText(/Next ·/)).not.toBeInTheDocument();
+    const u8 = screen.getByRole('heading', { name: 'U8' }).closest('section');
+    expect(within(u8 as HTMLElement).getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'All Bantams matchdays' })).toHaveAttribute('href', '/fixtures?section=bantams');
