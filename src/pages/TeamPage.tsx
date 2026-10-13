@@ -81,7 +81,9 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
             return (
               <li key={side.team} className="side-card">
                 <h3>{shortTeam(side.team)}</h3>
-                {side.next ? (
+                {side.fixturesHidden ? (
+                  <p>{COPY.team.fixturesHidden}</p>
+                ) : side.next ? (
                   <p>
                     {fill(COPY.team.nextLine, {
                       date: formatMatchDate(side.next.date),
@@ -92,7 +94,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
                 ) : (
                   <p>{COPY.team.noUpcoming}</p>
                 )}
-                {last && score ? (
+                {!side.fixturesHidden && last && score ? (
                   <p>{fill(COPY.team.lastLine, { score, opponent: shortTeam(last.opponent) })}</p>
                 ) : null}
               </li>

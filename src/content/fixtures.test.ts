@@ -6,7 +6,7 @@ import {
   formatMatchDate,
   latestResult,
   nextPosterFixture,
-  OPPONENT_WITHHELD,
+  teamFixturesHidden,
   recentResults,
   scoreLine,
   thisWeekFixtures,
@@ -128,12 +128,17 @@ describe('feed mapping', () => {
     expect(sectionForTeam('East Leake FC Robins Vets')).toBe('robins');
   });
 
-  it('omits U11 and below instead of printing a redacted row', () => {
-    expect(CARD.map((fixture) => fixture.id)).not.toContain('u8');
-    expect(CARD.map((fixture) => fixture.id)).not.toContain('u11-played');
-    expect(CARD.some((fixture) => fixture.opponent === OPPONENT_WITHHELD)).toBe(false);
+  it('lists U11 and below, and keeps their matches off the card', () => {
+    const youth = CARD.find((fixture) => fixture.id === 'u8')!;
+    expect(youth.restricted).toBe(true);
+    expect(youth.opponent).toBe('');
+    expect(youth.venue).toBe('');
+    expect(CARD.map((fixture) => fixture.id)).toContain('u11-played');
+    expect(upcomingFixtures(CARD, NOW).map((fixture) => fixture.id)).not.toContain('u8');
+    expect(recentResults(CARD, NOW).map((fixture) => fixture.id)).not.toContain('u11-played');
     expect(ageGroup('East Leake FC U10 Bantams Girls Red')).toBe(10);
-    expect(ageGroup('East Leake Robins')).toBeNull();
+    expect(teamFixturesHidden('East Leake Bantams Black U8')).toBe(true);
+    expect(teamFixturesHidden('East Leake Bantams White U12')).toBe(false);
   });
 
   it('keeps a real result, home goals first', () => {
@@ -203,13 +208,18 @@ describe('feed mapping', () => {
     expect(nextPosterFixture(all, NOW)?.id).toBe('robins');
   });
 
-  it('lists each side once, youngest age group first', () => {
+  it('lists each side once, youngest first, without a fixture for U11 and below', () => {
     const sides = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
     expect(sides.map((side) => side.team)).toEqual([
+      'East Leake Bantams Black U8',
+      'East Leake Bantams Black U11',
       'East Leake Bantams White U12',
       'East Leake Bantams Black U15',
     ]);
-    expect(sides[0]?.next?.id).toBe('u12');
-    expect(sides[0]?.latest).toBeUndefined();
+    expect(sides[0]?.fixturesHidden).toBe(true);
+    expect(sides[0]?.next).toBeUndefined();
+    expect(sides[1]?.fixturesHidden).toBe(true);
+    expect(sides[2]?.next?.id).toBe('u12');
+    expect(sides[2]?.fixturesHidden).toBe(false);
   });
 });

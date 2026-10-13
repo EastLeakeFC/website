@@ -1,4 +1,4 @@
-import { COPY, LINKS, SECTIONS, type SectionId } from './site';
+import { LINKS, SECTIONS, type SectionId } from './site';
 
 /**
  * The club card comes from the Full-Time scrape published at
@@ -6,11 +6,9 @@ import { COPY, LINKS, SECTIONS, type SectionId } from './site';
  * CORS both forbid it — so the pages request `/api/fixtures`, and
  * `functions/api/fixtures.ts` fetches the feed.
  *
- * U11 and below are omitted. The FA rules for those ages are strict, so a
- * redacted row is not shown as "opponent not published" either.
+ * U7 to U11 stay on the team page as sides. Their fixtures, opponents,
+ * venues and scores are not published.
  */
-
-export const OPPONENT_WITHHELD = COPY.fixtures.opponentWithheld;
 
 export type FixtureKind = 'fixture' | 'result' | 'participation';
 
@@ -68,7 +66,7 @@ export function sectionForTeam(team: string): SectionId {
   return fallback.id;
 }
 
-/** Youngest age group this site is allowed to publish. U11 and below are omitted. */
+/** Youngest age whose fixtures this site will publish. U11 and below are listed, without matches. */
 export const YOUNGEST_PUBLISHED_AGE = 12;
 
 /** "Black U8" and "U10 Bantams" both count. No number means a senior side. */
@@ -77,15 +75,15 @@ export function ageGroup(team: string): number | null {
   return match ? Number(match[1]) : null;
 }
 
-function isOmittedYouth(row: FeedRow, kind: FixtureKind): boolean {
-  if (kind === 'participation' || row.publication_restricted === true) return true;
-  const age = ageGroup(row.team);
+export function teamFixturesHidden(team: string): boolean {
+  const age = ageGroup(team);
   return age !== null && age < YOUNGEST_PUBLISHED_AGE;
 }
 
 function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
-  const restricted = kind === 'participation' || row.publication_restricted === true;
-  const goalsKnown = kind === 'result' && typeof row.home_score === 'number' && typeof row.away_score === 'number';
+  const restricted = kind === 'participation' || row.publication_restricted === true || teamFixturesHidden(row.team);
+  const goalsKnown =
+    !restricted && kind === 'result' && typeof row.home_score === 'number' && typeof row.away_score === 'number';
   return {
     id: row.id,
     sectionId: sectionForTeam(row.team),
@@ -93,9 +91,9 @@ function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
     date: row.date,
     time: row.time,
     at: row.home_away,
-    opponent: restricted ? OPPONENT_WITHHELD : (row.opponent ?? ''),
+    opponent: restricted ? '' : (row.opponent ?? ''),
     venue: restricted ? '' : (row.venue ?? ''),
-    competition: row.division || row.league || '',
+    competition: restricted ? '' : row.division || row.league || '',
     homeGoals: goalsKnown ? row.home_score! : null,
     awayGoals: goalsKnown ? row.away_score! : null,
     restricted,
@@ -104,16 +102,11 @@ function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
 }
 
 export function fixturesFromFeed(feed: ClubFeed): Fixture[] {
-  const rows: Fixture[] = [];
-  const take = (list: FeedRow[] | undefined, kind: FixtureKind) => {
-    for (const row of list ?? []) {
-      if (!isOmittedYouth(row, kind)) rows.push(mapRow(row, kind));
-    }
-  };
-  take(feed.fixtures, 'fixture');
-  take(feed.results, 'result');
-  take(feed.participation, 'participation');
-  return rows;
+  return [
+    ...(feed.fixtures ?? []).map((row) => mapRow(row, 'fixture')),
+    ...(feed.results ?? []).map((row) => mapRow(row, 'result')),
+    ...(feed.participation ?? []).map((row) => mapRow(row, 'participation')),
+  ];
 }
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
@@ -167,14 +160,20 @@ function byTime(a: Fixture, b: Fixture): number {
   return a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || posterRank(a) - posterRank(b);
 }
 
+function isPublished(fixture: Fixture): boolean {
+  return !fixture.restricted && !teamFixturesHidden(fixture.team);
+}
+
 export function upcomingFixtures(fixtures: readonly Fixture[], now: Date): Fixture[] {
   const today = localISODate(now);
-  return fixtures.filter((fixture) => fixture.kind === 'fixture' && fixture.date >= today).sort(byKickoff);
+  return fixtures
+    .filter((fixture) => fixture.kind === 'fixture' && fixture.date >= today && isPublished(fixture))
+    .sort(byKickoff);
 }
 
 export function resultFixtures(fixtures: readonly Fixture[]): Fixture[] {
   return fixtures
-    .filter((fixture) => fixture.kind !== 'fixture')
+    .filter((fixture) => fixture.kind !== 'fixture' && isPublished(fixture))
     .sort((a, b) => b.date.localeCompare(a.date) || byAge(a, b));
 }
 
@@ -206,7 +205,7 @@ export function recentResults(fixtures: readonly Fixture[], now: Date): Fixture[
 export function nextPosterFixture(fixtures: readonly Fixture[], now: Date): Fixture | undefined {
   const today = localISODate(now);
   return fixtures
-    .filter((fixture) => fixture.kind === 'fixture' && fixture.date >= today && !fixture.restricted)
+    .filter((fixture) => fixture.kind === 'fixture' && fixture.date >= today && isPublished(fixture))
     .sort(byTime)[0];
 }
 
@@ -243,6 +242,8 @@ export function groupByDate(fixtures: readonly Fixture[]): { date: string; fixtu
 
 export interface SideSummary {
   team: string;
+  /** U7 to U11. The name is public. The matches are not. */
+  fixturesHidden: boolean;
   next?: Fixture;
   latest?: Fixture;
 }
@@ -256,8 +257,14 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
   const teams = [...new Set(fixtures.map((fixture) => fixture.team))];
   return teams
     .map((team) => {
+      const hidden = teamFixturesHidden(team);
       const rows = fixtures.filter((fixture) => fixture.team === team);
-      return { team, next: nextPosterFixture(rows, now), latest: latestResult(rows) };
+      return {
+        team,
+        fixturesHidden: hidden,
+        next: hidden ? undefined : nextPosterFixture(rows, now),
+        latest: hidden ? undefined : latestResult(rows),
+      };
     })
     .sort((a, b) => {
       const ageA = ageGroup(a.team) ?? Number.POSITIVE_INFINITY;

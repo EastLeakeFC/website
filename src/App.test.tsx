@@ -191,8 +191,11 @@ describe('public site', () => {
     renderAt('/teams/bantams');
     expect(await screen.findByRole('heading', { name: 'Bantams White U12' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Bantams Black U15' })).toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Bantams Black U8' })).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Bantams Black U11' })).not.toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bantams Black U11' })).toBeInTheDocument();
+    expect(screen.getAllByText('Fixtures are not published for this age.')).toHaveLength(2);
+    expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
+    expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'All Bantams matchdays' })).toHaveAttribute('href', '/fixtures?section=bantams');
   });
 
