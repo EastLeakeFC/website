@@ -55,7 +55,7 @@ Nothing below is guessed in the UI.
 | 6 | A Ladies crest, or keep the wordmark | `crest: null` on the Ladies section | Someone commissioning artwork |
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
-| 9 | Committee names, roles, and their @eastleakefc.co.uk addresses | `COMMITTEE` in `src/content/site.ts` | The committee. Do not invent a name or a role inbox |
+| 9 | Committee names, roles, and their @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Two examples are in the file. Replace the stand-in before this is treated as the real committee |
 | 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | `DOCUMENTS` in `src/content/site.ts` | Whoever uploads the file. Do not link a path that 404s |
 
 Until decision 1 is filled in, **Pay fees** opens `/join`, which says the link
@@ -64,7 +64,7 @@ is not connected and points at the three Facebook pages.
 ## Todos
 
 - [ ] Answer the decisions above before this replaces the holding page on `main`.
-- [ ] Add the committee to `COMMITTEE`. Each email must be `@eastleakefc.co.uk`.
+- [ ] Replace the example committee in `src/content/links.json` with the real officers. Each email must be `@eastleakefc.co.uk`.
 - [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `DOCUMENTS`. The Bantams matchday sheet is already linked.
 - [ ] Set `FEES_URL` to the club’s Team Fee Pay link, not the Team Fee Pay marketing homepage.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.

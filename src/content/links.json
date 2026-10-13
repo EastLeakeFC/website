@@ -52,5 +52,16 @@
       "image": false
     }
   ],
-  "committee": []
+  "committee": [
+    {
+      "name": "Scott Adams",
+      "role": "Digital",
+      "email": "digital@eastleakefc.co.uk"
+    },
+    {
+      "name": "Example Officer",
+      "role": "Secretary",
+      "email": "secretary@eastleakefc.co.uk"
+    }
+  ]
 }

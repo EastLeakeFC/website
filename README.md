@@ -48,10 +48,10 @@ proxies that same path. U11-and-below opposition, venues and scores stay
 redacted, because the feed already redacts them. The fixtures page shows seven
 days ahead and seven back, not the whole season.
 
-`/club` lists the other public files and the committee, once names are added
-to `COMMITTEE` in `src/content/site.ts`. The Bantams matchday sheet is shown
-on Find us. A committee email has to be `@eastleakefc.co.uk`. Do not link a
-public file that is not there.
+`/club` lists the other public files and the committee in `committee` inside
+`src/content/links.json`. The Bantams matchday sheet is shown on Find us. A
+committee email has to be `@eastleakefc.co.uk`. Do not link a public file that
+is not there.
 
 ### The crests
 
