@@ -68,7 +68,6 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
 
       <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
       {status === 'loading' ? <p className="empty">{COPY.fixtures.loading}</p> : null}
-      {status === 'error' ? <p className="empty">{COPY.fixtures.error}</p> : null}
       {status === 'ready' && next ? <MatchCard fixture={next} showSection={false} /> : null}
       {status === 'ready' && !next ? <p className="empty">{COPY.team.nothingYet}</p> : null}
 

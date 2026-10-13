@@ -16,13 +16,12 @@ function Board({
   showSection,
   empty,
 }: {
-  status: 'loading' | 'ready' | 'error';
+  status: 'loading' | 'ready';
   fixtures: readonly Fixture[];
   showSection: boolean;
   empty: string;
 }) {
   if (status === 'loading') return <p className="empty">{COPY.fixtures.loading}</p>;
-  if (status === 'error') return <p className="empty">{COPY.fixtures.error}</p>;
   return <MatchdayBoard fixtures={fixtures} showSection={showSection} empty={empty} />;
 }
 

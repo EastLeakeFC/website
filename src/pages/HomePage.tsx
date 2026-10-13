@@ -23,8 +23,6 @@ export function HomePage() {
           <div>
             {status === 'loading' ? (
               <h1>{COPY.home.loading}</h1>
-            ) : status === 'error' ? (
-              <h1>{COPY.home.error}</h1>
             ) : next ? (
               <>
                 <p className="kicker">

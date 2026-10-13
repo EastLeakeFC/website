@@ -47,7 +47,9 @@ Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
 proxies that same path. U7 to U11 are listed on their section page. Their
 fixtures are not. A published matchday is ordered by kickoff, then youngest
 age group. Upcoming and results are separate tabs. The fixtures page shows seven days
-ahead and seven back, not the whole season.
+ahead and seven back, not the whole season. If the feed does not answer, the
+browser shows the last card it loaded. It does not put an outage message on
+the page.
 
 `/club` lists the other public files and the committee in `committee` inside
 `src/content/links.json`. The Bantams matchday sheet is shown on Find us. A

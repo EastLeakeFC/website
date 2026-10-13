@@ -2,6 +2,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
+import { fixturesFromFeed } from './content/fixtures';
+import { FEED_CACHE_KEY } from './content/FixturesProvider';
 import { COMMITTEE, FEES_URL, LINKS, SECTIONS } from './content/site';
 import type { ClubFeed } from './content/fixtures';
 
@@ -97,6 +99,7 @@ function renderAt(path: string) {
 
 describe('public site', () => {
   beforeEach(() => {
+    localStorage.clear();
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 9, 13, 12, 0, 0));
     vi.stubGlobal(
@@ -111,6 +114,36 @@ describe('public site', () => {
   afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
+  });
+
+  it('keeps the last card when the feed does not answer', async () => {
+    localStorage.setItem(
+      FEED_CACHE_KEY,
+      JSON.stringify({ fixtures: fixturesFromFeed(FEED), policy: FEED.compliance?.policy ?? null }),
+    );
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('down');
+      }),
+    );
+    renderAt('/');
+    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins versus Ashland Rovers/ })).toBeInTheDocument();
+    expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
+  });
+
+  it('stays on the club front when there is no card yet', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('down');
+      }),
+    );
+    renderAt('/');
+    expect(await screen.findByRole('heading', { level: 1, name: 'No fixture published yet.' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
+    expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
 
   it('opens on the next named fixture and gives the three sections equal doors', async () => {

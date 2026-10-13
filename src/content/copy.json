@@ -25,7 +25,6 @@
     "versus": "vs",
     "versusWord": " versus ",
     "loading": "Loading fixtures…",
-    "error": "Fixtures could not be loaded.",
     "nothingYet": "Nothing listed here yet.",
     "all": "All",
     "filterLabel": "Filter by section"
@@ -33,7 +32,6 @@
   "home": {
     "title": "East Leake FC",
     "loading": "Loading fixtures…",
-    "error": "Fixtures could not be loaded.",
     "none": "No fixture published yet.",
     "allFixtures": "All fixtures",
     "doorsTitle": "Bantams, Ladies and Robins.",
