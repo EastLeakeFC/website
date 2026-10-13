@@ -141,7 +141,7 @@ describe('public site', () => {
       }),
     );
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: 'No fixture published yet.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'No game listed.' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
@@ -298,7 +298,7 @@ describe('public site', () => {
 
   it('says plainly that registration does not happen on this site', () => {
     renderAt('/privacy');
-    expect(screen.getByText(/does not ask you to create an account/)).toBeInTheDocument();
+    expect(screen.getByText(/don’t need an account/)).toBeInTheDocument();
     expect(screen.getByText(/no registration form/)).toBeInTheDocument();
   });
 

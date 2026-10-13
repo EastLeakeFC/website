@@ -61,7 +61,6 @@ export function HomePage() {
 
       <section className="wrap doors-section">
         <h2 className="doors-title">{COPY.home.doorsTitle}</h2>
-        <p className="lede">{COPY.home.doorsLede}</p>
         <SectionDoors />
       </section>
 

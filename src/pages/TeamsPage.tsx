@@ -8,7 +8,6 @@ export function TeamsPage() {
   return (
     <div className="wrap page">
       <h1>{COPY.teams.title}</h1>
-      <p className="lede">{COPY.teams.lede}</p>
       <SectionDoors />
       {TRAINING.length > 0 ? (
         <>

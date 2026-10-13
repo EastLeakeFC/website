@@ -25,32 +25,30 @@
     "played": "Played",
     "versus": "vs",
     "versusWord": " versus ",
-    "loading": "Loading fixtures…",
-    "nothingYet": "Nothing listed here yet."
+    "loading": "Loading…",
+    "nothingYet": "Nothing yet."
   },
   "home": {
     "title": "East Leake FC",
-    "loading": "Loading fixtures…",
-    "none": "No fixture published yet.",
+    "loading": "Loading…",
+    "none": "No game listed.",
     "doorsTitle": "Bantams, Ladies and Robins.",
-    "doorsLede": "The public site for all three. Fees, registrations and team chat are not on here.",
     "latest": "Latest result"
   },
   "teams": {
     "title": "Teams",
-    "lede": "Three sections, one club. Squad lists are not published here — coaches and parents use Team Fee Pay for that.",
     "trainingTitle": "Training",
-    "trainingLede": "These groups train with the club. They are not on the fixture list."
+    "trainingLede": "No matches."
   },
   "team": {
     "nextTitle": "Next",
     "sidesTitle": "Sides",
     "trainingTitle": "Training",
-    "nothingYet": "Nothing listed here yet.",
-    "noUpcoming": "No upcoming fixture in the feed.",
+    "nothingYet": "No game listed.",
+    "noUpcoming": "No game listed.",
     "trainingOnly": "Training only.",
     "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-    "noSides": "No sides in the feed yet.",
+    "noSides": "No teams listed yet.",
     "nextLine": "Next · {date} · {time} · {where}",
     "lastLine": "Last · {where} · {score} against {opponent}",
     "league": "League",
@@ -66,14 +64,11 @@
   },
   "club": {
     "title": "The club",
-    "lede": "Bantams, Ladies and Robins. One club, and the public side of it.",
+    "lede": "Bantams, Ladies and Robins.",
     "sectionsTitle": "Sections",
-    "sectionsLede": "Youth, women and men. Each section has its own page.",
     "committeeTitle": "Committee",
-    "committeeEmpty": "Club officers use @eastleakefc.co.uk addresses. The names are not published on this page yet.",
+    "committeeEmpty": "Names aren’t on this page yet.",
     "documentsTitle": "Documents",
-    "documentsLede": "Files the club has published. This site links them. It does not store a second copy.",
-    "nextTitle": "From here",
     "findUs": "Find us",
     "fees": "Fees and registration",
     "shop": "Shop",
@@ -81,33 +76,33 @@
   },
   "join": {
     "title": "Fees and registration",
-    "intro": "This website does not take payments, and it does not register players. Pay fees opens the club’s current payments page. Membership is moving to Team Fee Pay.",
-    "continue": "Continue to payments",
-    "notConnected": "The club’s Team Fee Pay link is not connected yet.",
-    "reach": "Reach a section",
-    "until": "Until that link is live, the section Facebook pages are the way in."
+    "intro": "Fees and player registration aren’t taken on this website. Pay fees opens the payments page.",
+    "continue": "Open payments",
+    "notConnected": "Payments aren’t linked from here yet.",
+    "reach": "Sections on Facebook",
+    "until": "Until then, the Facebook pages are the way to get in touch."
   },
   "privacy": {
     "title": "Privacy",
-    "intro": "This is a public website for East Leake FC. It does not ask you to create an account, and it has no registration form.",
+    "intro": "East Leake FC’s website. You don’t need an account, and there’s no registration form.",
     "sections": [
       {
         "heading": "What this site holds",
-        "body": "Nothing about you. There is no database behind these pages. Player names, parent contact details, medical information and payment details are not collected here and must not be added to the pages."
+        "body": "These pages don’t collect personal information. There’s no membership list here, and nowhere to enter player, parent, medical or payment details."
       },
       {
-        "heading": "Who else you might reach",
-        "body": "Facebook, the shop and Pay fees leave this site. Pay fees opens the club’s current payments page. Team Fee Pay will replace that. Those organisations, not this website, handle anything you then submit."
+        "heading": "Other sites",
+        "body": "Facebook, the shop and Pay fees leave this website. What you do on those sites is handled by them."
       },
       {
         "heading": "Hosting",
-        "body": "The pages are served by Cloudflare. That is the host, not a membership system."
+        "body": "The pages are hosted by Cloudflare."
       }
     ]
   },
   "notFound": {
     "title": "Page not found",
-    "body": "That page is not on this site.",
-    "back": "Back to the club"
+    "body": "No page at that address.",
+    "back": "Home"
   }
 }

@@ -21,7 +21,6 @@ export function ClubPage() {
       <p className="lede">{COPY.club.lede}</p>
 
       <h2 className="block-title block-follow">{COPY.club.sectionsTitle}</h2>
-      <p className="lede">{COPY.club.sectionsLede}</p>
       <ul className="club-sections">
         {SECTIONS.map((section) => (
           <li key={section.id}>
@@ -67,7 +66,6 @@ export function ClubPage() {
       )}
 
       <h2 className="block-title block-follow">{COPY.club.documentsTitle}</h2>
-      <p className="lede">{COPY.club.documentsLede}</p>
       <div className="doc-list">
         {DOCUMENTS.map((doc) => {
           const external = doc.href.startsWith('http');
@@ -83,7 +81,6 @@ export function ClubPage() {
         })}
       </div>
 
-      <h2 className="block-title block-follow">{COPY.club.nextTitle}</h2>
       <ul className="club-next">
         <li>
           <Link to={LINKS.routes.visit}>{COPY.club.findUs}</Link>
