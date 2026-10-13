@@ -634,9 +634,58 @@ button {
 }
 
 .doc-card a,
-.committee a {
+.committee a,
+.club-next a {
   color: var(--ink);
   font-weight: 700;
+}
+
+.club-sections,
+.club-next {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.club-section,
+.club-next a {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-height: 44px;
+  padding: 16px 18px;
+  text-decoration: none;
+  color: var(--ink);
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.club-section-line {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.member-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.initials {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-family: var(--font-heading);
+  font-weight: 800;
+  letter-spacing: -0.03em;
 }
 
 .empty {
@@ -740,12 +789,15 @@ address {
     justify-content: flex-end;
   }
 
-  .doors {
+  .doors,
+  .club-sections,
+  .club-next {
     grid-template-columns: repeat(3, 1fr);
   }
 
   .match-grid,
   .side-grid,
+  .doc-list,
   .committee {
     grid-template-columns: 1fr 1fr;
   }

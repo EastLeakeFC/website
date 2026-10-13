@@ -76,11 +76,17 @@
   },
   "club": {
     "title": "The club",
-    "lede": "Public documents, and the people who run East Leake FC.",
-    "documentsTitle": "Documents",
-    "documentsLede": "Files the club has published. This site links them. It does not store a second copy.",
+    "lede": "Bantams, Ladies and Robins. One club, and the public side of it.",
+    "sectionsTitle": "Sections",
+    "sectionsLede": "Youth, women and men. Each section has its own page.",
     "committeeTitle": "Committee",
     "committeeEmpty": "Club officers use @eastleakefc.co.uk addresses. The names are not published on this page yet.",
+    "documentsTitle": "Documents",
+    "documentsLede": "Files the club has published. This site links them. It does not store a second copy.",
+    "nextTitle": "From here",
+    "findUs": "Find us",
+    "fixtures": "Fixtures",
+    "fees": "Fees and registration",
     "openDoc": "Open {title}"
   },
   "join": {

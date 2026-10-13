@@ -1,5 +1,15 @@
-import { COMMITTEE, COPY, DOCUMENTS, fill } from '../content/site';
+import { Link } from 'react-router-dom';
+import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, fixturesPath, LINKS, SECTIONS, teamPath } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
+
+function initials(name: string): string {
+  return name
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]?.toUpperCase() ?? '')
+    .join('');
+}
 
 export function ClubPage() {
   usePageTitle(COPY.club.title);
@@ -9,10 +19,44 @@ export function ClubPage() {
       <h1>{COPY.club.title}</h1>
       <p className="lede">{COPY.club.lede}</p>
 
+      <h2 className="block-title block-follow">{COPY.club.sectionsTitle}</h2>
+      <p className="lede">{COPY.club.sectionsLede}</p>
+      <ul className="club-sections">
+        {SECTIONS.map((section) => (
+          <li key={section.id}>
+            <Link className="club-section" to={teamPath(section.id)} aria-label={section.name}>
+              <span className="committee-role">{section.kicker}</span>
+              <span className="committee-name">{section.name}</span>
+              <span className="club-section-line">{section.line}</span>
+            </Link>
+          </li>
+        ))}
+      </ul>
+
+      <h2 className="block-title block-follow">{COPY.club.committeeTitle}</h2>
+      {COMMITTEE.length === 0 ? (
+        <p className="lede">{COPY.club.committeeEmpty}</p>
+      ) : (
+        <ul className="committee">
+          {COMMITTEE.map((member) => (
+            <li key={member.email}>
+              <span className="committee-role">{member.role}</span>
+              <span className="member-row">
+                <span className="initials" aria-hidden="true">
+                  {initials(member.name)}
+                </span>
+                <span className="committee-name">{member.name}</span>
+              </span>
+              <a href={`mailto:${member.email}`}>{member.email}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+
       <h2 className="block-title block-follow">{COPY.club.documentsTitle}</h2>
       <p className="lede">{COPY.club.documentsLede}</p>
       <div className="doc-list">
-        {DOCUMENTS.filter((doc) => !doc.image).map((doc) => {
+        {DOCUMENTS.map((doc) => {
           const external = doc.href.startsWith('http');
           return (
             <article key={doc.href} className="doc-card">
@@ -26,20 +70,24 @@ export function ClubPage() {
         })}
       </div>
 
-      <h2 className="block-title block-follow">{COPY.club.committeeTitle}</h2>
-      {COMMITTEE.length === 0 ? (
-        <p className="lede">{COPY.club.committeeEmpty}</p>
-      ) : (
-        <ul className="committee">
-          {COMMITTEE.map((member) => (
-            <li key={member.email}>
-              <span className="committee-role">{member.role}</span>
-              <span className="committee-name">{member.name}</span>
-              <a href={`mailto:${member.email}`}>{member.email}</a>
-            </li>
-          ))}
-        </ul>
-      )}
+      <h2 className="block-title block-follow">{COPY.club.nextTitle}</h2>
+      <ul className="club-next">
+        <li>
+          <Link to={LINKS.routes.visit}>{COPY.club.findUs}</Link>
+        </li>
+        <li>
+          <Link to={fixturesPath()}>{COPY.club.fixtures}</Link>
+        </li>
+        <li>
+          {FEES_URL ? (
+            <a href={FEES_URL} target="_blank" rel="noopener noreferrer">
+              {COPY.club.fees}
+            </a>
+          ) : (
+            <Link to={LINKS.routes.join}>{COPY.club.fees}</Link>
+          )}
+        </li>
+      </ul>
     </div>
   );
 }
