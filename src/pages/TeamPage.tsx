@@ -26,7 +26,13 @@ function SideCard({ side }: { side: SideSummary }) {
         <p>{COPY.team.noUpcoming}</p>
       )}
       {!side.fixturesHidden && last && score ? (
-        <p>{fill(COPY.team.lastLine, { score, opponent: shortTeam(last.opponent) })}</p>
+        <p>
+          {fill(COPY.team.lastLine, {
+            where: last.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away,
+            score,
+            opponent: shortTeam(last.opponent),
+          })}
+        </p>
       ) : null}
     </li>
   );

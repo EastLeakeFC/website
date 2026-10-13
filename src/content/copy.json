@@ -51,7 +51,7 @@
     "trainingOnly": "Training only.",
     "noSides": "No sides in the feed yet.",
     "nextLine": "Next · {date} · {time} · {where}",
-    "lastLine": "Last · {score} against {opponent}",
+    "lastLine": "Last · {where} · {score} against {opponent}",
     "league": "League",
     "ground": "Ground",
     "email": "Email",

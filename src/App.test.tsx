@@ -227,6 +227,11 @@ describe('public site', () => {
     expect(screen.getByText(/Stapleford Town FC Ladies/)).toBeInTheDocument();
   });
 
+  it('says whether a last result was home or away', async () => {
+    renderAt('/teams/ladies');
+    expect(await screen.findByText('Last · Away · 0–3 against Stapleford Town FC Ladies')).toBeInTheDocument();
+  });
+
   it('lists the Robins ages even when those sides are not in the feed', async () => {
     renderAt('/teams/robins');
     expect(await screen.findByRole('heading', { name: 'U16' })).toBeInTheDocument();
