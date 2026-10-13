@@ -97,7 +97,7 @@ button {
 .site-header {
   position: sticky;
   top: 0;
-  z-index: 20;
+  z-index: 50;
   height: var(--header-h);
   background: rgba(13, 13, 13, 0.92);
   border-bottom: 1px solid var(--line);
@@ -198,8 +198,11 @@ button {
 
 .mobile-nav {
   position: fixed;
-  inset: var(--header-h) 0 0 0;
-  z-index: 19;
+  top: var(--header-h);
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 40;
   background: var(--bg);
   display: flex;
   flex-direction: column;

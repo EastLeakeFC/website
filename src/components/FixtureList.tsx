@@ -22,6 +22,7 @@ export function FixtureList({
         const meta = showSection
           ? `${section.name} · ${where} · ${fixture.competition}`
           : `${where} · ${fixture.competition}`;
+        const playedOnly = fixture.kind === 'participation';
         return (
           <li key={fixture.id} className="programme-row">
             <div className="programme-when">
@@ -29,17 +30,26 @@ export function FixtureList({
               <div>{fixture.time}</div>
             </div>
             <div className="programme-tie">
-              <span>{sides.home}</span>
-              {score ? (
-                <span className="programme-score">{score}</span>
+              {playedOnly ? (
+                <>
+                  <span>{fixture.team}</span>
+                  <span className="programme-vs">Played</span>
+                </>
               ) : (
-                <span className="programme-vs">vs</span>
+                <>
+                  <span>{sides.home}</span>
+                  {score ? (
+                    <span className="programme-score">{score}</span>
+                  ) : (
+                    <span className="programme-vs">vs</span>
+                  )}
+                  <span>{sides.away}</span>
+                </>
               )}
-              <span>{sides.away}</span>
             </div>
             <div className="programme-meta">
               {meta}
-              <div>{fixture.venue}</div>
+              {fixture.venue ? <div>{fixture.venue}</div> : null}
             </div>
           </li>
         );

@@ -40,8 +40,11 @@ npx wrangler pages dev dist
 ## Crests and section facts
 
 Public copy, Facebook URLs and the crest references live in `src/content/site.ts`.
-Fixtures live in `src/content/fixtures.ts`. The fixture file is sample data
-until `FIXTURES_ARE_PLACEHOLDER` is turned off — see docs/mvp.md.
+Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
+`functions/api/fixtures.ts` fetches
+`https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`. `npm run dev`
+proxies that same path. U11-and-below opposition, venues and scores stay
+redacted, because the feed already redacts them.
 
 ### The crests
 

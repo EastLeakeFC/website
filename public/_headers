@@ -4,6 +4,10 @@
 #
 # 'unsafe-inline' in style-src is required — Mantine injects inline styles.
 # img-src stays 'self' data:, so the crest must be served from this origin.
+# connect-src stays 'self'. The fixture feed is fetched server-side by
+# functions/api/fixtures.ts and read by the browser as /api/fixtures. Do not
+# open connect-src to fixtures.touchlinehq.co.uk — that host sends no CORS
+# header for this site, and the redacted feed should keep one doorway.
 /*
   X-Frame-Options: DENY
   X-Content-Type-Options: nosniff

@@ -1,50 +1,137 @@
 import { describe, expect, it } from 'vitest';
 import {
-  FIXTURES,
-  FIXTURES_ARE_PLACEHOLDER,
   fixturesFor,
+  fixturesFromFeed,
   formatMatchDate,
   latestResult,
-  nextFixture,
+  nextPosterFixture,
+  OPPONENT_WITHHELD,
   scoreLine,
+  sectionForTeam,
   tie,
   upcomingFixtures,
+  type ClubFeed,
 } from './fixtures';
 
 const NOW = new Date(2026, 9, 13, 12, 0, 0);
 
-describe('fixtures', () => {
+const FEED: ClubFeed = {
+  fixtures: [
+    {
+      id: 'u8',
+      date: '2026-10-17',
+      time: '10:00',
+      team: 'East Leake Bantams Black U8',
+      home_away: 'away',
+      opponent: 'Opposition',
+      venue: 'SECRET GROUND',
+      division: 'U8 Saturday',
+      publication_restricted: true,
+    },
+    {
+      id: 'reserves',
+      date: '2026-10-17',
+      time: '14:00',
+      team: 'East Leake Robins Reserves',
+      home_away: 'away',
+      opponent: 'Awsworth Villa Reserves',
+      venue: 'SHILO PARK',
+      division: 'NSL Junior Cup',
+    },
+    {
+      id: 'robins',
+      date: '2026-10-17',
+      time: '14:00',
+      team: 'East Leake Robins',
+      home_away: 'home',
+      opponent: 'Ashland Rovers',
+      venue: 'EAST LEAKE PLAYING FIELDS',
+      division: 'NSL Intermediate Cup',
+    },
+    {
+      id: 'ladies-next',
+      date: '2026-10-18',
+      time: '14:00',
+      team: 'East Leake FC Ladies',
+      home_away: 'home',
+      opponent: 'Ravenshead Reds',
+      venue: 'EAST LEAKE PLAYING FIELDS',
+      division: 'Seniors Div 3',
+    },
+  ],
+  results: [
+    {
+      id: 'ladies-result',
+      date: '2026-10-11',
+      time: '14:00',
+      team: 'East Leake FC Ladies',
+      home_away: 'away',
+      opponent: 'Stapleford Town FC Ladies',
+      venue: '',
+      division: 'Seniors Div 3',
+      home_score: 0,
+      away_score: 3,
+    },
+  ],
+  participation: [
+    {
+      id: 'u11-played',
+      date: '2026-10-11',
+      time: '11:00',
+      team: 'East Leake Bantams Black U11',
+      home_away: 'home',
+      division: 'U11 Sun',
+    },
+  ],
+};
+
+const CARD = fixturesFromFeed(FEED);
+
+describe('feed mapping', () => {
   it('formats a date without going through the UTC clock', () => {
-    expect(formatMatchDate('2028-09-02')).toBe('Sat 2 Sep');
+    expect(formatMatchDate('2026-10-17')).toBe('Sat 17 Oct');
   });
 
-  it('picks the soonest unplayed fixture as next', () => {
-    const next = nextFixture(FIXTURES, NOW);
-    expect(next?.id).toBe('sample-robins-next');
-    expect(upcomingFixtures(FIXTURES, NOW).map((fixture) => fixture.id)).toEqual([
-      'sample-robins-next',
-      'sample-ladies-next',
-      'sample-bantams-next',
+  it('files teams onto the three doors by the name the feed uses', () => {
+    expect(sectionForTeam('East Leake FC Ladies')).toBe('ladies');
+    expect(sectionForTeam('East Leake FC U10 Bantams Girls Red')).toBe('bantams');
+    expect(sectionForTeam('East Leake Robins')).toBe('robins');
+    expect(sectionForTeam('East Leake Robins Reserves')).toBe('robins');
+    expect(sectionForTeam('East Leake Robins Blue U18 Sun')).toBe('robins');
+    expect(sectionForTeam('East Leake FC Robins Vets')).toBe('robins');
+  });
+
+  it('drops the opponent and venue the feed redacted, and does not invent a score', () => {
+    const youth = CARD.find((fixture) => fixture.id === 'u8')!;
+    expect(youth.opponent).toBe(OPPONENT_WITHHELD);
+    expect(youth.venue).toBe('');
+    expect(youth.restricted).toBe(true);
+    expect(scoreLine(youth)).toBeNull();
+    const played = CARD.find((fixture) => fixture.id === 'u11-played')!;
+    expect(played.kind).toBe('participation');
+    expect(played.opponent).toBe(OPPONENT_WITHHELD);
+    expect(scoreLine(played)).toBeNull();
+  });
+
+  it('keeps a real result, home goals first', () => {
+    const latest = latestResult(CARD);
+    expect(latest?.id).toBe('ladies-result');
+    expect(tie(latest!)).toEqual({ home: 'Stapleford Town FC Ladies', away: 'East Leake FC Ladies' });
+    expect(scoreLine(latest!)).toBe('0–3');
+  });
+
+  it('posters the soonest named fixture, not an earlier redacted youth game', () => {
+    const poster = nextPosterFixture(CARD, NOW);
+    expect(poster?.id).toBe('robins');
+    expect(upcomingFixtures(CARD, NOW).map((fixture) => fixture.id)).toEqual([
+      'u8',
+      'robins',
+      'reserves',
+      'ladies-next',
     ]);
   });
 
-  it('orders results with the most recent first, home goals first', () => {
-    const latest = latestResult(FIXTURES);
-    expect(latest?.id).toBe('sample-bantams-result');
-    expect(tie(latest!)).toEqual({ home: 'Sample Town', away: 'East Leake Bantams' });
-    expect(scoreLine(latest!)).toBe('1–1');
-  });
-
-  it('can filter a section without dropping the others from the source list', () => {
-    expect(fixturesFor(FIXTURES, 'ladies').map((fixture) => fixture.id)).toEqual(['sample-ladies-next']);
-    expect(FIXTURES).toHaveLength(5);
-  });
-
-  it('keeps every opponent obviously fake while the card is still a sample', () => {
-    if (!FIXTURES_ARE_PLACEHOLDER) return;
-    for (const fixture of FIXTURES) {
-      expect(fixture.opponent).toContain('Sample');
-      expect(fixture.opponent).not.toMatch(/East Leake/i);
-    }
+  it('can filter a section without dropping the others from the card', () => {
+    expect(fixturesFor(CARD, 'ladies').map((fixture) => fixture.id)).toEqual(['ladies-next', 'ladies-result']);
   });
 });

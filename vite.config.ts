@@ -11,6 +11,17 @@ export default defineConfig({
   build: {
     outDir: 'dist',
   },
+  // Dev only. Production and the Cloudflare preview hit functions/api/fixtures.ts,
+  // which is what the CSP allows (`connect-src 'self'`).
+  server: {
+    proxy: {
+      '/api/fixtures': {
+        target: 'https://fixtures.touchlinehq.co.uk',
+        changeOrigin: true,
+        rewrite: () => '/feeds/clubs/east-leake.json',
+      },
+    },
+  },
   test: {
     environment: 'jsdom',
     include: ['src/**/*.test.{ts,tsx}', 'functions/**/*.test.ts'],

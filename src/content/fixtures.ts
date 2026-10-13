@@ -1,101 +1,102 @@
-import { sectionById, type SectionId } from './site';
+import { type SectionId } from './site';
 
 /**
- * Decision 7 in docs/mvp.md.
- * Flip this to false only when every row in FIXTURES is a real match.
- * While it is true, the site shows a notice and the tests refuse any
- * opponent name that does not contain "Sample".
+ * The club card comes from the Full-Time scrape published at
+ * fixtures.touchlinehq.co.uk. The browser never calls that host — CSP and
+ * CORS both forbid it — so the pages request `/api/fixtures`, and
+ * `functions/api/fixtures.ts` fetches the feed.
+ *
+ * U11 and below are already redacted in the feed. This file does not put an
+ * opponent, a venue or a score back.
  */
-export const FIXTURES_ARE_PLACEHOLDER = true;
+
+export const OPPONENT_WITHHELD = 'Opponent not published';
+
+export type FixtureKind = 'fixture' | 'result' | 'participation';
 
 export interface Fixture {
   id: string;
   sectionId: SectionId;
-  /** YYYY-MM-DD */
+  /** The side named in the feed, e.g. "East Leake Robins Reserves". */
+  team: string;
   date: string;
-  /** HH:MM, 24-hour, local. */
   time: string;
   at: 'home' | 'away';
   opponent: string;
   venue: string;
   competition: string;
-  /** Goals by the home side. Null until the match is played. */
   homeGoals: number | null;
   awayGoals: number | null;
+  /** FA youth redaction. Opponent and venue must not be shown. */
+  restricted: boolean;
+  kind: FixtureKind;
+}
+
+export interface FeedRow {
+  id: string;
+  date: string;
+  time: string;
+  team: string;
+  home_away: 'home' | 'away';
+  opponent?: string;
+  venue?: string;
+  division?: string;
+  league?: string;
+  home_score?: number | null;
+  away_score?: number | null;
+  publication_restricted?: boolean;
+}
+
+export interface ClubFeed {
+  compliance?: { policy?: string };
+  fixtures?: FeedRow[];
+  results?: FeedRow[];
+  participation?: FeedRow[];
 }
 
 /**
- * Example card, so the layout can be reviewed. None of these matches happened.
- * Dates are pinned far enough out that the hero still has a "next" fixture
- * through 2028; replace the file rather than sliding the dates along.
+ * Three doors, assigned from the name the feed already uses.
+ * "Bantams" → youth door, "Ladies" → women's door, anything else carrying
+ * "Robins" (first team, reserves, vets, U16, U18) → Robins door.
  */
-export const FIXTURES: readonly Fixture[] = [
-  {
-    id: 'sample-robins-result',
-    sectionId: 'robins',
-    date: '2024-11-09',
-    time: '15:00',
-    at: 'home',
-    opponent: 'Sample Athletic',
-    venue: 'Costock Road',
-    competition: 'League',
-    homeGoals: 2,
-    awayGoals: 0,
-  },
-  {
-    id: 'sample-bantams-result',
-    sectionId: 'bantams',
-    date: '2024-11-16',
-    time: '10:30',
-    at: 'away',
-    opponent: 'Sample Town',
-    venue: 'Sample Road',
-    competition: 'League',
-    homeGoals: 1,
-    awayGoals: 1,
-  },
-  {
-    id: 'sample-robins-next',
-    sectionId: 'robins',
-    date: '2028-09-02',
-    time: '15:00',
-    at: 'home',
-    opponent: 'Sample United',
-    venue: 'Costock Road',
-    competition: 'League',
-    homeGoals: null,
-    awayGoals: null,
-  },
-  {
-    id: 'sample-ladies-next',
-    sectionId: 'ladies',
-    date: '2028-09-09',
-    time: '14:00',
-    at: 'home',
-    opponent: 'Sample Rovers',
-    venue: 'Costock Road',
-    competition: 'League',
-    homeGoals: null,
-    awayGoals: null,
-  },
-  {
-    id: 'sample-bantams-next',
-    sectionId: 'bantams',
-    date: '2028-09-16',
-    time: '10:30',
-    at: 'away',
-    opponent: 'Sample Villa',
-    venue: 'Sample Road',
-    competition: 'League',
-    homeGoals: null,
-    awayGoals: null,
-  },
-];
+export function sectionForTeam(team: string): SectionId {
+  const name = team.toLowerCase();
+  if (name.includes('ladies')) return 'ladies';
+  if (name.includes('bantams')) return 'bantams';
+  return 'robins';
+}
+
+function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
+  const restricted = kind === 'participation' || row.publication_restricted === true;
+  const goalsKnown = kind === 'result' && typeof row.home_score === 'number' && typeof row.away_score === 'number';
+  return {
+    id: row.id,
+    sectionId: sectionForTeam(row.team),
+    team: row.team,
+    date: row.date,
+    time: row.time,
+    at: row.home_away,
+    opponent: restricted ? OPPONENT_WITHHELD : (row.opponent ?? ''),
+    venue: restricted ? '' : (row.venue ?? ''),
+    competition: row.division || row.league || '',
+    homeGoals: goalsKnown ? row.home_score! : null,
+    awayGoals: goalsKnown ? row.away_score! : null,
+    restricted,
+    kind,
+  };
+}
+
+export function fixturesFromFeed(feed: ClubFeed): Fixture[] {
+  return [
+    ...(feed.fixtures ?? []).map((row) => mapRow(row, 'fixture')),
+    ...(feed.results ?? []).map((row) => mapRow(row, 'result')),
+    ...(feed.participation ?? []).map((row) => mapRow(row, 'participation')),
+  ];
+}
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'] as const;
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'] as const;
 
-/** Local calendar date, YYYY-MM-DD. Not UTC — a late kick-off must not slip a day. */
 export function localISODate(now: Date): string {
   const month = String(now.getMonth() + 1).padStart(2, '0');
   const day = String(now.getDate()).padStart(2, '0');
@@ -108,40 +109,44 @@ export function formatMatchDate(iso: string): string {
   return `${DAYS[date.getDay()]} ${day} ${MONTHS[month - 1]}`;
 }
 
-export function isPlayed(fixture: Fixture): boolean {
-  return fixture.homeGoals !== null && fixture.awayGoals !== null;
-}
-
 export function tie(fixture: Fixture): { home: string; away: string } {
-  const us = sectionById(fixture.sectionId).tieName;
-  if (fixture.at === 'home') return { home: us, away: fixture.opponent };
-  return { home: fixture.opponent, away: us };
+  if (fixture.at === 'home') return { home: fixture.team, away: fixture.opponent };
+  return { home: fixture.opponent, away: fixture.team };
 }
 
 export function scoreLine(fixture: Fixture): string | null {
-  if (!isPlayed(fixture)) return null;
+  if (fixture.homeGoals === null || fixture.awayGoals === null) return null;
   return `${fixture.homeGoals}–${fixture.awayGoals}`;
 }
 
+/** Same kick-off: the first team is the poster, a redacted youth game is not. */
+function posterRank(fixture: Fixture): number {
+  if (fixture.restricted) return 2;
+  if (fixture.team === 'East Leake Robins') return 0;
+  return 1;
+}
+
 function byKickoff(a: Fixture, b: Fixture): number {
-  return a.date.localeCompare(b.date) || a.time.localeCompare(b.time);
+  return a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || posterRank(a) - posterRank(b);
 }
 
 export function upcomingFixtures(fixtures: readonly Fixture[], now: Date): Fixture[] {
   const today = localISODate(now);
-  return fixtures.filter((fixture) => !isPlayed(fixture) && fixture.date >= today).sort(byKickoff);
+  return fixtures.filter((fixture) => fixture.kind === 'fixture' && fixture.date >= today).sort(byKickoff);
 }
 
 export function resultFixtures(fixtures: readonly Fixture[]): Fixture[] {
-  return fixtures.filter(isPlayed).sort((a, b) => byKickoff(b, a));
+  return fixtures.filter((fixture) => fixture.kind !== 'fixture').sort((a, b) => byKickoff(b, a));
 }
 
-export function nextFixture(fixtures: readonly Fixture[], now: Date): Fixture | undefined {
-  return upcomingFixtures(fixtures, now)[0];
+/** Soonest fixture whose opponent the feed is allowed to name. */
+export function nextPosterFixture(fixtures: readonly Fixture[], now: Date): Fixture | undefined {
+  const upcoming = upcomingFixtures(fixtures, now);
+  return upcoming.find((fixture) => !fixture.restricted) ?? upcoming[0];
 }
 
 export function latestResult(fixtures: readonly Fixture[]): Fixture | undefined {
-  return resultFixtures(fixtures)[0];
+  return resultFixtures(fixtures).find((fixture) => fixture.kind === 'result');
 }
 
 export function fixturesFor(fixtures: readonly Fixture[], sectionId: SectionId): Fixture[] {

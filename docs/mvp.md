@@ -23,30 +23,34 @@ an explicit reason, not a quiet addition.
 - No payment form, no card details, no GoCardless, no shop checkout.
 - No player registration form, and no children’s names, squad lists, medical
   notes or parent contact details.
-- No database. Content is files in this repo.
+- No database. The fixture card is read from the existing Full-Time feed
+  (`fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`) through
+  `/api/fixtures`. It is not typed in by hand, and it is not stored here.
+- U11 and below stay redacted the way the feed already redacts them. This site
+  does not fill an opponent, a venue or a score back in.
 - No club-wide contact form until there is a real inbox to send it to.
-- Placeholder fixtures must not be treated as the club’s card. The orange
-  notice stays up while `FIXTURES_ARE_PLACEHOLDER` in `src/content/fixtures.ts`
-  is true, and the tests reject an opponent name that does not contain “Sample”.
 - Ladies stay a full section with no badge, until artwork exists. Do not borrow
   another section’s crest to fill the gap.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
 
+Teams are filed onto the three doors by the name in the feed: “Bantams” to the
+youth door, “Ladies” to the women’s door, and every other Robins side (first
+team, reserves, vets, U16, U18) to the Robins door.
+
 ## Required decisions
 
-Nothing below is guessed in the UI. The page says less, rather than inventing
-an age group or a training night.
+Nothing below is guessed in the UI.
 
 | # | Decision | Where it lands | Blocked on |
 | --- | --- | --- | --- |
 | 1 | The club’s Team Fee Pay link | `FEES_URL` in `src/content/site.ts` | Whoever sets the club up on Team Fee Pay |
 | 2 | A club-wide email, or “section emails only” | Visit page, and only then a contact path | Committee |
-| 3 | Which ground each section actually uses | `src/content/site.ts` and the Find us page | Section leads. Costock Road is published for the Robins only |
-| 4 | League name and Full-Time table URL per section | Team pages, then a link from Fixtures | Section leads. Robins are listed as Nottinghamshire Senior League; the division is **not** printed |
-| 5 | Age groups and training nights worth publishing | Team pages, one line each, once someone writes them | Section leads |
+| 3 | Which ground each section actually uses | `src/content/site.ts` and the Find us page | Section leads. Costock Road is published for the Robins only. The feed’s home venue is “East Leake Playing Fields” |
+| 4 | Full-Time table URL per section | Team pages, then a link from Fixtures | Section leads. League names now come from the feed |
+| 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads |
 | 6 | A Ladies crest, or keep the wordmark | `crest: null` on the Ladies section | Someone commissioning artwork |
-| 7 | Who replaces the sample fixtures, and how often | `src/content/fixtures.ts`, then set `FIXTURES_ARE_PLACEHOLDER` to false | A named person. Not “the committee” as a group |
+| 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
 
 Until decision 1 is filled in, **Pay fees** opens `/join`, which says the link
@@ -54,19 +58,17 @@ is not connected and points at the three Facebook pages.
 
 ## Todos
 
-- [ ] Answer decisions 1–8. Do not merge to `main` with the sample card still in place if supporters might read it as real — the notice is there, and it should not be doing that job on the public domain.
-- [ ] Replace `FIXTURES` with this season’s matches and set `FIXTURES_ARE_PLACEHOLDER` to `false`.
+- [ ] Answer the decisions above before this replaces the holding page on `main`.
 - [ ] Set `FEES_URL` to the club’s Team Fee Pay link, not the Team Fee Pay marketing homepage.
-- [ ] Add each section’s Full-Time URL next to the fixtures, once decision 4 is known.
+- [ ] Add each section’s Full-Time URL once decision 4 is known.
 - [ ] Drop a Ladies crest in `public/images/` and point the Ladies section at it, or record that the wordmark stays.
 - [ ] Read the privacy page once before this is the live site. It matches a site that stores nothing; it will be wrong if a form is added later.
-- [ ] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop.
+- [ ] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop. The menu is portalled onto the page so it sits above the content.
 - [ ] Leave clubsPlatform in place until Team Fee Pay is actually collecting, then stop sending anyone there to pay.
 
 ## What is already safe to edit
 
 - Copy and addresses in `src/content/site.ts`.
-- Matches in `src/content/fixtures.ts`.
 - Crest files in `public/images/`. Keep the Bantams and Robins width match described in the README. The favicon stays the plain orange hexagon until a club-wide mark exists.
 
 Facebook URLs are asserted exactly in `src/App.test.tsx`. Change the test in the same commit as the address.

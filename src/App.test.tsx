@@ -1,8 +1,71 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { render, screen, fireEvent } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
 import { FEES_URL, SECTIONS } from './content/site';
+import type { ClubFeed } from './content/fixtures';
+
+const FEED: ClubFeed = {
+  compliance: {
+    policy: 'Results are not published for teams at U11 and below.',
+  },
+  fixtures: [
+    {
+      id: 'u8',
+      date: '2026-10-17',
+      time: '10:00',
+      team: 'East Leake Bantams Black U8',
+      home_away: 'away',
+      opponent: 'Opposition',
+      venue: 'SECRET GROUND',
+      division: 'U8 Saturday',
+      publication_restricted: true,
+    },
+    {
+      id: 'robins',
+      date: '2026-10-17',
+      time: '14:00',
+      team: 'East Leake Robins',
+      home_away: 'home',
+      opponent: 'Ashland Rovers',
+      venue: 'EAST LEAKE PLAYING FIELDS',
+      division: 'NSL Intermediate Cup',
+    },
+    {
+      id: 'ladies-next',
+      date: '2026-10-18',
+      time: '14:00',
+      team: 'East Leake FC Ladies',
+      home_away: 'home',
+      opponent: 'Ravenshead Reds',
+      venue: 'EAST LEAKE PLAYING FIELDS',
+      division: 'Seniors Div 3',
+    },
+  ],
+  results: [
+    {
+      id: 'ladies-result',
+      date: '2026-10-11',
+      time: '14:00',
+      team: 'East Leake FC Ladies',
+      home_away: 'away',
+      opponent: 'Stapleford Town FC Ladies',
+      division: 'Seniors Div 3',
+      home_score: 0,
+      away_score: 3,
+    },
+  ],
+  participation: [
+    {
+      id: 'u11-played',
+      date: '2026-10-11',
+      time: '11:00',
+      team: 'East Leake Bantams Black U11',
+      home_away: 'home',
+      division: 'U11 Sun',
+    },
+  ],
+};
 
 function renderAt(path: string) {
   return render(
@@ -16,17 +79,25 @@ describe('public site', () => {
   beforeEach(() => {
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 9, 13, 12, 0, 0));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (url: string) => {
+        if (url !== '/api/fixtures') throw new Error(url);
+        return { ok: true, json: async () => FEED };
+      }),
+    );
   });
 
   afterEach(() => {
     vi.useRealTimers();
+    vi.unstubAllGlobals();
   });
 
-  it('opens on the next fixture and gives the three sections equal doors', () => {
+  it('opens on the next named fixture and gives the three sections equal doors', async () => {
     renderAt('/');
 
-    expect(screen.getByRole('heading', { level: 1, name: /East Leake Robins versus Sample United/ })).toBeInTheDocument();
-    expect(screen.getByText(/Sample fixtures, for layout only/)).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins versus Ashland Rovers/ })).toBeInTheDocument();
+    expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toHaveAttribute('href', '/teams/bantams');
     expect(screen.getByRole('link', { name: 'Ladies' })).toHaveAttribute('href', '/teams/ladies');
     expect(screen.getByRole('link', { name: 'Robins' })).toHaveAttribute('href', '/teams/robins');
@@ -35,7 +106,7 @@ describe('public site', () => {
     expect(screen.getByAltText('East Leake Robins Football Club crest')).toBeInTheDocument();
   });
 
-  it('does not publish a squad, a form, or a payment link', () => {
+  it('does not publish a squad, a form, or a payment link', async () => {
     for (const path of ['/', '/teams', '/teams/bantams', '/fixtures', '/visit', '/join', '/privacy']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
@@ -69,18 +140,24 @@ describe('public site', () => {
     }
   });
 
-  it('filters the card without presenting sample opponents as a bare list of real clubs', () => {
+  it('filters the card and keeps a redacted youth game redacted', async () => {
     renderAt('/fixtures?section=ladies');
     expect(screen.getByRole('button', { name: 'Ladies' })).toHaveAttribute('aria-pressed', 'true');
-    expect(screen.getByText('Sample Rovers')).toBeInTheDocument();
-    expect(screen.queryByText('Sample United')).not.toBeInTheDocument();
+    expect(await screen.findByText('Ravenshead Reds')).toBeInTheDocument();
+    expect(screen.queryByText('Ashland Rovers')).not.toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole('button', { name: 'All' }));
+    expect(await screen.findByText('Opponent not published')).toBeInTheDocument();
+    expect(screen.getByText('Played')).toBeInTheDocument();
+    expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
+    expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
   });
 
-  it('can switch the filter', () => {
+  it('can switch the filter', async () => {
     renderAt('/fixtures');
     fireEvent.click(screen.getByRole('button', { name: 'Bantams' }));
-    expect(screen.getByText('Sample Villa')).toBeInTheDocument();
-    expect(screen.queryByText('Sample Rovers')).not.toBeInTheDocument();
+    expect(await screen.findByText('East Leake Bantams Black U8')).toBeInTheDocument();
+    expect(screen.queryByText('Ravenshead Reds')).not.toBeInTheDocument();
   });
 
   it('names the Robins ground and refuses to treat it as every section’s pitch', () => {
@@ -102,5 +179,13 @@ describe('public site', () => {
     unmount();
     renderAt('/teams/under-5s');
     expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+  });
+
+  it('opens the menu above the page, with the whole Home label', () => {
+    renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const menu = screen.getByRole('navigation', { name: 'Menu' });
+    expect(menu.parentElement).toBe(document.body);
+    expect(within(menu).getByRole('link', { name: 'Home' })).toBeVisible();
   });
 });

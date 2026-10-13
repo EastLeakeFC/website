@@ -53,7 +53,7 @@ export const SECTIONS: readonly Section[] = [
     kicker: 'Youth',
     line: 'Youth football at the club.',
     about:
-      'East Leake’s youth section. Age groups, training nights and the league table are not published on this site yet.',
+      'East Leake’s youth section. Age groups are on the fixtures page, which is filled from the club’s Full-Time feed.',
     crest: {
       src: '/images/bantams.webp',
       alt: 'East Leake Bantams F.C. crest',
@@ -73,16 +73,16 @@ export const SECTIONS: readonly Section[] = [
     name: 'Ladies',
     tieName: 'East Leake Ladies',
     kicker: 'Women’s',
-    line: 'Women’s football at the club.',
+    line: 'Seniors Division 3.',
     about:
-      'East Leake’s women’s section. There is no crest for the Ladies yet, so the name is used instead of a badge.',
+      'East Leake’s women’s section, in the Nottinghamshire Girls and Ladies League. There is no crest yet, so the name is used instead of a badge.',
     crest: null,
     facebook: {
       href: 'https://www.facebook.com/groups/639543017812958',
       label: 'Ladies on Facebook',
     },
     email: null,
-    league: null,
+    league: 'Nottinghamshire Girls and Ladies League, Seniors Division 3',
     ground: null,
   },
   {
@@ -90,8 +90,9 @@ export const SECTIONS: readonly Section[] = [
     name: 'Robins',
     tieName: 'East Leake Robins',
     kicker: 'Men’s',
-    line: 'Nottinghamshire Senior League.',
-    about: 'East Leake’s men’s side, in the Nottinghamshire Senior League.',
+    line: 'Nottinghamshire Senior League, Division One.',
+    about:
+      'The men’s first team. Reserves, vets and the older youth sides that the feed names as Robins are listed with them.',
     crest: {
       src: '/images/robins.png',
       alt: 'East Leake Robins Football Club crest',
@@ -103,7 +104,7 @@ export const SECTIONS: readonly Section[] = [
       label: 'Robins on Facebook',
     },
     email: 'eastleakerobinsfc@gmail.com',
-    league: 'Nottinghamshire Senior League',
+    league: 'Nottinghamshire Senior League, Division One',
     ground: 'Costock Road, East Leake',
   },
 ];

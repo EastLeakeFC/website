@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconMenu2, IconX } from '@tabler/icons-react';
 import { FEES_URL, NAV, SECTIONS } from '../content/site';
@@ -79,21 +80,24 @@ export function SiteHeader() {
           <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
         </button>
       </div>
-      {open ? (
-        <nav id="site-menu" className="mobile-nav" aria-label="Menu">
-          {NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-          <FeesLink className="fees-link" />
-        </nav>
-      ) : null}
+      {open
+        ? createPortal(
+            <nav id="site-menu" className="mobile-nav" aria-label="Menu">
+              {NAV.map((item) => (
+                <NavLink
+                  key={item.to}
+                  to={item.to}
+                  end={item.end}
+                  className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                >
+                  {item.label}
+                </NavLink>
+              ))}
+              <FeesLink className="fees-link" />
+            </nav>,
+            document.body,
+          )
+        : null}
     </header>
   );
 }
