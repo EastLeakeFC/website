@@ -1,5 +1,6 @@
 import { SectionDoors } from '../components/SectionDoors';
-import { COPY } from '../content/site';
+import { TrainingGroups } from '../components/TrainingGroups';
+import { COPY, TRAINING } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 export function TeamsPage() {
@@ -9,6 +10,9 @@ export function TeamsPage() {
       <h1>{COPY.teams.title}</h1>
       <p className="lede">{COPY.teams.lede}</p>
       <SectionDoors />
+      <h2 className="block-title block-follow">{COPY.teams.trainingTitle}</h2>
+      <p className="lede">{COPY.teams.trainingLede}</p>
+      <TrainingGroups groups={TRAINING} />
     </div>
   );
 }

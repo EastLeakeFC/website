@@ -6,6 +6,7 @@
 import copyJson from './copy.json';
 import linksJson from './links.json';
 import sectionsJson from './sections.json';
+import trainingJson from './training.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -71,6 +72,20 @@ export interface CommitteeMember {
 }
 
 export const COMMITTEE = linksJson.committee as readonly CommitteeMember[];
+
+export interface TrainingGroup {
+  id: string;
+  /** Which section page lists this group. Null means it is club-wide. */
+  sectionId: string | null;
+  name: string;
+  line: string;
+}
+
+export const TRAINING = trainingJson as readonly TrainingGroup[];
+
+export function trainingFor(sectionId: string): readonly TrainingGroup[] {
+  return TRAINING.filter((group) => group.sectionId === sectionId);
+}
 
 export function fill(template: string, values: Record<string, string>): string {
   return template.replace(/\{(\w+)\}/g, (_, key: string) => values[key] ?? '');

@@ -28,6 +28,9 @@ an explicit reason, not a quiet addition.
   `/api/fixtures`. It is not typed in by hand, and it is not stored here.
 - U7 to U11 are listed as sides. Their fixtures, opponents, venues and scores
   are not. This site does not fill those back in.
+- Training groups that never appear in the feed are listed from
+  `src/content/training.json`. They have no fixtures. Do not invent a night,
+  a coach or a squad.
 - The fixtures page shows seven days ahead and seven days back. It is not the
   season. A team page may still name that side’s next match if it falls later.
   Full-Time keeps the rest.

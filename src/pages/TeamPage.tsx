@@ -1,9 +1,10 @@
 import { Link, useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
 import { MatchCard } from '../components/MatchCard';
+import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, formatMatchDate, nextPosterFixture, scoreLine, shortTeam, sidesFor } from '../content/fixtures';
-import { COPY, fill, fixturesPath, isSectionId, sectionById, type SectionId } from '../content/site';
+import { COPY, fill, fixturesPath, isSectionId, sectionById, trainingFor, type SectionId } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -21,6 +22,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const rows = fixturesFor(fixtures, section.id);
   const next = status === 'ready' ? nextPosterFixture(rows, now) : undefined;
   const sides = status === 'ready' ? sidesFor(rows, now) : [];
+  const training = trainingFor(section.id);
 
   return (
     <div className="wrap page">
@@ -65,6 +67,13 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
           </dd>
         </div>
       </dl>
+
+      {training.length > 0 ? (
+        <>
+          <h2 className="block-title block-follow">{COPY.team.trainingTitle}</h2>
+          <TrainingGroups groups={training} />
+        </>
+      ) : null}
 
       <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
       {status === 'loading' ? <p className="empty">{COPY.fixtures.loading}</p> : null}

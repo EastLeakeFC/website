@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, fixturesPath, LINKS, SECTIONS, teamPath } from '../content/site';
+import { TrainingGroups } from '../components/TrainingGroups';
+import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, fixturesPath, LINKS, SECTIONS, teamPath, TRAINING } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 function initials(name: string): string {
@@ -32,6 +33,10 @@ export function ClubPage() {
           </li>
         ))}
       </ul>
+
+      <h2 className="block-title block-follow">{COPY.teams.trainingTitle}</h2>
+      <p className="lede">{COPY.teams.trainingLede}</p>
+      <TrainingGroups groups={TRAINING} />
 
       <h2 className="block-title block-follow">{COPY.club.committeeTitle}</h2>
       {COMMITTEE.length === 0 ? (

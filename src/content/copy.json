@@ -41,11 +41,14 @@
   },
   "teams": {
     "title": "Teams",
-    "lede": "Three sections, one club. Squad lists are not published here — coaches and parents use Team Fee Pay for that."
+    "lede": "Three sections, one club. Squad lists are not published here — coaches and parents use Team Fee Pay for that.",
+    "trainingTitle": "Training",
+    "trainingLede": "These groups train with the club. They are not on the fixture list."
   },
   "team": {
     "nextTitle": "Next",
     "sidesTitle": "Sides",
+    "trainingTitle": "Training",
     "nothingYet": "Nothing listed here yet.",
     "noUpcoming": "No upcoming fixture in the feed.",
     "fixturesHidden": "Fixtures are not published for this age.",
