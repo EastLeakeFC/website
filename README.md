@@ -45,8 +45,8 @@ Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
 `functions/api/fixtures.ts` fetches
 `https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`. `npm run dev`
 proxies that same path. U7 to U11 are listed on their section page. Their
-fixtures are not. Training-only groups, including the U6s and casual football,
-are listed from `src/content/training.json` and are not on the fixture card.
+fixtures are not. Any further training-only group would be listed from
+`src/content/training.json`, not the fixture card.
 Each section has an age list in `sections.json`: U6 to U15 for the Bantams,
 U16 and U18 for the Robins, and none for the Ladies. An age is shown even
 when the feed has no team for it. A published matchday is ordered by kickoff, then youngest age group. Upcoming and results are separate tabs. The fixtures page shows seven days

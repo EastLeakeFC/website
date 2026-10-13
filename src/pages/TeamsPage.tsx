@@ -10,9 +10,13 @@ export function TeamsPage() {
       <h1>{COPY.teams.title}</h1>
       <p className="lede">{COPY.teams.lede}</p>
       <SectionDoors />
-      <h2 className="block-title block-follow">{COPY.teams.trainingTitle}</h2>
-      <p className="lede">{COPY.teams.trainingLede}</p>
-      <TrainingGroups groups={TRAINING} />
+      {TRAINING.length > 0 ? (
+        <>
+          <h2 className="block-title block-follow">{COPY.teams.trainingTitle}</h2>
+          <p className="lede">{COPY.teams.trainingLede}</p>
+          <TrainingGroups groups={TRAINING} />
+        </>
+      ) : null}
     </div>
   );
 }

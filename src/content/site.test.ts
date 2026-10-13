@@ -19,7 +19,8 @@ describe('club content', () => {
   });
 
   it('lists training groups without attaching them to a fixture', () => {
-    expect(TRAINING.map((group) => group.name)).toEqual(['Casual football']);
+    expect(TRAINING.map((group) => group.name)).toEqual([]);
+    expect(TRAINING.some((group) => /casual/i.test(group.name))).toBe(false);
     for (const group of TRAINING) {
       expect(group.line.toLowerCase()).toContain('no fixtures');
       if (group.sectionId !== null) expect(SECTION_IDS).toContain(group.sectionId);

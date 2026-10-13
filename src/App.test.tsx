@@ -204,16 +204,16 @@ describe('public site', () => {
     }
   });
 
-  it('lists training groups, and keeps them off the fixture card', async () => {
+  it('does not list casual football', async () => {
     const teams = renderAt('/teams');
-    expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Casual football' })).toBeInTheDocument();
+    expect(screen.queryByText(/casual football/i)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Training' })).not.toBeInTheDocument();
     teams.unmount();
 
     renderAt('/fixtures');
     expect(await screen.findByText('Ashland Rovers')).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
-    expect(screen.queryByText('Casual football')).not.toBeInTheDocument();
+    expect(screen.queryByText(/casual football/i)).not.toBeInTheDocument();
   });
 
   it('leaves U11 and below off the card, and keeps results on their own tab', async () => {
