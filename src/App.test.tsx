@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
-import { FEES_URL, SECTIONS } from './content/site';
+import { COMMITTEE, FEES_URL, SECTIONS } from './content/site';
 import type { ClubFeed } from './content/fixtures';
 
 const FEED: ClubFeed = {
@@ -107,7 +107,7 @@ describe('public site', () => {
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
-    for (const path of ['/', '/teams', '/teams/bantams', '/fixtures', '/visit', '/join', '/privacy']) {
+    for (const path of ['/', '/teams', '/teams/bantams', '/fixtures', '/visit', '/club', '/join', '/privacy']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
       expect(screen.queryByRole('heading', { name: /squad/i })).not.toBeInTheDocument();
@@ -156,8 +156,30 @@ describe('public site', () => {
   it('can switch the filter', async () => {
     renderAt('/fixtures');
     fireEvent.click(screen.getByRole('button', { name: 'Bantams' }));
-    expect(await screen.findByText('East Leake Bantams Black U8')).toBeInTheDocument();
+    expect(await screen.findByText('Bantams Black U8')).toBeInTheDocument();
     expect(screen.queryByText('Ravenshead Reds')).not.toBeInTheDocument();
+  });
+
+  it('gives a section its sides, not only a fixture list', async () => {
+    renderAt('/teams/bantams');
+    expect(await screen.findByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Bantams Black U11' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'All Bantams matchdays' })).toHaveAttribute('href', '/fixtures?section=bantams');
+  });
+
+  it('links the published matchday sheet and does not invent a committee', () => {
+    renderAt('/club');
+    expect(screen.getByRole('link', { name: 'Open Bantams matchday' })).toHaveAttribute(
+      'href',
+      'https://public.eastleakefc.co.uk/matchdays.jpeg',
+    );
+    expect(screen.getByRole('img', { name: /pitches, parking and the pavilion/i })).toBeInTheDocument();
+    if (COMMITTEE.length === 0) {
+      expect(screen.getByText(/not published on this page yet/)).toBeInTheDocument();
+    }
+    for (const member of COMMITTEE) {
+      expect(screen.getByRole('link', { name: member.email })).toHaveAttribute('href', `mailto:${member.email}`);
+    }
   });
 
   it('names the Robins ground and refuses to treat it as every section’s pitch', () => {

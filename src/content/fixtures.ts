@@ -152,3 +152,48 @@ export function latestResult(fixtures: readonly Fixture[]): Fixture | undefined 
 export function fixturesFor(fixtures: readonly Fixture[], sectionId: SectionId): Fixture[] {
   return fixtures.filter((fixture) => fixture.sectionId === sectionId);
 }
+
+/** "East Leake FC Ladies" → "Ladies". Opponents are left as the feed wrote them. */
+export function shortTeam(team: string): string {
+  return team.replace(/^East Leake FC\s+/i, '').replace(/^East Leake\s+/i, '');
+}
+
+/** Full-Time shouts venue names. Leave anything that already has lowercase alone. */
+export function tidyPlace(value: string): string {
+  const letters = value.replace(/[^A-Za-z]/g, '');
+  if (!letters || letters !== letters.toUpperCase()) return value;
+  return value.toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (lead, gap: string, letter: string) => gap + letter.toUpperCase());
+}
+
+export function groupByDate(fixtures: readonly Fixture[]): { date: string; fixtures: Fixture[] }[] {
+  const groups: { date: string; fixtures: Fixture[] }[] = [];
+  for (const fixture of fixtures) {
+    const last = groups[groups.length - 1];
+    if (last && last.date === fixture.date) last.fixtures.push(fixture);
+    else groups.push({ date: fixture.date, fixtures: [fixture] });
+  }
+  return groups;
+}
+
+export interface SideSummary {
+  team: string;
+  next?: Fixture;
+  latest?: Fixture;
+}
+
+const HEADLINE_TEAMS = new Set(['East Leake Robins', 'East Leake FC Ladies']);
+
+/** One card per side in a section, from the names the feed uses. */
+export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[] {
+  const teams = [...new Set(fixtures.map((fixture) => fixture.team))];
+  return teams
+    .map((team) => {
+      const rows = fixtures.filter((fixture) => fixture.team === team);
+      return { team, next: nextPosterFixture(rows, now), latest: latestResult(rows) };
+    })
+    .sort((a, b) => {
+      const rank = Number(HEADLINE_TEAMS.has(b.team)) - Number(HEADLINE_TEAMS.has(a.team));
+      return rank || shortTeam(a.team).localeCompare(shortTeam(b.team));
+    });
+}
+

@@ -7,6 +7,8 @@ export function SiteFooter() {
       <div className="wrap">
         <span>East Leake, Nottinghamshire</span>
         <span>
+          <Link to="/club">Club</Link>
+          {' · '}
           <Link to="/privacy">Privacy</Link>
           {' · '}
           {FEES_URL ? (

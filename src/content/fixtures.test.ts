@@ -10,6 +10,10 @@ import {
   sectionForTeam,
   tie,
   upcomingFixtures,
+  groupByDate,
+  shortTeam,
+  sidesFor,
+  tidyPlace,
   type ClubFeed,
 } from './fixtures';
 
@@ -133,5 +137,25 @@ describe('feed mapping', () => {
 
   it('can filter a section without dropping the others from the card', () => {
     expect(fixturesFor(CARD, 'ladies').map((fixture) => fixture.id)).toEqual(['ladies-next', 'ladies-result']);
+  });
+
+  it('groups a day and shortens our own name, not the opponent', () => {
+    const upcoming = upcomingFixtures(CARD, NOW);
+    expect(groupByDate(upcoming).map((day) => day.date)).toEqual(['2026-10-17', '2026-10-18']);
+    expect(shortTeam('East Leake FC Ladies')).toBe('Ladies');
+    expect(shortTeam('East Leake Bantams Black U8')).toBe('Bantams Black U8');
+    expect(shortTeam('Ashland Rovers')).toBe('Ashland Rovers');
+    expect(tidyPlace('EAST LEAKE PLAYING FIELDS')).toBe('East Leake Playing Fields');
+    expect(tidyPlace('Costock Road LE12 6LY')).toBe('Costock Road LE12 6LY');
+  });
+
+  it('lists each side once, first team before the rest', () => {
+    const sides = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
+    expect(sides.map((side) => side.team)).toEqual([
+      'East Leake Bantams Black U11',
+      'East Leake Bantams Black U8',
+    ]);
+    expect(sides[1]?.next?.id).toBe('u8');
+    expect(sides[0]?.latest).toBeUndefined();
   });
 });

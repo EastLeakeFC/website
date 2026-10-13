@@ -1,5 +1,5 @@
 import { useSearchParams } from 'react-router-dom';
-import { FixtureList } from '../components/FixtureList';
+import { MatchdayBoard } from '../components/MatchdayBoard';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, resultFixtures, upcomingFixtures, type Fixture } from '../content/fixtures';
 import { isSectionId, SECTIONS } from '../content/site';
@@ -7,7 +7,7 @@ import { usePageTitle } from '../usePageTitle';
 
 const FILTERS = [{ id: 'all', label: 'All' }, ...SECTIONS.map((section) => ({ id: section.id, label: section.name }))];
 
-function FixtureBlock({
+function Board({
   status,
   fixtures,
   showSection,
@@ -18,7 +18,7 @@ function FixtureBlock({
 }) {
   if (status === 'loading') return <p className="empty">Loading fixtures…</p>;
   if (status === 'error') return <p className="empty">Fixtures could not be loaded.</p>;
-  return <FixtureList fixtures={fixtures} showSection={showSection} />;
+  return <MatchdayBoard fixtures={fixtures} showSection={showSection} />;
 }
 
 export function FixturesPage() {
@@ -29,13 +29,11 @@ export function FixturesPage() {
   const selected = isSectionId(raw) ? raw : 'all';
   const now = new Date();
   const source = selected === 'all' ? fixtures : fixturesFor(fixtures, selected);
-  const upcoming = upcomingFixtures(source, now);
-  const results = resultFixtures(source);
 
   return (
     <div className="wrap page">
       <h1>Fixtures</h1>
-      <p className="lede">The club card, from the Full-Time feed. League tables stay on Full-Time.</p>
+      <p className="lede">Matchdays from the Full-Time feed. League tables stay on Full-Time.</p>
       {policy ? <p className="unconfirmed">{policy}</p> : null}
       <div className="filters" role="group" aria-label="Filter by section">
         {FILTERS.map((filter) => (
@@ -55,10 +53,10 @@ export function FixturesPage() {
       </div>
 
       <h2 className="block-title block-follow">Upcoming</h2>
-      <FixtureBlock status={status} fixtures={upcoming} showSection={selected === 'all'} />
+      <Board status={status} fixtures={upcomingFixtures(source, now)} showSection={selected === 'all'} />
 
       <h2 className="block-title block-follow">Results</h2>
-      <FixtureBlock status={status} fixtures={results} showSection={selected === 'all'} />
+      <Board status={status} fixtures={resultFixtures(source)} showSection={selected === 'all'} />
     </div>
   );
 }

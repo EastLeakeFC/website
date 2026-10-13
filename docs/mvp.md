@@ -46,12 +46,14 @@ Nothing below is guessed in the UI.
 | --- | --- | --- | --- |
 | 1 | The club’s Team Fee Pay link | `FEES_URL` in `src/content/site.ts` | Whoever sets the club up on Team Fee Pay |
 | 2 | A club-wide email, or “section emails only” | Visit page, and only then a contact path | Committee |
-| 3 | Which ground each section actually uses | `src/content/site.ts` and the Find us page | Section leads. Costock Road is published for the Robins only. The feed’s home venue is “East Leake Playing Fields” |
+| 3 | Which ground each section actually uses | `src/content/site.ts` and the Find us page | Ladies still unset. Robins and Bantams are Costock Road: the Bantams matchday sheet says so |
 | 4 | Full-Time table URL per section | Team pages, then a link from Fixtures | Section leads. League names now come from the feed |
 | 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads |
 | 6 | A Ladies crest, or keep the wordmark | `crest: null` on the Ladies section | Someone commissioning artwork |
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
+| 9 | Committee names, roles, and their @eastleakefc.co.uk addresses | `COMMITTEE` in `src/content/site.ts` | The committee. Do not invent a name or a role inbox |
+| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | `DOCUMENTS` in `src/content/site.ts` | Whoever uploads the file. Do not link a path that 404s |
 
 Until decision 1 is filled in, **Pay fees** opens `/join`, which says the link
 is not connected and points at the three Facebook pages.
@@ -59,6 +61,8 @@ is not connected and points at the three Facebook pages.
 ## Todos
 
 - [ ] Answer the decisions above before this replaces the holding page on `main`.
+- [ ] Add the committee to `COMMITTEE`. Each email must be `@eastleakefc.co.uk`.
+- [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `DOCUMENTS`. The Bantams matchday sheet is already linked.
 - [ ] Set `FEES_URL` to the club’s Team Fee Pay link, not the Team Fee Pay marketing homepage.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.
 - [ ] Drop a Ladies crest in `public/images/` and point the Ladies section at it, or record that the wordmark stays.

@@ -66,7 +66,7 @@ export const SECTIONS: readonly Section[] = [
     },
     email: null,
     league: null,
-    ground: null,
+    ground: 'Costock Road, East Leake',
   },
   {
     id: 'ladies',
@@ -132,4 +132,43 @@ export const NAV = [
   { to: '/teams', label: 'Teams', end: false },
   { to: '/fixtures', label: 'Fixtures', end: false },
   { to: '/visit', label: 'Find us', end: false },
+  { to: '/club', label: 'Club', end: false },
 ] as const;
+
+/** Files the club already hosts. Do not link a path that is not there. */
+export const PUBLIC_ORIGIN = 'https://public.eastleakefc.co.uk';
+
+export interface ClubDocument {
+  title: string;
+  href: string;
+  note: string;
+  image: boolean;
+}
+
+export const DOCUMENTS: readonly ClubDocument[] = [
+  {
+    title: 'Bantams matchday',
+    href: `${PUBLIC_ORIGIN}/matchdays.jpeg`,
+    note: 'Pitches, parking and the pavilion at Costock Road. The Bantams’ own sheet.',
+    image: true,
+  },
+  {
+    title: 'Privacy',
+    href: '/privacy',
+    note: 'What this website stores, which is nothing about you.',
+    image: false,
+  },
+];
+
+export interface CommitteeMember {
+  name: string;
+  role: string;
+  /** Must be an @eastleakefc.co.uk address. Not a personal mobile, not a Gmail. */
+  email: string;
+}
+
+/**
+ * Publish the committee here. Names are not guessed: leave this empty rather
+ * than invent a chair. Every email has to be on the club domain.
+ */
+export const COMMITTEE: readonly CommitteeMember[] = [];

@@ -510,53 +510,124 @@ button {
   color: var(--accent-ink);
 }
 
-.programme {
-  list-style: none;
-  margin: 8px 0 0;
-  padding: 0;
-}
-
-.programme-row {
+.matchdays {
   display: grid;
-  gap: 4px;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
+  gap: 28px;
+  margin-top: 20px;
 }
 
-.programme-when {
+.matchday-date {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+}
+
+.match-grid,
+.side-grid,
+.doc-list,
+.committee {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+}
+
+.side-grid,
+.doc-list,
+.committee {
+  margin-top: 16px;
+}
+
+.match-card,
+.side-card,
+.doc-card,
+.committee li {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 18px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.page > .match-card {
+  max-width: 640px;
+  margin-top: 16px;
+}
+
+.match-card-top,
+.committee-role {
   color: var(--faint);
-  font-size: 13px;
-  font-weight: 700;
-  letter-spacing: 0.04em;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 
-.programme-tie {
+.match-card-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.match-card-tie {
   display: flex;
   flex-wrap: wrap;
   align-items: baseline;
   gap: 8px 12px;
   font-family: var(--font-heading);
-  font-weight: 700;
-  font-size: 18px;
-  letter-spacing: -0.02em;
+  font-weight: 800;
+  font-size: 22px;
+  letter-spacing: -0.03em;
+  line-height: 1.15;
 }
 
-.programme-score {
-  font-variant-numeric: tabular-nums;
+.match-card-score {
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
 }
 
-.programme-vs {
+.match-card-vs {
   color: var(--faint);
   font-family: var(--font-body);
   font-weight: 600;
   font-size: 14px;
 }
 
-.programme-meta {
+.match-card-meta,
+.side-card p,
+.doc-card p {
+  margin: 0;
   color: var(--muted);
   font-size: 14px;
+}
+
+.side-card h3,
+.doc-card h3,
+.committee-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 20px;
+  letter-spacing: -0.03em;
+}
+
+.doc-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.doc-card a,
+.committee a {
+  color: var(--ink);
+  font-weight: 700;
 }
 
 .empty {
@@ -664,14 +735,10 @@ address {
     grid-template-columns: repeat(3, 1fr);
   }
 
-  .programme-row {
-    grid-template-columns: 148px minmax(0, 1fr) 180px;
-    gap: 12px;
-    align-items: center;
-  }
-
-  .programme-meta {
-    text-align: right;
+  .match-grid,
+  .side-grid,
+  .committee {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
