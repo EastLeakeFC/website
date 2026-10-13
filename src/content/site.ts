@@ -1,0 +1,134 @@
+/**
+ * Public facts for the East Leake FC site.
+ *
+ * Only things the club has already published belong here. Age groups, training
+ * nights, a club-wide inbox and the Team Fee Pay link are deliberately absent
+ * until the decisions in docs/mvp.md are made. Do not invent them.
+ */
+
+export const SECTION_IDS = ['bantams', 'ladies', 'robins'] as const;
+export type SectionId = (typeof SECTION_IDS)[number];
+
+export function isSectionId(value: string | null | undefined): value is SectionId {
+  return SECTION_IDS.includes(value as SectionId);
+}
+
+export interface Crest {
+  src: string;
+  alt: string;
+  /** Hero / team-page size. Width-matched with the other crest, not height-matched. */
+  heroClass: string;
+  /** Header size. Same width match, scaled down. */
+  brandClass: string;
+}
+
+export interface Section {
+  id: SectionId;
+  name: string;
+  /** Name used in a fixture line, e.g. "East Leake Robins". */
+  tieName: string;
+  kicker: string;
+  /** One line on the section door. */
+  line: string;
+  /** Short public description. No squads, no children. */
+  about: string;
+  crest: Crest | null;
+  facebook: { href: string; label: string };
+  /** A contact this section has already published. Never a personal mobile. */
+  email: string | null;
+  league: string | null;
+  ground: string | null;
+}
+
+/**
+ * Crest heights are matched on width. A hexagon and a circle of the same
+ * height do not weigh the same: the circle fills its box. 168 against 134,
+ * and 28 against 22, both come out at roughly the same width.
+ */
+export const SECTIONS: readonly Section[] = [
+  {
+    id: 'bantams',
+    name: 'Bantams',
+    tieName: 'East Leake Bantams',
+    kicker: 'Youth',
+    line: 'Youth football at the club.',
+    about:
+      'East Leake’s youth section. Age groups, training nights and the league table are not published on this site yet.',
+    crest: {
+      src: '/images/bantams.webp',
+      alt: 'East Leake Bantams F.C. crest',
+      heroClass: 'crest-bantams',
+      brandClass: 'brand-crest-bantams',
+    },
+    facebook: {
+      href: 'https://www.facebook.com/eastleakebantamsfc',
+      label: 'Bantams on Facebook',
+    },
+    email: null,
+    league: null,
+    ground: null,
+  },
+  {
+    id: 'ladies',
+    name: 'Ladies',
+    tieName: 'East Leake Ladies',
+    kicker: 'Women’s',
+    line: 'Women’s football at the club.',
+    about:
+      'East Leake’s women’s section. There is no crest for the Ladies yet, so the name is used instead of a badge.',
+    crest: null,
+    facebook: {
+      href: 'https://www.facebook.com/groups/639543017812958',
+      label: 'Ladies on Facebook',
+    },
+    email: null,
+    league: null,
+    ground: null,
+  },
+  {
+    id: 'robins',
+    name: 'Robins',
+    tieName: 'East Leake Robins',
+    kicker: 'Men’s',
+    line: 'Nottinghamshire Senior League.',
+    about: 'East Leake’s men’s side, in the Nottinghamshire Senior League.',
+    crest: {
+      src: '/images/robins.png',
+      alt: 'East Leake Robins Football Club crest',
+      heroClass: 'crest-robins',
+      brandClass: 'brand-crest-robins',
+    },
+    facebook: {
+      href: 'https://www.facebook.com/p/East-Leake-Robins-Football-Club-61560046614439',
+      label: 'Robins on Facebook',
+    },
+    email: 'eastleakerobinsfc@gmail.com',
+    league: 'Nottinghamshire Senior League',
+    ground: 'Costock Road, East Leake',
+  },
+];
+
+export function sectionById(id: SectionId): Section {
+  const section = SECTIONS.find((item) => item.id === id);
+  if (!section) throw new Error(`Unknown section: ${id}`);
+  return section;
+}
+
+/**
+ * Decision 1 in docs/mvp.md. Leave this null until the club’s own Team Fee Pay
+ * link exists. "Pay fees" then leaves the site; until then it opens /join.
+ */
+export const FEES_URL: string | null = null;
+
+export const GROUND = {
+  name: 'Costock Road',
+  lines: ['Costock Road', 'East Leake, Nottinghamshire', 'LE12 6LY'],
+  mapsHref: 'https://maps.google.com/?q=Costock+Road+Playing+Fields,+East+Leake,+LE12+6LY',
+} as const;
+
+export const NAV = [
+  { to: '/', label: 'Home', end: true },
+  { to: '/teams', label: 'Teams', end: false },
+  { to: '/fixtures', label: 'Fixtures', end: false },
+  { to: '/visit', label: 'Find us', end: false },
+] as const;

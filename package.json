@@ -16,7 +16,8 @@
     "@mantine/hooks": "9.0.0",
     "@tabler/icons-react": "^3.31.0",
     "react": "19.2.4",
-    "react-dom": "19.2.4"
+    "react-dom": "19.2.4",
+    "react-router-dom": "^7.18.4"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.6.3",

@@ -1,0 +1,4 @@
+# SPA fallback. A file that exists (crests, favicon) is served as itself.
+# Unknown paths rewrite to the app so /fixtures and the other routes work
+# on Cloudflare Pages, including preview hostnames.
+/*    /index.html   200

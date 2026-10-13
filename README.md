@@ -1,16 +1,16 @@
-# East Leake FC — coming soon
+# East Leake FC
 
-A single-page holding site for East Leake FC, to sit at the club's domain until the
-full club site lands.
+Public site for the Bantams, Ladies and Robins. Fees, registration and team
+admin are out of scope — they are moving to Team Fee Pay. Boundaries, the
+decisions still required, and the todo list are in [docs/mvp.md](docs/mvp.md).
 
-It is built on the same stack and the same design tokens as
-[touchlineHQ/clubsPlatform](https://github.com/touchlineHQ/clubsPlatform) — React 19,
-Vite 5, Mantine 9, TypeScript, deployed to Cloudflare Pages — so the club's first
-impression already matches the site that replaces it. The colours and fonts in
-`src/theme.ts` are copied verbatim from the platform's `website/src/theme.ts`.
+React 19, Vite 5, Mantine 9, TypeScript, Cloudflare Pages. No accounts, no
+database, no analytics. Routes are real paths (`/fixtures`, not a hash), with
+a Cloudflare rewrite in `public/_redirects` so a refresh on those paths still
+loads the app.
 
-Everything the holding page has no use for is left out: no router, no analytics, no
-auth, no Pages Functions, no database.
+The palette is the Bantams crest: orange `#f37b01` on near-black. See
+`src/theme.ts`.
 
 ## Running it
 
@@ -24,7 +24,7 @@ npm run dev      # http://localhost:5173
 Other scripts:
 
 ```bash
-npm test         # vitest — smoke test over the page
+npm test         # vitest
 npm run build    # tsc && vite build → dist/
 npm run preview  # serve the built output with Vite
 ```
@@ -37,10 +37,11 @@ npm run build
 npx wrangler pages dev dist
 ```
 
-## Crests, links and copy
+## Crests and section facts
 
-All three live at the top of `src/ComingSoon.tsx`, as `CRESTS` and `TEAMS`, so they can
-be edited without reading the layout.
+Public copy, Facebook URLs and the crest references live in `src/content/site.ts`.
+Fixtures live in `src/content/fixtures.ts`. The fixture file is sample data
+until `FIXTURES_ARE_PLACEHOLDER` is turned off — see docs/mvp.md.
 
 ### The crests
 
@@ -49,32 +50,29 @@ be edited without reading the layout.
 | `public/images/bantams.webp` | East Leake Bantams F.C. | 300×381, transparent surround |
 | `public/images/robins.png` | East Leake Robins Football Club | 270×268, transparent surround |
 
-They are shown side by side as equals. Because a hexagon and a circle of the same
-*height* do not read as the same size — a circle fills its box far more — they are
-matched on **width** instead: heights of 168 and 134 give 132px against 135px. If you
-swap either file, keep that width match rather than the heights, or one crest will
-visually dominate.
+There is no Ladies artwork. The Ladies section uses a wordmark so it stays
+level with the other two, rather than borrowing a badge.
 
-`public/images/favicon.svg` is deliberately **neither crest** — a plain orange hexagon
-with no lettering, used for the favicon, apple-touch-icon and link preview. The page
-gives both clubs equal billing, so the tab icon picks neither. Replace it if a
-club-wide mark ever exists; all three references update together.
+The Bantams hexagon and the Robins circle are matched on **width**, not height.
+A circle fills its box more than a hexagon does, so equal heights would let the
+Robins dominate. Heights of 168 and 134 (and 28 and 22 in the header) come out
+at about the same width. If you swap either file, keep that width match.
+
+`public/images/favicon.svg` is deliberately **neither crest** — a plain orange
+hexagon with no lettering, used for the favicon, apple-touch-icon and link
+preview. The site gives both badges equal billing, so the tab icon picks
+neither. Replace it if a club-wide mark ever exists.
 
 Two constraints worth knowing:
 
 - Crests must be served from this origin. `public/_headers` sets `img-src 'self' data:`,
   so artwork hotlinked from elsewhere will be blocked.
-- If a path is ever wrong that crest hides itself, and the page falls back to a football
-  glyph only if both fail — never a broken image.
+- If a path is wrong that crest hides itself. The wordmark or the other crest
+  remains; the page does not show a broken image.
 
 ### The team links
 
-Three teams, two crests: there is no Ladies artwork. That is why the links are a flat
-row of three rather than hung off the crests — every team gets identical treatment, so
-the Ladies are not visibly second-class for lacking a badge. Edit `TEAMS` to change
-them; the tests assert the exact URLs.
-
-The copy is a handful of plain strings in the same file.
+Three sections. Facebook URLs are asserted exactly in `src/App.test.tsx`.
 
 ## Deploying
 
