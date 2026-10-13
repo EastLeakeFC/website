@@ -4,12 +4,14 @@ import { MatchCard } from './MatchCard';
 export function MatchdayBoard({
   fixtures,
   showSection,
+  empty = 'Nothing listed here yet.',
 }: {
   fixtures: readonly Fixture[];
   showSection: boolean;
+  empty?: string;
 }) {
   const days = groupByDate(fixtures);
-  if (days.length === 0) return <p className="empty">Nothing listed here yet.</p>;
+  if (days.length === 0) return <p className="empty">{empty}</p>;
 
   return (
     <div className="matchdays">

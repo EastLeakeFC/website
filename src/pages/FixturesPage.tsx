@@ -1,7 +1,7 @@
 import { useSearchParams } from 'react-router-dom';
 import { MatchdayBoard } from '../components/MatchdayBoard';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, resultFixtures, upcomingFixtures, type Fixture } from '../content/fixtures';
+import { fixturesFor, recentResults, thisWeekFixtures, type Fixture } from '../content/fixtures';
 import { isSectionId, SECTIONS } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
@@ -11,14 +11,16 @@ function Board({
   status,
   fixtures,
   showSection,
+  empty,
 }: {
   status: 'loading' | 'ready' | 'error';
   fixtures: readonly Fixture[];
   showSection: boolean;
+  empty: string;
 }) {
   if (status === 'loading') return <p className="empty">Loading fixtures…</p>;
   if (status === 'error') return <p className="empty">Fixtures could not be loaded.</p>;
-  return <MatchdayBoard fixtures={fixtures} showSection={showSection} />;
+  return <MatchdayBoard fixtures={fixtures} showSection={showSection} empty={empty} />;
 }
 
 export function FixturesPage() {
@@ -33,7 +35,7 @@ export function FixturesPage() {
   return (
     <div className="wrap page">
       <h1>Fixtures</h1>
-      <p className="lede">Matchdays from the Full-Time feed. League tables stay on Full-Time.</p>
+      <p className="lede">The next week, and the week just gone. The rest of the season stays on Full-Time.</p>
       {policy ? <p className="unconfirmed">{policy}</p> : null}
       <div className="filters" role="group" aria-label="Filter by section">
         {FILTERS.map((filter) => (
@@ -53,10 +55,10 @@ export function FixturesPage() {
       </div>
 
       <h2 className="block-title block-follow">Upcoming</h2>
-      <Board status={status} fixtures={upcomingFixtures(source, now)} showSection={selected === 'all'} />
+      <Board status={status} fixtures={thisWeekFixtures(source, now)} showSection={selected === 'all'} empty="Nothing in the next week." />
 
       <h2 className="block-title block-follow">Results</h2>
-      <Board status={status} fixtures={resultFixtures(source)} showSection={selected === 'all'} />
+      <Board status={status} fixtures={recentResults(source, now)} showSection={selected === 'all'} empty="Nothing in the past week." />
     </div>
   );
 }

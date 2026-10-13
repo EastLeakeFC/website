@@ -6,7 +6,9 @@ import {
   latestResult,
   nextPosterFixture,
   OPPONENT_WITHHELD,
+  recentResults,
   scoreLine,
+  thisWeekFixtures,
   sectionForTeam,
   tie,
   upcomingFixtures,
@@ -147,6 +149,40 @@ describe('feed mapping', () => {
     expect(shortTeam('Ashland Rovers')).toBe('Ashland Rovers');
     expect(tidyPlace('EAST LEAKE PLAYING FIELDS')).toBe('East Leake Playing Fields');
     expect(tidyPlace('Costock Road LE12 6LY')).toBe('Costock Road LE12 6LY');
+  });
+
+  it('keeps the fixtures page to a week, and still knows the next match after that', () => {
+    const later = fixturesFromFeed({
+      fixtures: [
+        {
+          id: 'march',
+          date: '2027-03-13',
+          time: '15:00',
+          team: 'East Leake Robins',
+          home_away: 'away',
+          opponent: 'Collingham Reserves',
+          division: 'Division One',
+        },
+      ],
+      results: [
+        {
+          id: 'august',
+          date: '2026-08-08',
+          time: '15:00',
+          team: 'East Leake Robins',
+          home_away: 'home',
+          opponent: 'Old Result FC',
+          division: 'Division One',
+          home_score: 1,
+          away_score: 0,
+        },
+      ],
+    });
+    const all = [...CARD, ...later];
+    expect(thisWeekFixtures(all, NOW).map((fixture) => fixture.id)).not.toContain('march');
+    expect(thisWeekFixtures(all, NOW).map((fixture) => fixture.id)).toContain('robins');
+    expect(recentResults(all, NOW).map((fixture) => fixture.id)).toEqual(['ladies-result', 'u11-played']);
+    expect(nextPosterFixture(all, NOW)?.id).toBe('robins');
   });
 
   it('lists each side once, first team before the rest', () => {

@@ -28,6 +28,9 @@ an explicit reason, not a quiet addition.
   `/api/fixtures`. It is not typed in by hand, and it is not stored here.
 - U11 and below stay redacted the way the feed already redacts them. This site
   does not fill an opponent, a venue or a score back in.
+- The fixtures page shows seven days ahead and seven days back. It is not the
+  season. A team page may still name that side’s next match if it falls later.
+  Full-Time keeps the rest.
 - No club-wide contact form until there is a real inbox to send it to.
 - Ladies stay a full section with no badge, until artwork exists. Do not borrow
   another section’s crest to fill the gap.
