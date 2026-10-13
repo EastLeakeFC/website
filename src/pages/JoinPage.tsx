@@ -17,7 +17,7 @@ export function JoinPage() {
         <p>{COPY.join.notConnected}</p>
       )}
       <h2>{COPY.join.reach}</h2>
-      <p>{COPY.join.until}</p>
+      {FEES_URL ? null : <p>{COPY.join.until}</p>}
       <div className="link-row">
         {SECTIONS.map((section) => (
           <a key={section.id} href={section.facebook.href} target="_blank" rel="noopener noreferrer">

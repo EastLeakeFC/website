@@ -51,7 +51,7 @@
     "trainingTitle": "Training",
     "nothingYet": "Nothing listed here yet.",
     "noUpcoming": "No upcoming fixture in the feed.",
-    "fixturesHidden": "Fixtures are not published for this age.",
+    "trainingOnly": "Training only.",
     "noSides": "No sides in the feed yet.",
     "nextLine": "Next · {date} · {time} · {where}",
     "lastLine": "Last · {score} against {opponent}",
@@ -72,7 +72,7 @@
   },
   "visit": {
     "title": "Find us",
-    "intro": "Costock Road is published for the Robins. The Bantams’ matchday sheet uses the same pavilion and pitches. A Ladies ground is not on this site yet.",
+    "intro": "Home games are at Costock Road. The Bantams’ matchday sheet shows the pitches, parking and the pavilion.",
     "maps": "Open Costock Road in Google Maps",
     "openDoc": "Open {title}"
   },
@@ -94,8 +94,8 @@
   },
   "join": {
     "title": "Fees and registration",
-    "intro": "This website does not take payments, and it does not register players. Membership, safeguarding and parent messages are moving to Team Fee Pay.",
-    "continue": "Continue to Team Fee Pay",
+    "intro": "This website does not take payments, and it does not register players. Pay fees opens the club’s current payments page. Membership is moving to Team Fee Pay.",
+    "continue": "Continue to payments",
     "notConnected": "The club’s Team Fee Pay link is not connected yet.",
     "reach": "Reach a section",
     "until": "Until that link is live, the section Facebook pages are the way in."
@@ -110,7 +110,7 @@
       },
       {
         "heading": "Who else you might reach",
-        "body": "Facebook links leave this site. When fees are connected, the Pay fees button leaves this site for Team Fee Pay, which has its own privacy notice. Those organisations, not this website, handle anything you then submit."
+        "body": "Facebook, the shop and Pay fees leave this site. Pay fees opens the club’s current payments page. Team Fee Pay will replace that. Those organisations, not this website, handle anything you then submit."
       },
       {
         "heading": "Hosting",

@@ -14,7 +14,10 @@ describe('club content', () => {
     for (const member of COMMITTEE) {
       expect(member.name.trim().length).toBeGreaterThan(1);
       expect(member.role.trim().length).toBeGreaterThan(1);
-      expect(member.email).toMatch(new RegExp(`^[^\\s@]+@${LINKS.emailDomain.replace(/\./g, '\\.')}$`));
+      expect(member.name).not.toMatch(/\d/);
+      if (member.email !== null) {
+        expect(member.email).toMatch(new RegExp(`^[^\\s@]+@${LINKS.emailDomain.replace(/\./g, '\\.')}$`));
+      }
     }
   });
 
@@ -32,5 +35,8 @@ describe('club content', () => {
     expect(ages.bantams).toEqual(['U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15']);
     expect(ages.robins).toEqual(['U16', 'U18']);
     expect(ages.ladies).toEqual([]);
+    expect(SECTIONS.find((section) => section.id === 'bantams')?.trainingAges).toEqual(['U6']);
+    expect(SECTIONS.find((section) => section.id === 'ladies')?.trainingAges).toEqual([]);
+    expect(SECTIONS.find((section) => section.id === 'robins')?.trainingAges).toEqual([]);
   });
 });

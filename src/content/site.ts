@@ -37,6 +37,8 @@ export interface Section {
   ground: string | null;
   /** Age groups to show even when the feed has no team for them. */
   ages: readonly string[];
+  /** Ages in `ages` that train and do not publish fixtures. */
+  trainingAges: readonly string[];
 }
 
 export const SECTIONS = sectionsJson as readonly Section[];
@@ -70,7 +72,7 @@ export const DOCUMENTS = linksJson.documents as readonly ClubDocument[];
 export interface CommitteeMember {
   name: string;
   role: string;
-  email: string;
+  email: string | null;
 }
 
 export const COMMITTEE = linksJson.committee as readonly CommitteeMember[];

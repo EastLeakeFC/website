@@ -48,7 +48,7 @@ export function ClubPage() {
       ) : (
         <ul className="committee">
           {COMMITTEE.map((member) => (
-            <li key={member.email}>
+            <li key={`${member.role}-${member.name}`}>
               <span className="committee-role">{member.role}</span>
               <span className="member-row">
                 <span className="initials" aria-hidden="true">
@@ -56,7 +56,7 @@ export function ClubPage() {
                 </span>
                 <span className="committee-name">{member.name}</span>
               </span>
-              <a href={`mailto:${member.email}`}>{member.email}</a>
+              {member.email ? <a href={`mailto:${member.email}`}>{member.email}</a> : null}
             </li>
           ))}
         </ul>

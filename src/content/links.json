@@ -5,7 +5,7 @@
   "publicOrigin": "https://public.eastleakefc.co.uk",
   "feedUrl": "https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json",
   "fixturesApi": "/api/fixtures",
-  "feesUrl": null,
+  "feesUrl": "https://clubs.touchlinehq.co.uk/east-leake-fc/payments",
   "shopUrl": "https://www.clubwebshop.com/a-z/clubs/eastleakebantamsfc/",
   "fontsHref": "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap",
   "fontsOrigin": "https://fonts.googleapis.com",
@@ -57,15 +57,17 @@
     }
   ],
   "committee": [
-    {
-      "name": "Scott Adams",
-      "role": "Digital",
-      "email": "digital@eastleakefc.co.uk"
-    },
-    {
-      "name": "Example Officer",
-      "role": "Secretary",
-      "email": "secretary@eastleakefc.co.uk"
-    }
+    { "name": "Shane Litchfield", "role": "Chairman", "email": null },
+    { "name": "Greg Tyler", "role": "Vice Chair", "email": null },
+    { "name": "Heather Gill", "role": "Secretary", "email": null },
+    { "name": "Kelly James", "role": "Vice Secretary", "email": null },
+    { "name": "Ash Lovett", "role": "Treasurer", "email": null },
+    { "name": "Kerrie Grayman Smith", "role": "Welfare Officer", "email": null },
+    { "name": "Dan Wilmott", "role": "Managers Rep, Bantams", "email": null },
+    { "name": "Joe Marshall", "role": "Managers Rep, Adults", "email": null },
+    { "name": "Luke O'Neill", "role": "Playing Fields Rep", "email": null },
+    { "name": "Scott Adams", "role": "Social media and IT", "email": "digital@eastleakefc.co.uk" },
+    { "name": "Joe Marshall and Luke O'Neill", "role": "Football Development", "email": null },
+    { "name": "Tom Simpson", "role": "Sponsorship and Funding", "email": null }
   ]
 }

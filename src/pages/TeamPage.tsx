@@ -14,9 +14,7 @@ function SideCard({ side }: { side: SideSummary }) {
   return (
     <li className="side-card">
       <h4>{shortTeam(side.team)}</h4>
-      {side.fixturesHidden ? (
-        <p>{COPY.team.fixturesHidden}</p>
-      ) : side.next ? (
+      {side.fixturesHidden ? null : side.next ? (
         <p>
           {fill(COPY.team.nextLine, {
             date: formatMatchDate(side.next.date),
@@ -49,7 +47,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const next = status === 'ready' ? nextPosterFixture(rows, now) : undefined;
   const sides = status === 'ready' ? sidesFor(rows, now) : [];
   const training = trainingFor(section.id);
-  const grouped = groupSidesByAge(sides, section.ages);
+  const grouped = groupSidesByAge(sides, section.ages, section.trainingAges);
 
   return (
     <div className="wrap page">
@@ -112,8 +110,14 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
         <>
           <div className="age-board">
             {grouped.ages.map((group) => (
-              <section key={group.label} className={group.teams.length > 0 ? 'age-group has-teams' : 'age-group'}>
+              <section
+                key={group.label}
+                className={['age-group', group.teams.length > 0 ? 'has-teams' : '', group.trainingOnly ? 'is-training' : '']
+                  .filter(Boolean)
+                  .join(' ')}
+              >
                 <h3>{group.label}</h3>
+                {group.trainingOnly ? <p className="age-note">{COPY.team.trainingOnly}</p> : null}
                 {group.teams.length > 0 ? (
                   <ul className="side-grid">
                     {group.teams.map((side) => (

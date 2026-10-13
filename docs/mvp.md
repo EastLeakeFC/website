@@ -27,10 +27,12 @@ an explicit reason, not a quiet addition.
   (`fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`) through
   `/api/fixtures`. It is not typed in by hand, and it is not stored here.
 - U7 to U11 are listed as sides. Their fixtures, opponents, venues and scores
-  are not. This site does not fill those back in.
-- Training groups that never appear in the feed are listed from
-  `src/content/training.json`. They have no fixtures. Do not invent a night,
+  are not, and the page does not say that a fixture was withheld.
+- An age can be marked training-only in `trainingAges` on its section. U6 is.
+  A training age is listed and does not get a fixture. Do not invent a night,
   a coach or a squad.
+- Training groups that never appear in the feed can still be listed from
+  `src/content/training.json`. That list is empty. Do not invent a group.
 - The fixtures page shows seven days ahead and seven days back. It is not the
   season. A team page may still name that side’s next match if it falls later.
   Full-Time keeps the rest.
@@ -50,26 +52,27 @@ Nothing below is guessed in the UI.
 
 | # | Decision | Where it lands | Blocked on |
 | --- | --- | --- | --- |
-| 1 | The club’s Team Fee Pay link | `FEES_URL` in `src/content/site.ts` | Whoever sets the club up on Team Fee Pay |
+| 1 | Replace the current payments link with Team Fee Pay | `feesUrl` in `src/content/links.json` | Whoever sets the club up on Team Fee Pay. Until then Pay fees opens `https://clubs.touchlinehq.co.uk/east-leake-fc/payments` |
 | 2 | A club-wide email, or “section emails only” | Visit page, and only then a contact path | Committee |
-| 3 | Which ground each section actually uses | `src/content/site.ts` and the Find us page | Ladies still unset. Robins and Bantams are Costock Road: the Bantams matchday sheet says so |
+| 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use Costock Road |
 | 4 | Full-Time table URL per section | Team pages, then a link from Fixtures | Section leads. League names now come from the feed |
-| 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads |
+| 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads. U6 is marked training-only, with no night |
 | 6 | A Ladies crest, or keep the wordmark | `crest: null` on the Ladies section | Someone commissioning artwork |
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
-| 9 | Committee names, roles, and their @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Two examples are in the file. Replace the stand-in before this is treated as the real committee |
-| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | `DOCUMENTS` in `src/content/site.ts` | Whoever uploads the file. Do not link a path that 404s |
+| 9 | Committee @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Names and roles are the 2026/27 list. Phone numbers are not published. Only Scott Adams has a club email on the page so far |
+| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | `documents` in `src/content/links.json` | Whoever uploads the file. Do not link a path that 404s |
 
-Until decision 1 is filled in, **Pay fees** opens `/join`, which says the link
-is not connected and points at the three Facebook pages.
+**Pay fees** opens the current payments page on clubs.touchlinehq.co.uk. It is
+not a form on this site. Replace `feesUrl` with the Team Fee Pay link when
+that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 
 ## Todos
 
-- [ ] Answer the decisions above before this replaces the holding page on `main`.
-- [ ] Replace the example committee in `src/content/links.json` with the real officers. Each email must be `@eastleakefc.co.uk`.
-- [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `DOCUMENTS`. The Bantams matchday sheet is already linked.
-- [ ] Set `FEES_URL` to the club’s Team Fee Pay link, not the Team Fee Pay marketing homepage.
+- [ ] Answer the open decisions above before this replaces the holding page on `main`.
+- [ ] Replace `feesUrl` with the club’s Team Fee Pay link when that is collecting. Until then it stays on the current payments page.
+- [ ] Add @eastleakefc.co.uk addresses for the committee. Do not add phone numbers, and do not invent an inbox.
+- [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `documents`. The Bantams matchday sheet is already linked.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.
 - [ ] Drop a Ladies crest in `public/images/` and point the Ladies section at it, or record that the wordmark stays.
 - [ ] Read the privacy page once before this is the live site. It matches a site that stores nothing; it will be wrong if a form is added later.

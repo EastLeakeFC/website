@@ -48,16 +48,18 @@ proxies that same path. U7 to U11 are listed on their section page. Their
 fixtures are not. Any further training-only group would be listed from
 `src/content/training.json`, not the fixture card.
 Each section has an age list in `sections.json`: U6 to U15 for the Bantams,
-U16 and U18 for the Robins, and none for the Ladies. An age is shown even
-when the feed has no team for it. A published matchday is ordered by kickoff, then youngest age group. Upcoming and results are separate tabs. The fixtures page shows seven days
+U16 and U18 for the Robins, and none for the Ladies. U6 is training only.
+An age is shown even when the feed has no team for it. A published matchday is ordered by kickoff, then youngest age group. Upcoming and results are separate tabs. The fixtures page shows seven days
 ahead and seven back, not the whole season. If the feed does not answer, the
 browser shows the last card it loaded. It does not put an outage message on
 the page.
 
-`/club` lists the other public files and the committee in `committee` inside
-`src/content/links.json`. The Bantams matchday sheet is shown on Find us. A
-committee email has to be `@eastleakefc.co.uk`. Do not link a public file that
-is not there.
+`/club` lists the other public files and the 2026/27 committee. Phone numbers
+are not published. A committee email, when one is known, has to be
+`@eastleakefc.co.uk`. Scott Adams is the only officer with one on the page.
+The Bantams matchday sheet is shown on Find us. Home games for all three
+sections are at Costock Road. Pay fees leaves the site for the current
+payments page. Do not link a public file that is not there.
 
 ### The crests
 
@@ -152,7 +154,9 @@ for the settings it declares, which locks the matching dashboard fields and make
 build fail if its `name` does not exactly match the Pages project — something Cloudflare
 [calls a top cause of build failures](https://developers.cloudflare.com/changelog/post/2025-02-20-builds-name-conflict/).
 
-That file earns its place when a project has Pages Functions or bindings to declare. This
-site is static — no Functions, no D1, no KV — so it had nothing to configure and only a
-failure mode to contribute. If Functions are ever added, reintroduce it then, and make sure
-`name` matches the Pages project exactly.
+That file earns its place when a project has bindings to declare. This site
+has two Pages Functions, both discovered from the `functions/` directory
+without a Wrangler file: `functions/_middleware.ts` redirects the production
+`pages.dev` hostname, and `functions/api/fixtures.ts` proxies the fixture
+feed. There is no D1 and no KV. If bindings are ever added, reintroduce
+`wrangler.toml` then, and make sure `name` matches the Pages project exactly.

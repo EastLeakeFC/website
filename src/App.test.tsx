@@ -182,7 +182,7 @@ describe('public site', () => {
     }
   });
 
-  it('sends Pay fees to the join page until a Team Fee Pay link exists', () => {
+  it('sends Pay fees to the current payments page', () => {
     renderAt('/');
     const fees = screen.getByRole('link', { name: 'Pay fees' });
     if (FEES_URL) {
@@ -256,12 +256,13 @@ describe('public site', () => {
     expect(screen.getByRole('heading', { name: 'Bantams Black U15' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Bantams Black U11' })).toBeInTheDocument();
-    expect(screen.getAllByText('Fixtures are not published for this age.')).toHaveLength(2);
+    expect(screen.queryByText('Fixtures are not published for this age.')).not.toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'U6' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'U7' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'U15' })).toBeInTheDocument();
     const u6 = screen.getByRole('heading', { name: 'U6' }).closest('section');
     expect(u6).not.toBeNull();
+    expect(within(u6 as HTMLElement).getByText('Training only.')).toBeInTheDocument();
     expect(within(u6 as HTMLElement).queryByText(/Next ·/)).not.toBeInTheDocument();
     const u8 = screen.getByRole('heading', { name: 'U8' }).closest('section');
     expect(within(u8 as HTMLElement).getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
@@ -285,15 +286,23 @@ describe('public site', () => {
       expect(screen.getByText(/not published on this page yet/)).toBeInTheDocument();
     }
     for (const member of COMMITTEE) {
-      expect(screen.getByRole('link', { name: member.email })).toHaveAttribute('href', `mailto:${member.email}`);
+      expect(screen.getAllByText(member.name).length).toBeGreaterThan(0);
+      if (member.email) {
+        expect(screen.getByRole('link', { name: member.email })).toHaveAttribute('href', `mailto:${member.email}`);
+      }
     }
+    expect(screen.queryByText('Example Officer')).not.toBeInTheDocument();
+    expect(document.body.textContent).not.toMatch(/07\d{3}\s?\d{6}/);
   });
 
-  it('names the Robins ground and refuses to treat it as every section’s pitch', () => {
-    renderAt('/visit');
+  it('names Costock Road as the ground for every section', () => {
+    const visit = renderAt('/visit');
     expect(screen.getByText('Costock Road', { selector: 'address span' })).toBeInTheDocument();
-    expect(screen.getByText(/published for the Robins/)).toBeInTheDocument();
-    expect(screen.queryByText('eastleakerobinsfc@gmail.com')).not.toBeInTheDocument();
+    expect(screen.getByText(/Home games are at Costock Road/)).toBeInTheDocument();
+    visit.unmount();
+
+    renderAt('/teams/ladies');
+    expect(screen.getByText('Costock Road, East Leake')).toBeInTheDocument();
   });
 
   it('says plainly that registration does not happen on this site', () => {

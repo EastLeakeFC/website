@@ -80,8 +80,17 @@ export function teamFixturesHidden(team: string): boolean {
   return age !== null && age < YOUNGEST_PUBLISHED_AGE;
 }
 
+/** An age the section has marked as training, so it never publishes a match. */
+export function isTrainingOnly(team: string): boolean {
+  const age = ageGroup(team);
+  if (age === null) return false;
+  const section = SECTIONS.find((item) => item.id === sectionForTeam(team));
+  return section?.trainingAges.some((label) => ageGroup(label) === age) ?? false;
+}
+
 function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
-  const restricted = kind === 'participation' || row.publication_restricted === true || teamFixturesHidden(row.team);
+  const restricted =
+    kind === 'participation' || row.publication_restricted === true || teamFixturesHidden(row.team) || isTrainingOnly(row.team);
   const goalsKnown =
     !restricted && kind === 'result' && typeof row.home_score === 'number' && typeof row.away_score === 'number';
   return {
@@ -160,8 +169,12 @@ function byTime(a: Fixture, b: Fixture): number {
   return a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || posterRank(a) - posterRank(b);
 }
 
+function hidesFixtures(fixture: Fixture): boolean {
+  return fixture.restricted || teamFixturesHidden(fixture.team) || isTrainingOnly(fixture.team);
+}
+
 function isPublished(fixture: Fixture): boolean {
-  return !fixture.restricted && !teamFixturesHidden(fixture.team);
+  return !hidesFixtures(fixture);
 }
 
 export function upcomingFixtures(fixtures: readonly Fixture[], now: Date): Fixture[] {
@@ -244,6 +257,7 @@ export interface SideSummary {
   team: string;
   /** U7 to U11. The name is public. The matches are not. */
   fixturesHidden: boolean;
+  trainingOnly: boolean;
   next?: Fixture;
   latest?: Fixture;
 }
@@ -256,13 +270,17 @@ const HEADLINE_TEAMS = new Set(
 export function groupSidesByAge(
   sides: readonly SideSummary[],
   ages: readonly string[],
-): { ages: { label: string; teams: SideSummary[] }[]; rest: SideSummary[] } {
+  trainingAges: readonly string[] = [],
+): { ages: { label: string; teams: SideSummary[]; trainingOnly: boolean }[]; rest: SideSummary[] } {
+  const training = new Set(
+    trainingAges.map((label) => ageGroup(label)).filter((age): age is number => age !== null),
+  );
   const used = new Set<string>();
   const grouped = ages.map((label) => {
     const age = ageGroup(label);
     const teams = age === null ? [] : sides.filter((side) => ageGroup(side.team) === age);
     for (const team of teams) used.add(team.team);
-    return { label, teams };
+    return { label, teams, trainingOnly: age !== null && training.has(age) };
   });
   return { ages: grouped, rest: sides.filter((side) => !used.has(side.team)) };
 }
@@ -272,11 +290,12 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
   const teams = [...new Set(fixtures.map((fixture) => fixture.team))];
   return teams
     .map((team) => {
-      const hidden = teamFixturesHidden(team);
+      const hidden = teamFixturesHidden(team) || isTrainingOnly(team);
       const rows = fixtures.filter((fixture) => fixture.team === team);
       return {
         team,
         fixturesHidden: hidden,
+        trainingOnly: isTrainingOnly(team),
         next: hidden ? undefined : nextPosterFixture(rows, now),
         latest: hidden ? undefined : latestResult(rows),
       };
