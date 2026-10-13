@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "East Leake FC",
-    "description": "East Leake FC — Bantams, Ladies and Robins. Fixtures, teams and how to find the club.",
-    "socialDescription": "Bantams, Ladies and Robins. Fixtures, teams and how to find the club."
+    "description": "East Leake FC — Bantams, Ladies and Robins. Teams and how to find the club.",
+    "socialDescription": "Bantams, Ladies and Robins. Teams and how to find the club."
   },
   "chrome": {
     "brand": "East Leake FC",
@@ -26,15 +26,12 @@
     "versus": "vs",
     "versusWord": " versus ",
     "loading": "Loading fixtures…",
-    "nothingYet": "Nothing listed here yet.",
-    "all": "All",
-    "filterLabel": "Filter by section"
+    "nothingYet": "Nothing listed here yet."
   },
   "home": {
     "title": "East Leake FC",
     "loading": "Loading fixtures…",
     "none": "No fixture published yet.",
-    "allFixtures": "All fixtures",
     "doorsTitle": "Bantams, Ladies and Robins.",
     "doorsLede": "The public site for all three. Fees, registrations and team chat are not on here.",
     "latest": "Latest result"
@@ -55,20 +52,10 @@
     "noSides": "No sides in the feed yet.",
     "nextLine": "Next · {date} · {time} · {where}",
     "lastLine": "Last · {score} against {opponent}",
-    "allMatchdays": "All {name} matchdays",
     "league": "League",
     "ground": "Ground",
     "email": "Email",
     "facebook": "Facebook"
-  },
-  "fixturesPage": {
-    "title": "Fixtures",
-    "lede": "The next week, and the week just gone. The rest of the season stays on Full-Time.",
-    "upcoming": "Upcoming",
-    "results": "Results",
-    "viewLabel": "Upcoming or results",
-    "emptyUpcoming": "Nothing in the next week.",
-    "emptyResults": "Nothing in the past week."
   },
   "visit": {
     "title": "Find us",
@@ -87,7 +74,6 @@
     "documentsLede": "Files the club has published. This site links them. It does not store a second copy.",
     "nextTitle": "From here",
     "findUs": "Find us",
-    "fixtures": "Fixtures",
     "fees": "Fees and registration",
     "shop": "Shop",
     "openDoc": "Open {title}"

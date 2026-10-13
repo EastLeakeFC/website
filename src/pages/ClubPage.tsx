@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { TrainingGroups } from '../components/TrainingGroups';
-import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, fixturesPath, LINKS, SECTIONS, teamPath, TRAINING } from '../content/site';
+import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, LINKS, SECTIONS, teamPath, TRAINING } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 function initials(name: string): string {
@@ -83,9 +83,6 @@ export function ClubPage() {
       <ul className="club-next">
         <li>
           <Link to={LINKS.routes.visit}>{COPY.club.findUs}</Link>
-        </li>
-        <li>
-          <Link to={fixturesPath()}>{COPY.club.fixtures}</Link>
         </li>
         <li>
           <a href={LINKS.shopUrl} target="_blank" rel="noopener noreferrer">

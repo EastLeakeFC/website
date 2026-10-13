@@ -17,23 +17,14 @@
     "home": "/",
     "teams": "/teams",
     "team": "/teams/:sectionId",
-    "fixtures": "/fixtures",
     "visit": "/visit",
     "club": "/club",
     "join": "/join",
     "privacy": "/privacy"
   },
-  "slugs": {
-    "all": "all",
-    "section": "section",
-    "view": "view",
-    "upcoming": "upcoming",
-    "results": "results"
-  },
   "nav": [
     { "to": "/", "label": "Home", "end": true },
     { "to": "/teams", "label": "Teams", "end": false },
-    { "to": "/fixtures", "label": "Fixtures", "end": false },
     { "to": "/visit", "label": "Find us", "end": false },
     { "to": "/club", "label": "Club", "end": false }
   ],

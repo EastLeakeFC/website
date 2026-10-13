@@ -33,9 +33,9 @@ an explicit reason, not a quiet addition.
   a coach or a squad.
 - Training groups that never appear in the feed can still be listed from
   `src/content/training.json`. That list is empty. Do not invent a group.
-- The fixtures page shows seven days ahead and seven days back. It is not the
-  season. A team page may still name that side’s next match if it falls later.
-  Full-Time keeps the rest.
+- There is no fixtures page. The next match is on the home page and on the
+  team page, and a latest result can sit with it. That is the whole public
+  card. The season stays on Full-Time.
 - No club-wide contact form until there is a real inbox to send it to.
 - Ladies stay a full section with no badge, until artwork exists. Do not borrow
   another section’s crest to fill the gap.
@@ -55,7 +55,7 @@ Nothing below is guessed in the UI.
 | 1 | Replace the current payments link with Team Fee Pay | `feesUrl` in `src/content/links.json` | Whoever sets the club up on Team Fee Pay. Until then Pay fees opens `https://clubs.touchlinehq.co.uk/east-leake-fc/payments` |
 | 2 | A club-wide email, or “section emails only” | Visit page, and only then a contact path | Committee |
 | 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use Costock Road |
-| 4 | Full-Time table URL per section | Team pages, then a link from Fixtures | Section leads. League names now come from the feed |
+| 4 | Full-Time table URL per section | Team pages | Section leads. League names now come from the feed |
 | 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads. U6 is marked training-only, with no night |
 | 6 | A Ladies crest, or keep the wordmark | `crest: null` on the Ladies section | Someone commissioning artwork |
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |

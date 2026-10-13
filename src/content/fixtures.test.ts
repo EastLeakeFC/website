@@ -7,14 +7,11 @@ import {
   latestResult,
   nextPosterFixture,
   teamFixturesHidden,
-  recentResults,
   resultFixtures,
   scoreLine,
-  thisWeekFixtures,
   sectionForTeam,
   tie,
   upcomingFixtures,
-  groupByDate,
   groupSidesByAge,
   shortTeam,
   sidesFor,
@@ -137,7 +134,7 @@ describe('feed mapping', () => {
     expect(youth.venue).toBe('');
     expect(CARD.map((fixture) => fixture.id)).toContain('u11-played');
     expect(upcomingFixtures(CARD, NOW).map((fixture) => fixture.id)).not.toContain('u8');
-    expect(recentResults(CARD, NOW).map((fixture) => fixture.id)).not.toContain('u11-played');
+    expect(resultFixtures(CARD).map((fixture) => fixture.id)).not.toContain('u11-played');
     expect(ageGroup('East Leake FC U10 Bantams Girls Red')).toBe(10);
     expect(teamFixturesHidden('East Leake Bantams Black U8')).toBe(true);
     expect(teamFixturesHidden('East Leake Bantams White U12')).toBe(false);
@@ -216,9 +213,7 @@ describe('feed mapping', () => {
     expect(fixturesFor(CARD, 'ladies').map((fixture) => fixture.id)).toEqual(['ladies-next', 'ladies-result']);
   });
 
-  it('groups a day and shortens our own name, not the opponent', () => {
-    const upcoming = upcomingFixtures(CARD, NOW);
-    expect(groupByDate(upcoming).map((day) => day.date)).toEqual(['2026-10-17', '2026-10-18']);
+  it('shortens our own name, not the opponent', () => {
     expect(shortTeam('East Leake FC Ladies')).toBe('Ladies');
     expect(shortTeam('East Leake Bantams Black U8')).toBe('Bantams Black U8');
     expect(shortTeam('Ashland Rovers')).toBe('Ashland Rovers');
@@ -226,7 +221,7 @@ describe('feed mapping', () => {
     expect(tidyPlace('Costock Road LE12 6LY')).toBe('Costock Road LE12 6LY');
   });
 
-  it('keeps the fixtures page to a week, and still knows the next match after that', () => {
+  it('keeps a later match off the home poster', () => {
     const later = fixturesFromFeed({
       fixtures: [
         {
@@ -254,10 +249,8 @@ describe('feed mapping', () => {
       ],
     });
     const all = [...CARD, ...later];
-    expect(thisWeekFixtures(all, NOW).map((fixture) => fixture.id)).not.toContain('march');
-    expect(thisWeekFixtures(all, NOW).map((fixture) => fixture.id)).toContain('robins');
-    expect(recentResults(all, NOW).map((fixture) => fixture.id)).toEqual(['ladies-result']);
     expect(nextPosterFixture(all, NOW)?.id).toBe('robins');
+    expect(latestResult(all)?.id).toBe('ladies-result');
   });
 
   it('lists each side once, youngest first, without a fixture for U11 and below', () => {

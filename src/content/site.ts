@@ -98,8 +98,3 @@ export function fill(template: string, values: Record<string, string>): string {
 export function teamPath(id: string): string {
   return linksJson.routes.team.replace(':sectionId', id);
 }
-
-export function fixturesPath(sectionId?: string): string {
-  if (!sectionId) return linksJson.routes.fixtures;
-  return `${linksJson.routes.fixtures}?${linksJson.slugs.section}=${sectionId}`;
-}

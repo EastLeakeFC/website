@@ -5,7 +5,7 @@ admin are out of scope — they are moving to Team Fee Pay. Boundaries, the
 decisions still required, and the todo list are in [docs/mvp.md](docs/mvp.md).
 
 React 19, Vite 5, Mantine 9, TypeScript, Cloudflare Pages. No accounts, no
-database, no analytics. Routes are real paths (`/fixtures`, not a hash), with
+database, no analytics. Routes are real paths (`/teams`, not a hash), with
 a Cloudflare rewrite in `public/_redirects` so a refresh on those paths still
 loads the app.
 
@@ -46,13 +46,14 @@ Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
 `https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`. `npm run dev`
 proxies that same path. U7 to U11 are listed on their section page. Their
 fixtures are not. Any further training-only group would be listed from
-`src/content/training.json`, not the fixture card.
+`src/content/training.json`, not inferred from a match.
 Each section has an age list in `sections.json`: U6 to U15 for the Bantams,
 U16 and U18 for the Robins, and none for the Ladies. U6 is training only.
-An age is shown even when the feed has no team for it. A published matchday is ordered by kickoff, then youngest age group. Upcoming and results are separate tabs. The fixtures page shows seven days
-ahead and seven back, not the whole season. If the feed does not answer, the
-browser shows the last card it loaded. It does not put an outage message on
-the page.
+An age is shown even when the feed has no team for it. There is no fixtures
+page. The next match is on the home page and on the team page, with one
+latest result on the home page. The season stays on Full-Time. If the feed
+does not answer, the browser shows the last card it loaded. It does not put
+an outage message on the page.
 
 `/club` lists the other public files and the 2026/27 committee. Phone numbers
 are not published. A committee email, when one is known, has to be

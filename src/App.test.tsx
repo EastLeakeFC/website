@@ -165,13 +165,15 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: 'Bantams' })).toHaveAttribute('href', '/teams/bantams');
     expect(screen.getByRole('link', { name: 'Ladies' })).toHaveAttribute('href', '/teams/ladies');
     expect(screen.getByRole('link', { name: 'Robins' })).toHaveAttribute('href', '/teams/robins');
+    expect(screen.queryByRole('link', { name: 'Fixtures' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'All fixtures' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ladies' }).querySelector('img')).toBeNull();
     expect(screen.getByAltText('East Leake Bantams F.C. crest')).toBeInTheDocument();
     expect(screen.getByAltText('East Leake Robins Football Club crest')).toBeInTheDocument();
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
-    for (const path of ['/', '/teams', '/teams/bantams', '/fixtures', '/visit', '/club', '/join', '/privacy']) {
+    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
       expect(screen.queryByRole('heading', { name: /squad/i })).not.toBeInTheDocument();
@@ -210,37 +212,19 @@ describe('public site', () => {
     expect(screen.queryByRole('heading', { name: 'Training' })).not.toBeInTheDocument();
     teams.unmount();
 
-    renderAt('/fixtures');
-    expect(await screen.findByText('Ashland Rovers')).toBeInTheDocument();
+    renderAt('/');
+    expect(await screen.findByRole('heading', { level: 1, name: /Ashland Rovers/ })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
     expect(screen.queryByText(/casual football/i)).not.toBeInTheDocument();
   });
 
-  it('leaves U11 and below off the card, and keeps results on their own tab', async () => {
-    renderAt('/fixtures?section=ladies');
-    expect(screen.getByRole('button', { name: 'Ladies' })).toHaveAttribute('aria-pressed', 'true');
-    expect(await screen.findByText('Ravenshead Reds')).toBeInTheDocument();
-    expect(screen.queryByText('Ashland Rovers')).not.toBeInTheDocument();
-    expect(screen.queryByText('Stapleford Town FC Ladies')).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Results' }));
-    expect(await screen.findByText('Stapleford Town FC Ladies')).toBeInTheDocument();
-    expect(screen.queryByText('Ravenshead Reds')).not.toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('tab', { name: 'Upcoming' }));
-    fireEvent.click(screen.getByRole('button', { name: 'All' }));
-    expect(await screen.findByText('Keyworth United')).toBeInTheDocument();
+  it('does not turn the next match into a fixture list', async () => {
+    renderAt('/');
+    expect(await screen.findByRole('heading', { level: 1, name: /Ashland Rovers/ })).toBeInTheDocument();
+    expect(screen.queryByRole('tab', { name: 'Results' })).not.toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
-    expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
-    expect(screen.queryByText('Opponent not published')).not.toBeInTheDocument();
     expect(screen.queryByText('Bantams Black U11')).not.toBeInTheDocument();
-  });
-
-  it('can switch the filter', async () => {
-    renderAt('/fixtures');
-    fireEvent.click(screen.getByRole('button', { name: 'Bantams' }));
-    expect(await screen.findByText('Bantams White U12')).toBeInTheDocument();
-    expect(screen.queryByText('Ravenshead Reds')).not.toBeInTheDocument();
+    expect(screen.getByText(/Stapleford Town FC Ladies/)).toBeInTheDocument();
   });
 
   it('lists the Robins ages even when those sides are not in the feed', async () => {
@@ -268,7 +252,7 @@ describe('public site', () => {
     expect(within(u8 as HTMLElement).getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'All Bantams matchdays' })).toHaveAttribute('href', '/fixtures?section=bantams');
+    expect(screen.queryByRole('link', { name: 'All Bantams matchdays' })).not.toBeInTheDocument();
   });
 
   it('shows the matchday sheet on Find us, not on the club page', () => {
@@ -312,11 +296,11 @@ describe('public site', () => {
   });
 
   it('misses unknown addresses, including a section that does not exist', () => {
-    const { unmount } = renderAt('/no-such-page');
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
-    unmount();
-    renderAt('/teams/under-5s');
-    expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+    for (const path of ['/no-such-page', '/teams/under-5s', '/fixtures']) {
+      const { unmount } = renderAt(path);
+      expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+      unmount();
+    }
   });
 
   it('opens the menu above the page, with the whole Home label', () => {

@@ -190,30 +190,6 @@ export function resultFixtures(fixtures: readonly Fixture[]): Fixture[] {
     .sort((a, b) => b.date.localeCompare(a.date) || byTimeThenAge(a, b));
 }
 
-/**
- * The public fixtures page is a week, not the season. The feed still has the
- * rest; Full-Time is where that lives. Home and team pages can still point at
- * the next match beyond this window.
- */
-export const CARD_WINDOW_DAYS = 7;
-
-export function shiftISODate(iso: string, days: number): string {
-  const [year, month, day] = iso.split('-').map(Number);
-  const date = new Date(year, month - 1, day);
-  date.setDate(date.getDate() + days);
-  return localISODate(date);
-}
-
-export function thisWeekFixtures(fixtures: readonly Fixture[], now: Date): Fixture[] {
-  const until = shiftISODate(localISODate(now), CARD_WINDOW_DAYS);
-  return upcomingFixtures(fixtures, now).filter((fixture) => fixture.date <= until);
-}
-
-export function recentResults(fixtures: readonly Fixture[], now: Date): Fixture[] {
-  const since = shiftISODate(localISODate(now), -CARD_WINDOW_DAYS);
-  return resultFixtures(fixtures).filter((fixture) => fixture.date >= since);
-}
-
 /** Soonest fixture whose opponent the feed is allowed to name. */
 export function nextPosterFixture(fixtures: readonly Fixture[], now: Date): Fixture | undefined {
   const today = localISODate(now);
@@ -241,16 +217,6 @@ export function tidyPlace(value: string): string {
   const letters = value.replace(/[^A-Za-z]/g, '');
   if (!letters || letters !== letters.toUpperCase()) return value;
   return value.toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (lead, gap: string, letter: string) => gap + letter.toUpperCase());
-}
-
-export function groupByDate(fixtures: readonly Fixture[]): { date: string; fixtures: Fixture[] }[] {
-  const groups: { date: string; fixtures: Fixture[] }[] = [];
-  for (const fixture of fixtures) {
-    const last = groups[groups.length - 1];
-    if (last && last.date === fixture.date) last.fixtures.push(fixture);
-    else groups.push({ date: fixture.date, fixtures: [fixture] });
-  }
-  return groups;
 }
 
 export interface SideSummary {

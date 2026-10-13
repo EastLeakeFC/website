@@ -1,10 +1,10 @@
-import { Link, useParams } from 'react-router-dom';
+import { useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
 import { MatchCard } from '../components/MatchCard';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, formatMatchDate, groupSidesByAge, nextPosterFixture, scoreLine, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
-import { COPY, fill, fixturesPath, isSectionId, sectionById, trainingFor, type SectionId } from '../content/site';
+import { COPY, fill, isSectionId, sectionById, trainingFor, type SectionId } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -145,10 +145,6 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       ) : status === 'ready' ? (
         <p className="empty">{COPY.team.noSides}</p>
       ) : null}
-
-      <p className="link-row">
-        <Link to={fixturesPath(section.id)}>{fill(COPY.team.allMatchdays, { name: section.name })}</Link>
-      </p>
     </div>
   );
 }

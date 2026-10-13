@@ -1,7 +1,6 @@
-import { Link } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
 import { formatMatchDate, latestResult, nextPosterFixture, scoreLine, tie } from '../content/fixtures';
-import { COPY, fixturesPath, LINKS, SECTIONS } from '../content/site';
+import { COPY, LINKS, SECTIONS } from '../content/site';
 import { Crest } from '../components/Crest';
 import { SectionDoors } from '../components/SectionDoors';
 import { usePageTitle } from '../usePageTitle';
@@ -43,8 +42,6 @@ export function HomePage() {
                       <span>{next.venue}</span>
                     </>
                   ) : null}
-                  <span aria-hidden="true">·</span>
-                  <Link to={fixturesPath()}>{COPY.home.allFixtures}</Link>
                 </p>
               </>
             ) : (
