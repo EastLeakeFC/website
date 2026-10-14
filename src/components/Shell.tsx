@@ -1,10 +1,14 @@
 import { useEffect } from 'react';
-import { Outlet, useLocation } from 'react-router-dom';
+import { matchPath, Outlet, useLocation } from 'react-router-dom';
+import { isSectionId, LINKS } from '../content/site';
+import { SectionSwitch } from './SectionSwitch';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
 
 export function Shell() {
   const { pathname } = useLocation();
+  const section = matchPath({ path: LINKS.routes.team, end: true }, pathname);
+  const onSection = isSectionId(section?.params.sectionId);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -13,6 +17,7 @@ export function Shell() {
   return (
     <div className="shell">
       <SiteHeader />
+      {onSection ? <SectionSwitch /> : null}
       <main id="content" className="shell-main">
         <Outlet />
       </main>
