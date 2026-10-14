@@ -35,7 +35,8 @@ an explicit reason, not a quiet addition.
   `src/content/training.json`. That list is empty. Do not invent a group.
 - There is no fixtures page, and no separate teams index. The next match and
   the three section doors are on the home page. A latest result can sit with
-  the next match. Each section still has its own page. `/teams` redirects
+  the next match. Each section still has its own page, with a switch between
+  the three on that page. They are not items in the site nav. `/teams` redirects
   home. The season stays on Full-Time.
 - No club-wide contact form until there is a real inbox to send it to.
 - Ladies have their own crest. Do not borrow another section’s badge to fill a gap.

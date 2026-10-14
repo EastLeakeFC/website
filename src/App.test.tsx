@@ -248,6 +248,15 @@ describe('public site', () => {
     expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
   });
 
+  it('switches between the three sections from the page you are on', async () => {
+    renderAt('/teams/bantams');
+    const sections = await screen.findByRole('navigation', { name: 'Sections' });
+    expect(within(sections).getByRole('link', { name: 'Bantams' })).toHaveAttribute('aria-current', 'page');
+    expect(within(sections).getByRole('link', { name: 'Ladies' })).toHaveAttribute('href', '/teams/ladies');
+    expect(within(sections).getByRole('link', { name: 'Robins' })).toHaveAttribute('href', '/teams/robins');
+    expect(screen.queryByRole('link', { name: 'Teams' })).not.toBeInTheDocument();
+  });
+
   it('gives a section its sides, not only a fixture list', async () => {
     renderAt('/teams/bantams');
     expect(await screen.findByRole('heading', { name: 'Bantams White U12' })).toBeInTheDocument();

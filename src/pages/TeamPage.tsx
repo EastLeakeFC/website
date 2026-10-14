@@ -2,6 +2,7 @@ import { useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
 import { ExternalLink } from '../components/ExternalLink';
 import { MatchCard } from '../components/MatchCard';
+import { SectionSwitch } from '../components/SectionSwitch';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, formatMatchDate, groupSidesByAge, nextPosterFixture, scoreLine, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
@@ -87,6 +88,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       </div>
       <p className="kicker">{section.kicker}</p>
       <h1>{section.tieName}</h1>
+      <SectionSwitch />
       <p className="lede">{section.about}</p>
 
       <dl className="facts">
