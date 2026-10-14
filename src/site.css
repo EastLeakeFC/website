@@ -341,13 +341,21 @@ button {
   letter-spacing: -0.04em;
 }
 
-.hero-us {
-  display: block;
-  font-size: 0.42em;
-  letter-spacing: -0.03em;
-  color: var(--muted);
-  font-weight: 700;
-  margin-bottom: 8px;
+.hero h1.fixture-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.2em 0.45em;
+  font-size: clamp(28px, 4vw, 44px);
+  line-height: 1.15;
+}
+
+.fixture-vs {
+  color: var(--accent);
+  font-size: 0.55em;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .visually-hidden {

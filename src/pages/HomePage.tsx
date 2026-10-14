@@ -24,18 +24,18 @@ export function HomePage() {
               <h1>{COPY.home.loading}</h1>
             ) : next ? (
               <>
-                <p className="kicker">
-                  {next.team} · {where}
-                </p>
-                <h1>
-                  <span className="hero-us">{next.team}</span>
-                  <span className="visually-hidden">{COPY.fixtures.versusWord}</span>
-                  <span className="hero-them">{next.opponent}</span>
+                <p className="kicker">{COPY.home.next}</p>
+                <h1 className="fixture-line">
+                  <span>{next.team}</span>
+                  <span className="fixture-vs">{COPY.fixtures.versus}</span>
+                  <span>{next.opponent}</span>
                 </h1>
                 <p className="hero-meta">
                   <span>{formatMatchDate(next.date)}</span>
                   <span aria-hidden="true">·</span>
                   <span>{next.time}</span>
+                  <span aria-hidden="true">·</span>
+                  <span>{where}</span>
                   {next.venue ? (
                     <>
                       <span aria-hidden="true">·</span>

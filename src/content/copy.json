@@ -26,13 +26,13 @@
     "away": "Away",
     "played": "Played",
     "versus": "vs",
-    "versusWord": " versus ",
     "loading": "Loading…"
   },
   "home": {
     "title": "East Leake FC",
     "loading": "Loading…",
     "none": "No game listed.",
+    "next": "Next fixture",
     "doorsTitle": "Bantams, Ladies and Robins.",
     "latest": "Latest result"
   },

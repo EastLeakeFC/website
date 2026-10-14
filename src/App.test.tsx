@@ -126,7 +126,7 @@ describe('public site', () => {
       }),
     );
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins versus Ashland Rovers/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins vs Ashland Rovers/ })).toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
   });
@@ -158,7 +158,7 @@ describe('public site', () => {
   it('opens on the next named fixture and gives the three sections equal doors', async () => {
     renderAt('/');
 
-    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins versus Ashland Rovers/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins vs Ashland Rovers/ })).toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toHaveAttribute('href', '/teams/bantams');
     expect(screen.getByRole('link', { name: 'Ladies' })).toHaveAttribute('href', '/teams/ladies');
