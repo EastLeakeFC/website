@@ -20,7 +20,7 @@ export function ThemeSwitch() {
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
     const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', theme === 'light' ? '#f6f4f1' : '#0d0d0d');
+    if (meta) meta.setAttribute('content', theme === 'light' ? '#f5f5f5' : '#0d0d0d');
     try {
       localStorage.setItem(THEME_KEY, theme);
     } catch {
