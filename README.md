@@ -47,17 +47,18 @@ be edited without reading the layout.
 | File | Club | Notes |
 | --- | --- | --- |
 | `public/images/bantams.webp` | East Leake Bantams F.C. | 300×381, transparent surround |
+| `public/images/ladies.png` | East Leake Ladies | 1055×1288, transparent surround |
 | `public/images/robins.png` | East Leake Robins Football Club | 270×268, transparent surround |
 
 They are shown side by side as equals. Because a hexagon and a circle of the same
 *height* do not read as the same size — a circle fills its box far more — they are
-matched on **width** instead: heights of 168 and 134 give 132px against 135px. If you
-swap either file, keep that width match rather than the heights, or one crest will
+matched on **width** instead: heights of 168, 162 and 134 give about 132px each. If you
+swap a file, keep that width match rather than the heights, or one crest will
 visually dominate.
 
 `public/images/favicon.svg` is deliberately **neither crest** — a plain orange hexagon
 with no lettering, used for the favicon, apple-touch-icon and link preview. The page
-gives both clubs equal billing, so the tab icon picks neither. Replace it if a
+gives the clubs equal billing, so the tab icon picks neither. Replace it if a
 club-wide mark ever exists; all three references update together.
 
 Two constraints worth knowing:
@@ -65,14 +66,12 @@ Two constraints worth knowing:
 - Crests must be served from this origin. `public/_headers` sets `img-src 'self' data:`,
   so artwork hotlinked from elsewhere will be blocked.
 - If a path is ever wrong that crest hides itself, and the page falls back to a football
-  glyph only if both fail — never a broken image.
+  glyph only if every crest fails — never a broken image.
 
 ### The team links
 
-Three teams, two crests: there is no Ladies artwork. That is why the links are a flat
-row of three rather than hung off the crests — every team gets identical treatment, so
-the Ladies are not visibly second-class for lacking a badge. Edit `TEAMS` to change
-them; the tests assert the exact URLs.
+Three teams. The links stay a flat row of three rather than hung off the crests.
+Edit `TEAMS` to change them; the tests assert the exact URLs.
 
 The copy is a handful of plain strings in the same file.
 

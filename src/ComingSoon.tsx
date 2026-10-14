@@ -4,21 +4,25 @@ import { IconBallFootball, IconBrandFacebook } from '@tabler/icons-react';
 import { clubDesign } from './theme';
 
 /**
- * The two club crests, shown side by side as equals.
+ * The three club crests, shown side by side as equals.
  *
  * They are different shapes — a tall hexagon and a circle — and matching them
  * on height would let the circle dominate, because a circle fills its box far
  * more than a hexagon does. So they are matched on *width* instead: at heights
- * of 168 and 134 the Bantams comes out 132px wide (168 x 300/381) against the
- * Robins' 135px, which reads as equal weight. The clamps hold that 1.25 ratio
- * while scaling down, so the pairing stays balanced at every width and the two
- * still sit side by side on a narrow phone.
+ * of 168, 162 and 134 the three come out at about 132px wide. The clamps hold
+ * that ratio while scaling down, so the pairing stays balanced at every width
+ * and the three still sit side by side on a narrow phone.
  */
 export const CRESTS = [
   {
     src: '/images/bantams.webp',
     alt: 'East Leake Bantams F.C. crest',
     height: 'clamp(104px, 22vw, 168px)',
+  },
+  {
+    src: '/images/ladies.png',
+    alt: 'East Leake Ladies crest',
+    height: 'clamp(100px, 21vw, 162px)',
   },
   {
     src: '/images/robins.png',
@@ -29,15 +33,11 @@ export const CRESTS = [
 
 /**
  * Where each team lives online, in the order the club gave them.
- *
- * There are three teams but only two crests — there is no Ladies artwork. That
- * is exactly why the links are a flat row of three rather than hung off the
- * crests: every team gets the same treatment, so the Ladies are not visibly
- * second-class for lacking a badge.
+ * The links stay a flat row, separate from the crests.
  */
 export const TEAMS = [
   { label: 'Bantams', href: 'https://www.facebook.com/eastleakebantamsfc' },
-  { label: 'Ladies', href: 'https://www.facebook.com/groups/639543017812958' },
+  { label: 'Ladies', href: 'https://www.facebook.com/100094209904031/' },
   {
     label: 'Robins',
     href: 'https://www.facebook.com/p/East-Leake-Robins-Football-Club-61560046614439',
@@ -48,7 +48,7 @@ export const TEAMS = [
  * The holding page East Leake FC sits behind until the real club site lands.
  *
  * Themed off the Bantams crest (see `clubDesign`): its near-black outline as the
- * ground, its orange as the single accent. Both crests carry transparent
+ * ground, its orange as the single accent. The crests carry transparent
  * surrounds, so they sit on that ground without matting.
  */
 export function ComingSoon() {

@@ -21,7 +21,7 @@ describe('ComingSoon', () => {
     expect(screen.getByText('Something new is on its way.')).toBeInTheDocument();
   });
 
-  it('shows both club crests', () => {
+  it('shows the club crests', () => {
     renderPage();
 
     for (const crest of CRESTS) {
@@ -42,7 +42,7 @@ describe('ComingSoon', () => {
     }
   });
 
-  it('covers all three teams, including the one with no crest', () => {
+  it('covers all three teams', () => {
     renderPage();
 
     expect(screen.getAllByRole('link')).toHaveLength(3);
