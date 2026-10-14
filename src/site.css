@@ -143,10 +143,8 @@ button {
 
 .brand-crest-ladies {
   display: block;
-  height: 26px;
+  height: 27px;
   width: auto;
-  border-radius: 4px;
-  background: #fff;
 }
 
 .desktop-nav {
@@ -353,10 +351,8 @@ button {
 
 .crest-ladies {
   display: block;
-  height: clamp(100px, 21vw, 159px);
+  height: clamp(102px, 21vw, 162px);
   width: auto;
-  border-radius: 12px;
-  background: #fff;
 }
 
 .quiet-hero h1 {
@@ -453,8 +449,7 @@ button {
 }
 
 .door .crest-ladies {
-  height: 88px;
-  border-radius: 8px;
+  height: 90px;
 }
 
 .wordmark {

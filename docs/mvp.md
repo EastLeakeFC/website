@@ -56,7 +56,7 @@ Nothing below is guessed in the UI.
 | 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use Costock Road |
 | 4 | Full-Time table URL per section | Team pages | Section leads. League names now come from the feed |
 | 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads. U6 is marked training-only, with no night |
-| 6 | A Ladies crest, or keep the wordmark | `public/images/ladies.png` | Done. The club supplied the 50-year mark. It stays on white, because the type is black |
+| 6 | A Ladies crest, or keep the wordmark | `public/images/ladies.png` | Done. The white ground is removed. The black linework is white so it still reads on the page |
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
 | 9 | Committee @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Role mailboxes are on the page. Managers’ reps, playing fields and football development have none. `admin@` and the Purelymail address are not published |

@@ -69,7 +69,7 @@ payments page. Do not link a public file that is not there.
 | --- | --- | --- |
 | `public/images/bantams.webp` | East Leake Bantams F.C. | 300×381, transparent surround |
 | `public/images/robins.png` | East Leake Robins Football Club | 270×268, transparent surround |
-| `public/images/ladies.png` | East Leake Ladies | 1154×1376. The supplied 50-year mark, on white, so the black type still reads |
+| `public/images/ladies.png` | East Leake Ladies | 1055×1288, transparent. White ground removed. Black linework is knocked out to white so it still reads |
 
 The three crests are matched on **width**, not height. A wide badge at the same
 height as a tall one would dominate. Hero heights of 168, 134 and 152 (and 28,
