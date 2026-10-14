@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { isAssetPath } from '../src/content/meta';
 import { isProductionPagesDev } from './_middleware';
 
 // This predicate decides who gets redirected away from the site. Both failure
@@ -24,5 +25,11 @@ describe('isProductionPagesDev', () => {
   it('is not fooled by a hostname that merely contains pages.dev', () => {
     expect(isProductionPagesDev('pages.dev.example.com')).toBe(false);
     expect(isProductionPagesDev('notpages.dev')).toBe(false);
+  });
+
+  it('does not treat a page as a file', () => {
+    expect(isAssetPath('/teams/bantams')).toBe(false);
+    expect(isAssetPath('/images/og.png')).toBe(true);
+    expect(isAssetPath('/api/fixtures')).toBe(true);
   });
 });

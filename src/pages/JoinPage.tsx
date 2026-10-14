@@ -1,9 +1,7 @@
 import { ExternalLink } from '../components/ExternalLink';
 import { COPY, FEES_URL, SECTIONS } from '../content/site';
-import { usePageTitle } from '../usePageTitle';
 
 export function JoinPage() {
-  usePageTitle(COPY.join.title);
   return (
     <div className="wrap page prose">
       <h1>{COPY.join.title}</h1>

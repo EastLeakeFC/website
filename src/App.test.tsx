@@ -335,6 +335,7 @@ describe('public site', () => {
     for (const path of ['/no-such-page', '/teams/under-5s', '/fixtures']) {
       const { unmount } = renderAt(path);
       expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+      expect(document.title).toBe('Page not found — East Leake FC');
       unmount();
     }
   });

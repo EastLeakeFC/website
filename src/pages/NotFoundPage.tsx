@@ -1,9 +1,7 @@
 import { Link } from 'react-router-dom';
 import { COPY, LINKS } from '../content/site';
-import { usePageTitle } from '../usePageTitle';
 
 export function NotFoundPage() {
-  usePageTitle(COPY.notFound.title);
   return (
     <div className="wrap page prose">
       <h1>{COPY.notFound.title}</h1>

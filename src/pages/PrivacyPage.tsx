@@ -1,8 +1,6 @@
 import { COPY } from '../content/site';
-import { usePageTitle } from '../usePageTitle';
 
 export function PrivacyPage() {
-  usePageTitle(COPY.privacy.title);
   return (
     <div className="wrap page prose">
       <h1>{COPY.privacy.title}</h1>

@@ -78,9 +78,10 @@ height as a tall one would dominate. Hero heights of 168, 134 and 152 (and 28,
 keep that width match.
 
 `public/images/favicon.svg` is deliberately **neither crest** — a plain orange
-hexagon with no lettering, used for the favicon, apple-touch-icon and link
-preview. The site gives the section badges equal billing, so the tab icon picks
-neither. Replace it if a club-wide mark ever exists.
+hexagon with no lettering, used for the favicon and apple-touch-icon. The site
+gives the section badges equal billing, so the tab icon picks neither. Link
+previews use `public/images/og.png` (1200×630). Replace the hexagon if a
+club-wide mark ever exists.
 
 Two constraints worth knowing:
 

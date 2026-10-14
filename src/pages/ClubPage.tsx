@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 import { ExternalLink, FeesLink, ShopLink, WhatsAppLink } from '../components/ExternalLink';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { COMMITTEE, COPY, DOCUMENTS, fill, LINKS, memberEmails, SECTIONS, teamPath, TRAINING } from '../content/site';
-import { usePageTitle } from '../usePageTitle';
 
 function initials(name: string): string {
   return name
@@ -14,8 +13,6 @@ function initials(name: string): string {
 }
 
 export function ClubPage() {
-  usePageTitle(COPY.club.title);
-
   return (
     <div className="wrap page">
       <h1>{COPY.club.title}</h1>

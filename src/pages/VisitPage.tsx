@@ -1,11 +1,9 @@
 import { ExternalLink } from '../components/ExternalLink';
 import { COPY, DOCUMENTS, fill, GROUND } from '../content/site';
-import { usePageTitle } from '../usePageTitle';
 
 const MATCHDAY = DOCUMENTS.find((doc) => doc.image);
 
 export function VisitPage() {
-  usePageTitle(COPY.visit.title);
   return (
     <div className="wrap page">
       <div className="prose">

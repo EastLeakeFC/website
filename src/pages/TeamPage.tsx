@@ -6,7 +6,6 @@ import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, formatMatchDate, groupSidesByAge, nextPosterFixture, scoreLine, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
 import { COPY, fill, isSectionId, sectionById, trainingFor, type SectionId } from '../content/site';
-import { usePageTitle } from '../usePageTitle';
 import { NotFoundPage } from './NotFoundPage';
 
 function playingDayLabel(days: readonly number[]): string {
@@ -67,7 +66,6 @@ export function TeamPage() {
 
 function TeamView({ sectionId }: { sectionId: SectionId }) {
   const section = sectionById(sectionId);
-  usePageTitle(section.name);
   const { status, fixtures } = useFixtures();
   const now = new Date();
   const rows = fixturesFor(fixtures, section.id);

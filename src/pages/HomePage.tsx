@@ -3,10 +3,8 @@ import { formatMatchDate, latestResult, nextPosterFixture, scoreLine, tie } from
 import { COPY, LINKS, SECTIONS } from '../content/site';
 import { Crest } from '../components/Crest';
 import { SectionDoors } from '../components/SectionDoors';
-import { usePageTitle } from '../usePageTitle';
 
 export function HomePage() {
-  usePageTitle(COPY.home.title);
   const { status, fixtures } = useFixtures();
   const now = new Date();
   const next = status === 'ready' ? nextPosterFixture(fixtures, now) : undefined;

@@ -25,6 +25,7 @@
  * building its own asset responses, those headers must be attached by hand.
  */
 
+import { isAssetPath, metaForPath, NOT_FOUND, redirectTarget, rewriteMeta } from '../src/content/meta';
 import links from '../src/content/links.json';
 
 /** The one address the site should be reached at. */
@@ -52,15 +53,25 @@ interface MiddlewareContext {
   next: () => Promise<Response>;
 }
 
-export const onRequest = (context: MiddlewareContext): Promise<Response> | Response => {
+export const onRequest = async (context: MiddlewareContext): Promise<Response> => {
   const url = new URL(context.request.url);
 
-  if (!isProductionPagesDev(url.hostname)) {
-    return context.next();
+  if (isProductionPagesDev(url.hostname)) {
+    return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, 301);
   }
 
-  // 301 rather than 302: this is permanent, and it lets browsers and search
-  // engines stop asking. Path and query carry over so any existing link still
-  // lands where it was pointing.
-  return Response.redirect(`${CANONICAL_ORIGIN}${url.pathname}${url.search}`, 301);
+  const home = redirectTarget(url.pathname, url.origin);
+  if (home) return Response.redirect(`${home}${url.search}`, 301);
+
+  const response = await context.next();
+  if (isAssetPath(url.pathname) || metaForPath(url.pathname)) return response;
+
+  const headers = new Headers(response.headers);
+  const type = headers.get('content-type') ?? '';
+  if (!type.includes('text/html')) {
+    return new Response(response.body, { status: 404, headers });
+  }
+  const html = rewriteMeta(await response.text(), NOT_FOUND, url.pathname);
+  headers.delete('content-length');
+  return new Response(html, { status: 404, headers });
 };
