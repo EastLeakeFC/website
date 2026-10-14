@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconMenu2, IconX } from '@tabler/icons-react';
@@ -10,6 +11,17 @@ import { ThemeSwitch } from './ThemeSwitch';
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const { pathname } = useLocation();
+  const closedAt = useRef(0);
+
+  function closeMenu() {
+    closedAt.current = performance.now();
+    flushSync(() => setOpen(false));
+  }
+
+  function toggleMenu() {
+    if (performance.now() - closedAt.current < 700) return;
+    setOpen((value) => !value);
+  }
 
   useEffect(() => {
     setOpen(false);
@@ -64,7 +76,7 @@ export function SiteHeader() {
             className="menu-button"
             aria-expanded={open}
             aria-controls="site-menu"
-            onClick={() => setOpen((value) => !value)}
+            onClick={toggleMenu}
           >
             {open ? <IconX size={22} /> : <IconMenu2 size={22} />}
             <span className="visually-hidden">{open ? COPY.chrome.closeMenu : COPY.chrome.openMenu}</span>
@@ -73,27 +85,25 @@ export function SiteHeader() {
       </div>
       {open
         ? createPortal(
-            <nav
-              id="site-menu"
-              className="mobile-nav"
-              aria-label={COPY.chrome.menuNav}
-              onClick={(event) => {
-                const target = event.target instanceof Element ? event.target : event.target.parentElement;
-                if (target?.closest('a')) setOpen(false);
-              }}
-            >
+            <nav id="site-menu" className="mobile-nav" aria-label={COPY.chrome.menuNav}>
               {NAV.map((item) => (
                 <NavLink
                   key={item.to}
                   to={item.to}
                   end={item.end}
                   className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+                  onClick={closeMenu}
+                  onTouchEnd={(event) => {
+                    if (event.currentTarget.getAttribute('aria-current') !== 'page') return;
+                    event.preventDefault();
+                    closeMenu();
+                  }}
                 >
                   {item.label}
                 </NavLink>
               ))}
-              <ShopLink className="nav-link" />
-              <FeesLink className="fees-link" />
+              <ShopLink className="nav-link" onClick={closeMenu} />
+              <FeesLink className="fees-link" onClick={closeMenu} />
             </nav>,
             document.body,
           )

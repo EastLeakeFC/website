@@ -331,5 +331,14 @@ describe('public site', () => {
     const menu = screen.getByRole('navigation', { name: 'Menu' });
     fireEvent.click(within(menu).getByRole('link', { name: 'Home' }));
     expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
+  });
+
+  it('closes the menu on the touch that selects the current page', () => {
+    renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const home = within(screen.getByRole('navigation', { name: 'Menu' })).getByRole('link', { name: 'Home' });
+    fireEvent.touchEnd(home);
+    expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument();
   });
 });

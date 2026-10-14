@@ -260,6 +260,8 @@ button {
 }
 
 .mobile-nav .nav-link {
+  display: flex;
+  width: 100%;
   font-family: var(--font-heading);
   font-size: 32px;
   font-weight: 800;

@@ -6,37 +6,55 @@ export function ExternalLink({
   href,
   className,
   children,
+  onClick,
 }: {
   href: string;
   className?: string;
   children: ReactNode;
+  onClick?: () => void;
 }) {
   return (
-    <a className={className} href={href} target="_blank" rel="noopener noreferrer">
+    <a className={className} href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
       {children}
     </a>
   );
 }
 
-export function ShopLink({ className, children }: { className?: string; children?: ReactNode }) {
+export function ShopLink({
+  className,
+  children,
+  onClick,
+}: {
+  className?: string;
+  children?: ReactNode;
+  onClick?: () => void;
+}) {
   return (
-    <ExternalLink className={className} href={LINKS.shopUrl}>
+    <ExternalLink className={className} href={LINKS.shopUrl} onClick={onClick}>
       {children ?? COPY.chrome.shop}
     </ExternalLink>
   );
 }
 
-export function FeesLink({ className, children }: { className?: string; children?: ReactNode }) {
+export function FeesLink({
+  className,
+  children,
+  onClick,
+}: {
+  className?: string;
+  children?: ReactNode;
+  onClick?: () => void;
+}) {
   const label = children ?? COPY.chrome.payFees;
   if (FEES_URL) {
     return (
-      <ExternalLink className={className} href={FEES_URL}>
+      <ExternalLink className={className} href={FEES_URL} onClick={onClick}>
         {label}
       </ExternalLink>
     );
   }
   return (
-    <Link className={className} to={LINKS.routes.join}>
+    <Link className={className} to={LINKS.routes.join} onClick={onClick}>
       {label}
     </Link>
   );
