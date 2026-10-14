@@ -1,5 +1,6 @@
 import { useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
+import { ExternalLink } from '../components/ExternalLink';
 import { MatchCard } from '../components/MatchCard';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
@@ -13,6 +14,17 @@ function playingDayLabel(days: readonly number[]): string {
     .map((day) => COPY.team.weekdays[day] ?? '')
     .filter(Boolean)
     .join(' · ');
+}
+
+function SideList({ sides }: { sides: readonly SideSummary[] }) {
+  if (sides.length === 0) return null;
+  return (
+    <ul className="side-grid">
+      {sides.map((side) => (
+        <SideCard key={side.team} side={side} />
+      ))}
+    </ul>
+  );
 }
 
 function SideCard({ side }: { side: SideSummary }) {
@@ -101,9 +113,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
         <div>
           <dt>{COPY.team.facebook}</dt>
           <dd>
-            <a href={section.facebook.href} target="_blank" rel="noopener noreferrer">
-              {section.facebook.label}
-            </a>
+            <ExternalLink href={section.facebook.href}>{section.facebook.label}</ExternalLink>
           </dd>
         </div>
       </dl>
@@ -133,30 +143,14 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
               >
                 <h3>{group.label}</h3>
                 {group.trainingOnly ? <p className="age-note">{COPY.team.trainingOnly}</p> : null}
-                {group.teams.length > 0 ? (
-                  <ul className="side-grid">
-                    {group.teams.map((side) => (
-                      <SideCard key={side.team} side={side} />
-                    ))}
-                  </ul>
-                ) : null}
+                {group.teams.length > 0 ? <SideList sides={group.teams} /> : null}
               </section>
             ))}
           </div>
-          {grouped.rest.length > 0 ? (
-            <ul className="side-grid">
-              {grouped.rest.map((side) => (
-                <SideCard key={side.team} side={side} />
-              ))}
-            </ul>
-          ) : null}
+          {grouped.rest.length > 0 ? <SideList sides={grouped.rest} /> : null}
         </>
       ) : status === 'ready' && sides.length > 0 ? (
-        <ul className="side-grid">
-          {sides.map((side) => (
-            <SideCard key={side.team} side={side} />
-          ))}
-        </ul>
+        <SideList sides={sides} />
       ) : status === 'ready' ? (
         <p className="empty">{COPY.team.noSides}</p>
       ) : null}

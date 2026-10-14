@@ -7,10 +7,9 @@ export type FeedStatus = 'loading' | 'ready';
 interface FeedState {
   status: FeedStatus;
   fixtures: readonly Fixture[];
-  policy: string | null;
 }
 
-const EMPTY: FeedState = { status: 'loading', fixtures: [], policy: null };
+const EMPTY: FeedState = { status: 'loading', fixtures: [] };
 
 /** Last card the browser managed to load. A later outage keeps showing it. */
 export const FEED_CACHE_KEY = 'eastleake-fixtures';
@@ -21,17 +20,17 @@ function readCache(): FeedState | null {
   try {
     const raw = localStorage.getItem(FEED_CACHE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as { fixtures?: Fixture[]; policy?: string | null };
+    const parsed = JSON.parse(raw) as { fixtures?: Fixture[] };
     if (!Array.isArray(parsed.fixtures)) return null;
-    return { status: 'ready', fixtures: parsed.fixtures, policy: parsed.policy ?? null };
+    return { status: 'ready', fixtures: parsed.fixtures };
   } catch {
     return null;
   }
 }
 
-function writeCache(fixtures: readonly Fixture[], policy: string | null) {
+function writeCache(fixtures: readonly Fixture[]) {
   try {
-    localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({ fixtures, policy }));
+    localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({ fixtures }));
   } catch {
     // Private browsing can refuse the write. The page still has this visit's card.
   }
@@ -50,13 +49,12 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
       .then((feed) => {
         if (cancelled) return;
         const fixtures = fixturesFromFeed(feed);
-        const policy = feed.compliance?.policy ?? null;
-        writeCache(fixtures, policy);
-        setState({ status: 'ready', fixtures, policy });
+        writeCache(fixtures);
+        setState({ status: 'ready', fixtures });
       })
       .catch(() => {
         if (cancelled) return;
-        setState((current) => (current.fixtures.length > 0 ? current : { status: 'ready', fixtures: [], policy: null }));
+        setState((current) => (current.fixtures.length > 0 ? current : { status: 'ready', fixtures: [] }));
       });
     return () => {
       cancelled = true;

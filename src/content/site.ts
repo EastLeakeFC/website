@@ -41,12 +41,12 @@ export interface Section {
   trainingAges: readonly string[];
 }
 
-export const SECTIONS = sectionsJson as readonly Section[];
-export const SECTION_IDS = SECTIONS.map((section) => section.id);
+export const SECTIONS = sectionsJson satisfies readonly Section[];
 export type SectionId = (typeof SECTIONS)[number]['id'];
+export const SECTION_IDS: readonly SectionId[] = SECTIONS.map((section) => section.id);
 
 export function isSectionId(value: string | null | undefined): value is SectionId {
-  return typeof value === 'string' && SECTION_IDS.includes(value);
+  return typeof value === 'string' && SECTION_IDS.some((id) => id === value);
 }
 
 export function sectionById(id: SectionId): Section {
@@ -67,20 +67,19 @@ export interface ClubDocument {
   image: boolean;
 }
 
-export const DOCUMENTS = linksJson.documents as readonly ClubDocument[];
+export const DOCUMENTS = linksJson.documents satisfies readonly ClubDocument[];
 
 export interface CommitteeMember {
   name: string;
   role: string;
-  email: string | readonly string[] | null;
+  email: string | null;
 }
 
 export function memberEmails(member: CommitteeMember): readonly string[] {
-  if (member.email === null) return [];
-  return typeof member.email === 'string' ? [member.email] : member.email;
+  return member.email ? [member.email] : [];
 }
 
-export const COMMITTEE = linksJson.committee as readonly CommitteeMember[];
+export const COMMITTEE = linksJson.committee satisfies readonly CommitteeMember[];
 
 export interface TrainingGroup {
   id: string;
@@ -90,7 +89,7 @@ export interface TrainingGroup {
   line: string;
 }
 
-export const TRAINING = trainingJson as readonly TrainingGroup[];
+export const TRAINING: readonly TrainingGroup[] = trainingJson satisfies readonly TrainingGroup[];
 
 export function trainingFor(sectionId: string): readonly TrainingGroup[] {
   return TRAINING.filter((group) => group.sectionId === sectionId);

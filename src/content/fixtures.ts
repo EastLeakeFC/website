@@ -46,7 +46,6 @@ export interface FeedRow {
 }
 
 export interface ClubFeed {
-  compliance?: { policy?: string };
   fixtures?: FeedRow[];
   results?: FeedRow[];
   participation?: FeedRow[];
@@ -169,12 +168,8 @@ function byTime(a: Fixture, b: Fixture): number {
   return a.date.localeCompare(b.date) || a.time.localeCompare(b.time) || posterRank(a) - posterRank(b);
 }
 
-function hidesFixtures(fixture: Fixture): boolean {
-  return fixture.restricted || teamFixturesHidden(fixture.team) || isTrainingOnly(fixture.team);
-}
-
 function isPublished(fixture: Fixture): boolean {
-  return !hidesFixtures(fixture);
+  return !fixture.restricted;
 }
 
 export function upcomingFixtures(fixtures: readonly Fixture[], now: Date): Fixture[] {
@@ -216,7 +211,7 @@ export function shortTeam(team: string): string {
 export function tidyPlace(value: string): string {
   const letters = value.replace(/[^A-Za-z]/g, '');
   if (!letters || letters !== letters.toUpperCase()) return value;
-  return value.toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (lead, gap: string, letter: string) => gap + letter.toUpperCase());
+  return value.toLowerCase().replace(/(^|[\s(/-])([a-z])/g, (_, gap: string, letter: string) => gap + letter.toUpperCase());
 }
 
 export interface SideSummary {

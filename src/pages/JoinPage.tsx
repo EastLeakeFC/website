@@ -1,3 +1,4 @@
+import { ExternalLink } from '../components/ExternalLink';
 import { COPY, FEES_URL, SECTIONS } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
@@ -9,9 +10,9 @@ export function JoinPage() {
       <p>{COPY.join.intro}</p>
       {FEES_URL ? (
         <p>
-          <a className="fees-link" href={FEES_URL} target="_blank" rel="noopener noreferrer">
+          <ExternalLink className="fees-link" href={FEES_URL}>
             {COPY.join.continue}
-          </a>
+          </ExternalLink>
         </p>
       ) : (
         <p>{COPY.join.notConnected}</p>
@@ -20,9 +21,9 @@ export function JoinPage() {
       {FEES_URL ? null : <p>{COPY.join.until}</p>}
       <div className="link-row">
         {SECTIONS.map((section) => (
-          <a key={section.id} href={section.facebook.href} target="_blank" rel="noopener noreferrer">
+          <ExternalLink key={section.id} href={section.facebook.href}>
             {section.facebook.label}
-          </a>
+          </ExternalLink>
         ))}
       </div>
     </div>

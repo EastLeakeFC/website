@@ -34,6 +34,10 @@ describe('club content', () => {
     }
   });
 
+  it('keeps the three section ids and nothing else', () => {
+    expect(SECTION_IDS).toEqual(['bantams', 'ladies', 'robins']);
+  });
+
   it('gives each section its age groups, including an empty list', () => {
     const ages = Object.fromEntries(SECTIONS.map((section) => [section.id, section.ages]));
     expect(ages.bantams).toEqual(['U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15']);

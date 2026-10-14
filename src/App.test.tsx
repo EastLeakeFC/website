@@ -8,9 +8,6 @@ import { COMMITTEE, FEES_URL, LINKS, memberEmails, SECTIONS } from './content/si
 import type { ClubFeed } from './content/fixtures';
 
 const FEED: ClubFeed = {
-  compliance: {
-    policy: 'Results are not published for teams at U11 and below.',
-  },
   fixtures: [
     {
       id: 'u12',
@@ -119,7 +116,7 @@ describe('public site', () => {
   it('keeps the last card when the feed does not answer', async () => {
     localStorage.setItem(
       FEED_CACHE_KEY,
-      JSON.stringify({ fixtures: fixturesFromFeed(FEED), policy: FEED.compliance?.policy ?? null }),
+      JSON.stringify({ fixtures: fixturesFromFeed(FEED) }),
     );
     vi.stubGlobal(
       'fetch',

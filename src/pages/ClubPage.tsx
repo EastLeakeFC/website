@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
+import { ExternalLink, FeesLink, ShopLink } from '../components/ExternalLink';
 import { TrainingGroups } from '../components/TrainingGroups';
-import { COMMITTEE, COPY, DOCUMENTS, FEES_URL, fill, LINKS, memberEmails, SECTIONS, teamPath, TRAINING } from '../content/site';
+import { COMMITTEE, COPY, DOCUMENTS, fill, LINKS, memberEmails, SECTIONS, teamPath, TRAINING } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
 
 function initials(name: string): string {
@@ -73,9 +74,11 @@ export function ClubPage() {
             <article key={doc.href} className="doc-card">
               <h3>{doc.title}</h3>
               <p>{doc.note}</p>
-              <a href={doc.href} {...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
-                {external ? fill(COPY.club.openDoc, { title: doc.title }) : doc.title}
-              </a>
+              {external ? (
+                <ExternalLink href={doc.href}>{fill(COPY.club.openDoc, { title: doc.title })}</ExternalLink>
+              ) : (
+                <Link to={doc.href}>{doc.title}</Link>
+              )}
             </article>
           );
         })}
@@ -86,18 +89,10 @@ export function ClubPage() {
           <Link to={LINKS.routes.visit}>{COPY.club.findUs}</Link>
         </li>
         <li>
-          <a href={LINKS.shopUrl} target="_blank" rel="noopener noreferrer">
-            {COPY.club.shop}
-          </a>
+          <ShopLink>{COPY.club.shop}</ShopLink>
         </li>
         <li>
-          {FEES_URL ? (
-            <a href={FEES_URL} target="_blank" rel="noopener noreferrer">
-              {COPY.club.fees}
-            </a>
-          ) : (
-            <Link to={LINKS.routes.join}>{COPY.club.fees}</Link>
-          )}
+          <FeesLink>{COPY.club.fees}</FeesLink>
         </li>
       </ul>
     </div>

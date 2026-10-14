@@ -2,31 +2,9 @@ import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconMenu2, IconX } from '@tabler/icons-react';
-import { COPY, FEES_URL, LINKS, NAV, SECTIONS } from '../content/site';
+import { COPY, LINKS, NAV, SECTIONS } from '../content/site';
 import { Crest } from './Crest';
-
-export function ShopLink({ className }: { className?: string }) {
-  return (
-    <a className={className} href={LINKS.shopUrl} target="_blank" rel="noopener noreferrer">
-      {COPY.chrome.shop}
-    </a>
-  );
-}
-
-export function FeesLink({ className }: { className?: string }) {
-  if (FEES_URL) {
-    return (
-      <a className={className} href={FEES_URL} target="_blank" rel="noopener noreferrer">
-        {COPY.chrome.payFees}
-      </a>
-    );
-  }
-  return (
-    <Link className={className} to={LINKS.routes.join}>
-      {COPY.chrome.payFees}
-    </Link>
-  );
-}
+import { FeesLink, ShopLink } from './ExternalLink';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -103,7 +81,7 @@ export function SiteHeader() {
                 </NavLink>
               ))}
               <ShopLink className="nav-link" />
-          <FeesLink className="fees-link" />
+              <FeesLink className="fees-link" />
             </nav>,
             document.body,
           )
