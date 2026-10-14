@@ -5,7 +5,7 @@ admin are out of scope — they are moving to Team Fee Pay. Boundaries, the
 decisions still required, and the todo list are in [docs/mvp.md](docs/mvp.md).
 
 React 19, Vite 5, Mantine 9, TypeScript, Cloudflare Pages. No accounts, no
-database, no analytics. Routes are real paths (`/teams`, not a hash), with
+database, no analytics. Routes are real paths (`/teams/bantams`, not a hash), with
 a Cloudflare rewrite in `public/_redirects` so a refresh on those paths still
 loads the app.
 

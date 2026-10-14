@@ -164,6 +164,7 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: 'Ladies' })).toHaveAttribute('href', '/teams/ladies');
     expect(screen.getByRole('link', { name: 'Robins' })).toHaveAttribute('href', '/teams/robins');
     expect(screen.queryByRole('link', { name: 'Fixtures' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: 'Teams' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'All fixtures' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Ladies' }).querySelector('img')).toHaveAttribute('src', '/images/ladies.png');
     expect(screen.getByAltText('East Leake Bantams F.C. crest')).toBeInTheDocument();
@@ -215,8 +216,9 @@ describe('public site', () => {
 
   it('does not list casual football', async () => {
     const teams = renderAt('/teams');
+    expect(await screen.findByRole('heading', { level: 1, name: /Ashland Rovers/ })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Teams' })).not.toBeInTheDocument();
     expect(screen.queryByText(/casual football/i)).not.toBeInTheDocument();
-    expect(screen.queryByRole('heading', { name: 'Training' })).not.toBeInTheDocument();
     teams.unmount();
 
     renderAt('/');

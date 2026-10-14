@@ -33,9 +33,10 @@ an explicit reason, not a quiet addition.
   a coach or a squad.
 - Training groups that never appear in the feed can still be listed from
   `src/content/training.json`. That list is empty. Do not invent a group.
-- There is no fixtures page. The next match is on the home page and on the
-  team page, and a latest result can sit with it. That is the whole public
-  card. The season stays on Full-Time.
+- There is no fixtures page, and no separate teams index. The next match and
+  the three section doors are on the home page. A latest result can sit with
+  the next match. Each section still has its own page. `/teams` redirects
+  home. The season stays on Full-Time.
 - No club-wide contact form until there is a real inbox to send it to.
 - Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
 - External pitch hire, if the club does it, is a later tool. It is not a page

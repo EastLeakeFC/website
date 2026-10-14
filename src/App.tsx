@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { FixturesProvider } from './content/FixturesProvider';
 import { ClubPage } from './pages/ClubPage';
@@ -7,7 +7,6 @@ import { JoinPage } from './pages/JoinPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TeamPage } from './pages/TeamPage';
-import { TeamsPage } from './pages/TeamsPage';
 import { VisitPage } from './pages/VisitPage';
 import { LINKS } from './content/site';
 
@@ -17,7 +16,7 @@ export function App() {
       <Routes>
         <Route element={<Shell />}>
           <Route path={LINKS.routes.home} element={<HomePage />} />
-          <Route path={LINKS.routes.teams} element={<TeamsPage />} />
+          <Route path={LINKS.routes.teams} element={<Navigate to={LINKS.routes.home} replace />} />
           <Route path={LINKS.routes.team} element={<TeamPage />} />
           <Route path={LINKS.routes.visit} element={<VisitPage />} />
           <Route path={LINKS.routes.club} element={<ClubPage />} />
