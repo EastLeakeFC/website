@@ -4,6 +4,7 @@
  */
 
 :root {
+  color-scheme: dark;
   --bg: #0d0d0d;
   --bg-raised: #161616;
   --bg-sunken: #101010;
@@ -11,6 +12,8 @@
   --muted: #a3a3a3;
   --faint: #737373;
   --line: rgba(255, 255, 255, 0.1);
+  --header: rgba(13, 13, 13, 0.92);
+  --hero: #141414;
   --accent: #f37b01;
   --accent-ink: #1a0d00;
   --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
@@ -18,6 +21,19 @@
   --header-h: 64px;
   --radius: 14px;
   --space: 8px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f4f1;
+  --bg-raised: #ffffff;
+  --bg-sunken: #efeae4;
+  --ink: #161412;
+  --muted: #5c564e;
+  --faint: #7a736a;
+  --line: rgba(22, 20, 18, 0.12);
+  --header: rgba(246, 244, 241, 0.92);
+  --hero: #fff8f2;
 }
 
 *,
@@ -99,7 +115,7 @@ button {
   top: 0;
   z-index: 50;
   height: var(--header-h);
-  background: rgba(13, 13, 13, 0.92);
+  background: var(--header);
   border-bottom: 1px solid var(--line);
   backdrop-filter: blur(16px);
 }
@@ -192,6 +208,17 @@ button {
   background: #ff8a1a;
 }
 
+.theme-switch {
+  width: 44px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  color: var(--ink);
+  border-radius: 10px;
+}
+
 .menu-button {
   width: 44px;
   height: 44px;
@@ -259,7 +286,7 @@ button {
 .hero {
   position: relative;
   padding: 48px 0 56px;
-  background: linear-gradient(180deg, #141414 0%, var(--bg) 100%);
+  background: linear-gradient(180deg, var(--hero) 0%, var(--bg) 100%);
   overflow: hidden;
 }
 

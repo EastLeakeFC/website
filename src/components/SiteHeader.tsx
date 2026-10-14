@@ -5,6 +5,7 @@ import { IconMenu2, IconX } from '@tabler/icons-react';
 import { COPY, LINKS, NAV, SECTIONS } from '../content/site';
 import { Crest } from './Crest';
 import { FeesLink, ShopLink } from './ExternalLink';
+import { ThemeSwitch } from './ThemeSwitch';
 
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
@@ -56,6 +57,7 @@ export function SiteHeader() {
           <ShopLink className="nav-link" />
           <FeesLink className="fees-link" />
         </nav>
+        <ThemeSwitch />
         <button
           type="button"
           className="menu-button"

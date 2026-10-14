@@ -9,7 +9,8 @@ database, no analytics. Routes are real paths (`/teams`, not a hash), with
 a Cloudflare rewrite in `public/_redirects` so a refresh on those paths still
 loads the app.
 
-The palette is the Bantams crest: orange `#f37b01` on near-black. See
+The palette is the Bantams crest: orange `#f37b01` on near-black. The page
+opens dark. The header switch sets light or dark and remembers the choice. See
 `src/theme.ts`.
 
 ## Running it

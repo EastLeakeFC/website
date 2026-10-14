@@ -97,6 +97,7 @@ function renderAt(path: string) {
 describe('public site', () => {
   beforeEach(() => {
     localStorage.clear();
+    delete document.documentElement.dataset.theme;
     vi.useFakeTimers({ toFake: ['Date'] });
     vi.setSystemTime(new Date(2026, 9, 13, 12, 0, 0));
     vi.stubGlobal(
@@ -179,6 +180,15 @@ describe('public site', () => {
       }
       unmount();
     }
+  });
+
+  it('switches between dark and light', () => {
+    renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
+    expect(localStorage.getItem('eastleake-theme')).toBe('light');
+    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
   });
 
   it('sends Pay fees to the current payments page', () => {
