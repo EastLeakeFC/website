@@ -124,8 +124,7 @@ button {
   height: 100%;
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 12px;
 }
 
 .brand {
@@ -143,6 +142,16 @@ button {
   font-size: 16px;
   letter-spacing: -0.03em;
   white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.bar-end {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin-left: auto;
+  flex: none;
 }
 
 .brand-crest-bantams {
@@ -215,8 +224,14 @@ button {
   align-items: center;
   justify-content: center;
   flex: none;
+  margin-left: 8px;
   color: var(--ink);
   border-radius: 10px;
+}
+
+.theme-switch:hover,
+.menu-button:hover {
+  background: var(--bg-raised);
 }
 
 .menu-button {

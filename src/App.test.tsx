@@ -324,4 +324,12 @@ describe('public site', () => {
     expect(menu.parentElement).toBe(document.body);
     expect(within(menu).getByRole('link', { name: 'Home' })).toBeVisible();
   });
+
+  it('closes the menu when the page you are already on is chosen', () => {
+    renderAt('/');
+    fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
+    const menu = screen.getByRole('navigation', { name: 'Menu' });
+    fireEvent.click(within(menu).getByRole('link', { name: 'Home' }));
+    expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument();
+  });
 });

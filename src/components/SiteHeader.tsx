@@ -43,35 +43,45 @@ export function SiteHeader() {
           ))}
           <span className="brand-name">{COPY.chrome.brand}</span>
         </Link>
-        <nav className="desktop-nav" aria-label={COPY.chrome.primaryNav}>
-          {NAV.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
-            >
-              {item.label}
-            </NavLink>
-          ))}
-          <ShopLink className="nav-link" />
-          <FeesLink className="fees-link" />
-        </nav>
-        <ThemeSwitch />
-        <button
-          type="button"
-          className="menu-button"
-          aria-expanded={open}
-          aria-controls="site-menu"
-          onClick={() => setOpen((value) => !value)}
-        >
-          {open ? <IconX size={22} /> : <IconMenu2 size={22} />}
-          <span className="visually-hidden">{open ? COPY.chrome.closeMenu : COPY.chrome.openMenu}</span>
-        </button>
+        <div className="bar-end">
+          <nav className="desktop-nav" aria-label={COPY.chrome.primaryNav}>
+            {NAV.map((item) => (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                className={({ isActive }) => (isActive ? 'nav-link active' : 'nav-link')}
+              >
+                {item.label}
+              </NavLink>
+            ))}
+            <ShopLink className="nav-link" />
+            <FeesLink className="fees-link" />
+          </nav>
+          <ThemeSwitch />
+          <button
+            type="button"
+            className="menu-button"
+            aria-expanded={open}
+            aria-controls="site-menu"
+            onClick={() => setOpen((value) => !value)}
+          >
+            {open ? <IconX size={22} /> : <IconMenu2 size={22} />}
+            <span className="visually-hidden">{open ? COPY.chrome.closeMenu : COPY.chrome.openMenu}</span>
+          </button>
+        </div>
       </div>
       {open
         ? createPortal(
-            <nav id="site-menu" className="mobile-nav" aria-label={COPY.chrome.menuNav}>
+            <nav
+              id="site-menu"
+              className="mobile-nav"
+              aria-label={COPY.chrome.menuNav}
+              onClick={(event) => {
+                const target = event.target instanceof Element ? event.target : event.target.parentElement;
+                if (target?.closest('a')) setOpen(false);
+              }}
+            >
               {NAV.map((item) => (
                 <NavLink
                   key={item.to}
