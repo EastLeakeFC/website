@@ -164,7 +164,7 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: 'Robins' })).toHaveAttribute('href', '/teams/robins');
     expect(screen.queryByRole('link', { name: 'Fixtures' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'All fixtures' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ladies' }).querySelector('img')).toBeNull();
+    expect(screen.getByRole('link', { name: 'Ladies' }).querySelector('img')).toHaveAttribute('src', '/images/ladies.png');
     expect(screen.getByAltText('East Leake Bantams F.C. crest')).toBeInTheDocument();
     expect(screen.getByAltText('East Leake Robins Football Club crest')).toBeInTheDocument();
   });

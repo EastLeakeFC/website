@@ -141,6 +141,12 @@ button {
   width: auto;
 }
 
+.brand-crest-ladies {
+  display: block;
+  height: 25px;
+  width: auto;
+}
+
 .desktop-nav {
   display: none;
   align-items: center;
@@ -343,6 +349,12 @@ button {
   width: auto;
 }
 
+.crest-ladies {
+  display: block;
+  height: clamp(95px, 20vw, 152px);
+  width: auto;
+}
+
 .quiet-hero h1 {
   font-size: clamp(40px, 6vw, 64px);
 }
@@ -434,6 +446,10 @@ button {
 
 .door .crest-robins {
   height: 74px;
+}
+
+.door .crest-ladies {
+  height: 84px;
 }
 
 .wordmark {

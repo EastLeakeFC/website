@@ -37,9 +37,14 @@
     "lead": true,
     "leadTeam": "East Leake FC Ladies",
     "poster": false,
-    "crest": null,
+    "crest": {
+      "src": "/images/ladies.png",
+      "alt": "East Leake Ladies crest",
+      "heroClass": "crest-ladies",
+      "brandClass": "brand-crest-ladies"
+    },
     "facebook": {
-      "href": "https://www.facebook.com/groups/639543017812958",
+      "href": "https://www.facebook.com/100094209904031/",
       "label": "Ladies on Facebook"
     },
     "email": null,

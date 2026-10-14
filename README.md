@@ -69,18 +69,16 @@ payments page. Do not link a public file that is not there.
 | --- | --- | --- |
 | `public/images/bantams.webp` | East Leake Bantams F.C. | 300×381, transparent surround |
 | `public/images/robins.png` | East Leake Robins Football Club | 270×268, transparent surround |
+| `public/images/ladies.png` | East Leake Ladies | 628×720, transparent surround. The 50-year mark, with the white ground removed |
 
-There is no Ladies artwork. The Ladies section uses a wordmark so it stays
-level with the other two, rather than borrowing a badge.
-
-The Bantams hexagon and the Robins circle are matched on **width**, not height.
-A circle fills its box more than a hexagon does, so equal heights would let the
-Robins dominate. Heights of 168 and 134 (and 28 and 22 in the header) come out
-at about the same width. If you swap either file, keep that width match.
+The three crests are matched on **width**, not height. A wide badge at the same
+height as a tall one would dominate. Hero heights of 168, 134 and 152 (and 28,
+22 and 25 in the header) come out at about the same width. If you swap a file,
+keep that width match.
 
 `public/images/favicon.svg` is deliberately **neither crest** — a plain orange
 hexagon with no lettering, used for the favicon, apple-touch-icon and link
-preview. The site gives both badges equal billing, so the tab icon picks
+preview. The site gives the section badges equal billing, so the tab icon picks
 neither. Replace it if a club-wide mark ever exists.
 
 Two constraints worth knowing:
