@@ -10,6 +10,7 @@
     "skip": "Skip to content",
     "payFees": "Pay fees",
     "shop": "Shop",
+    "whatsapp": "WhatsApp",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
     "themeToLight": "Switch to light mode",
@@ -73,6 +74,7 @@
     "findUs": "Find us",
     "fees": "Fees and registration",
     "shop": "Shop",
+    "whatsapp": "WhatsApp",
     "openDoc": "Open {title}"
   },
   "join": {

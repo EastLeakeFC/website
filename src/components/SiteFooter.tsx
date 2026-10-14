@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { FeesLink, ShopLink } from './ExternalLink';
+import { FeesLink, ShopLink, WhatsAppLink } from './ExternalLink';
 import { COPY, LINKS } from '../content/site';
 
 export function SiteFooter() {
@@ -13,6 +13,8 @@ export function SiteFooter() {
           <Link to={LINKS.routes.privacy}>{COPY.chrome.footerPrivacy}</Link>
           {' · '}
           <ShopLink />
+          {' · '}
+          <WhatsAppLink />
           {' · '}
           <FeesLink>{COPY.chrome.footerFees}</FeesLink>
         </span>

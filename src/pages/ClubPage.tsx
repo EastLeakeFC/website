@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { ExternalLink, FeesLink, ShopLink } from '../components/ExternalLink';
+import { ExternalLink, FeesLink, ShopLink, WhatsAppLink } from '../components/ExternalLink';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { COMMITTEE, COPY, DOCUMENTS, fill, LINKS, memberEmails, SECTIONS, teamPath, TRAINING } from '../content/site';
 import { usePageTitle } from '../usePageTitle';
@@ -90,6 +90,9 @@ export function ClubPage() {
         </li>
         <li>
           <ShopLink>{COPY.club.shop}</ShopLink>
+        </li>
+        <li>
+          <WhatsAppLink>{COPY.club.whatsapp}</WhatsAppLink>
         </li>
         <li>
           <FeesLink>{COPY.club.fees}</FeesLink>

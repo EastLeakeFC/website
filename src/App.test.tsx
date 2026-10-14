@@ -144,6 +144,17 @@ describe('public site', () => {
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
 
+  it('sends WhatsApp out to the club channel', () => {
+    renderAt('/');
+    const links = screen.getAllByRole('link', { name: 'WhatsApp' });
+    expect(links.length).toBeGreaterThan(0);
+    for (const link of links) {
+      expect(link).toHaveAttribute('href', LINKS.whatsappUrl);
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+  });
+
   it('sends Shop out to the club webshop', () => {
     renderAt('/');
     const links = screen.getAllByRole('link', { name: 'Shop' });

@@ -21,6 +21,7 @@ an explicit reason, not a quiet addition.
 
 - No accounts, and no “sign in”.
 - No payment form, no card details, no GoCardless, no shop checkout.
+- The club WhatsApp channel is a link out, in the footer and on the club page.
 - No player registration form, and no children’s names, squad lists, medical
   notes or parent contact details.
 - No database. The fixture card is read from the existing Full-Time feed

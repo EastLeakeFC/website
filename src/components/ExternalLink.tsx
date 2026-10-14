@@ -36,6 +36,22 @@ export function ShopLink({
   );
 }
 
+export function WhatsAppLink({
+  className,
+  children,
+  onClick,
+}: {
+  className?: string;
+  children?: ReactNode;
+  onClick?: () => void;
+}) {
+  return (
+    <ExternalLink className={className} href={LINKS.whatsappUrl} onClick={onClick}>
+      {children ?? COPY.chrome.whatsapp}
+    </ExternalLink>
+  );
+}
+
 export function FeesLink({
   className,
   children,
