@@ -143,9 +143,9 @@ request to the custom domain still returns the full CSP, HSTS, `X-Frame-Options`
 `Referrer-Policy`. If this middleware ever starts building its own asset responses, those
 headers have to be attached by hand.
 
-**Deliberately not a `robots.txt`.** That file is served from the same build output to every
-hostname, so a blanket `Disallow` in it would deindex the real site along with `pages.dev`. A
-host-scoped `X-Robots-Tag` is the only one of the two that can tell the addresses apart.
+**`robots.txt` allows crawling and points at the sitemap.** It does not
+`Disallow`, because the same file is served on every hostname. `pages.dev`
+stays out of search via the host-scoped `X-Robots-Tag: noindex`.
 
 ### Why there is no wrangler.toml
 
