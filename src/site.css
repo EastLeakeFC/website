@@ -217,6 +217,14 @@ button {
   background: #ff8a1a;
 }
 
+.external-mark {
+  width: 0.85em;
+  height: 0.85em;
+  margin-left: 0.35em;
+  flex: none;
+  vertical-align: -0.125em;
+}
+
 .theme-switch {
   width: 44px;
   height: 44px;

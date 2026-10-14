@@ -146,7 +146,7 @@ describe('public site', () => {
 
   it('sends WhatsApp out to the club channel', () => {
     renderAt('/');
-    const links = screen.getAllByRole('link', { name: 'WhatsApp' });
+    const links = screen.getAllByRole('link', { name: /^WhatsApp/ });
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
       expect(link).toHaveAttribute('href', LINKS.whatsappUrl);
@@ -157,12 +157,13 @@ describe('public site', () => {
 
   it('sends Shop out to the club webshop', () => {
     renderAt('/');
-    const links = screen.getAllByRole('link', { name: 'Shop' });
+    const links = screen.getAllByRole('link', { name: /^Shop/ });
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
       expect(link).toHaveAttribute('href', LINKS.shopUrl);
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+      expect(link.querySelector('.external-mark')).not.toBeNull();
     }
   });
 
@@ -205,7 +206,7 @@ describe('public site', () => {
 
   it('sends Pay fees to the current payments page', () => {
     renderAt('/');
-    const fees = screen.getByRole('link', { name: 'Pay fees' });
+    const fees = screen.getByRole('link', { name: /^Pay fees/ });
     if (FEES_URL) {
       expect(fees).toHaveAttribute('href', FEES_URL);
       expect(fees).toHaveAttribute('target', '_blank');
@@ -217,7 +218,7 @@ describe('public site', () => {
   it('keeps each section’s Facebook address exact', () => {
     for (const section of SECTIONS) {
       const { unmount } = renderAt(`/teams/${section.id}`);
-      const link = screen.getByRole('link', { name: section.facebook.label });
+      const link = screen.getByRole('link', { name: new RegExp(`^${section.facebook.label}`) });
       expect(link).toHaveAttribute('href', section.facebook.href);
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -294,7 +295,7 @@ describe('public site', () => {
   it('shows the matchday sheet on Find us, not on the club page', () => {
     const visit = renderAt('/visit');
     expect(screen.getByRole('img', { name: /pitches, parking and the pavilion/i })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Open Bantams matchday' })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /^Open Bantams matchday/ })).toHaveAttribute(
       'href',
       'https://public.eastleakefc.co.uk/matchdays.jpeg',
     );

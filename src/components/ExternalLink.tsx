@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import { IconExternalLink } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
 import { COPY, FEES_URL, LINKS } from '../content/site';
 
@@ -16,6 +17,8 @@ export function ExternalLink({
   return (
     <a className={className} href={href} target="_blank" rel="noopener noreferrer" onClick={onClick}>
       {children}
+      <IconExternalLink className="external-mark" aria-hidden="true" />
+      <span className="visually-hidden"> {COPY.chrome.external}</span>
     </a>
   );
 }
