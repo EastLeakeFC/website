@@ -145,6 +145,8 @@ button {
   display: block;
   height: 25px;
   width: auto;
+  border-radius: 4px;
+  background: #e5e5e5;
 }
 
 .desktop-nav {
@@ -353,6 +355,8 @@ button {
   display: block;
   height: clamp(95px, 20vw, 152px);
   width: auto;
+  border-radius: 12px;
+  background: #e5e5e5;
 }
 
 .quiet-hero h1 {
@@ -450,6 +454,7 @@ button {
 
 .door .crest-ladies {
   height: 84px;
+  border-radius: 8px;
 }
 
 .wordmark {
