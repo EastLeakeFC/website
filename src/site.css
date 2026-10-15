@@ -852,6 +852,13 @@ a.side-card:hover {
   height: 96px;
 }
 
+/* The crest was drawn for a dark ground. On the light page the white
+   lines and the gaps disappear, so sit it on the same near-black. */
+:root[data-theme='robins'] .loader img {
+  background: #0d0d0d;
+  border-radius: 50%;
+}
+
 .playing-days {
   margin: 0;
   color: var(--accent);
