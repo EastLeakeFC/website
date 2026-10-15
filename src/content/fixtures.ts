@@ -28,6 +28,8 @@ export interface Fixture {
   leagueName: string;
   tableUrl: string;
   fulltimeUrl: string;
+  /** Full-Time match page, when the feed includes `fixture_url`. */
+  fixtureUrl: string;
   homeGoals: number | null;
   awayGoals: number | null;
   /** FA youth redaction. These rows are dropped before the card is built. */
@@ -47,6 +49,7 @@ export interface FeedRow {
   league?: string;
   table_url?: string;
   team_slug?: string;
+  fixture_url?: string;
   home_score?: number | null;
   away_score?: number | null;
   publication_restricted?: boolean;
@@ -134,6 +137,7 @@ function mapRow(row: FeedRow, kind: FixtureKind, team?: FeedTeam): Fixture {
     leagueName: restricted ? '' : (row.league ?? ''),
     tableUrl: restricted ? '' : (row.table_url ?? ''),
     fulltimeUrl: team?.fulltime_url ?? '',
+    fixtureUrl: restricted ? '' : (row.fixture_url ?? ''),
     homeGoals: goalsKnown ? row.home_score! : null,
     awayGoals: goalsKnown ? row.away_score! : null,
     restricted,

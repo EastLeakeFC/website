@@ -397,4 +397,38 @@ describe('feed mapping', () => {
     expect(results.map((fixture) => fixture.id)).toEqual(['late', 'u12', 'u15', 'older']);
     expect(results.find((fixture) => fixture.team.includes('U12'))?.opponent).toBe('Younger age');
   });
+
+  it('keeps a fixture url, and drops it when the match is not published', () => {
+    const rows = fixturesFromFeed({
+      fixtures: [
+        {
+          id: 'open',
+          date: '2026-10-17',
+          time: '14:00',
+          team: 'East Leake Robins',
+          home_away: 'home',
+          opponent: 'Ashland Rovers',
+          fixture_url: 'https://fulltime.thefa.com/displayFixture.html?id=1',
+        },
+      ],
+      results: [
+        {
+          id: 'hidden',
+          date: '2026-10-11',
+          time: '10:00',
+          team: 'East Leake Bantams Black U8',
+          home_away: 'home',
+          opponent: 'Opposition',
+          home_score: 1,
+          away_score: 0,
+          publication_restricted: true,
+          fixture_url: 'https://fulltime.thefa.com/displayFixture.html?id=2',
+        },
+      ],
+    });
+    expect(rows.find((fixture) => fixture.id === 'open')?.fixtureUrl).toBe(
+      'https://fulltime.thefa.com/displayFixture.html?id=1',
+    );
+    expect(rows.find((fixture) => fixture.id === 'hidden')?.fixtureUrl).toBe('');
+  });
 });

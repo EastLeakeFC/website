@@ -51,6 +51,7 @@ const FEED: ClubFeed = {
       opponent: 'Ashland Rovers',
       venue: 'EAST LEAKE PLAYING FIELDS',
       division: 'NSL Intermediate Cup',
+      fixture_url: 'https://fulltime.thefa.com/displayFixture.html?id=881',
     },
     {
       id: 'ladies-next',
@@ -74,6 +75,7 @@ const FEED: ClubFeed = {
       division: 'Seniors Div 3',
       home_score: 0,
       away_score: 3,
+      fixture_url: 'https://fulltime.thefa.com/displayFixture.html?id=822',
     },
   ],
   participation: [
@@ -146,7 +148,8 @@ describe('public site', () => {
     );
     renderAt('/');
     expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Robins vs Ashland Rovers/ })).toBeInTheDocument();
+    expect(screen.getByText('Ashland Rovers')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Ashland Rovers/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
   });
@@ -191,14 +194,11 @@ describe('public site', () => {
     renderAt('/');
 
     expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /Robins vs Ashland Rovers/ })).toHaveAttribute(
-      'href',
-      '/teams/robins/east-leake-robins',
-    );
-    expect(screen.getByRole('link', { name: /Ladies vs Ravenshead Reds/ })).toHaveAttribute(
-      'href',
-      '/teams/ladies/east-leake-fc-ladies',
-    );
+    expect(screen.getByText('Ashland Rovers')).toBeInTheDocument();
+    expect(screen.getByText('Ravenshead Reds')).toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Ashland Rovers/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Ravenshead/ })).not.toBeInTheDocument();
+    expect(screen.queryByRole('link', { name: /Stapleford/ })).not.toBeInTheDocument();
     expect(screen.queryByText('Keyworth United')).not.toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toHaveAttribute('href', '/teams/bantams');
@@ -313,6 +313,10 @@ describe('public site', () => {
     const names = [...(score.closest('.fixture-tie')?.querySelectorAll(':scope > span') ?? [])].map((node) => node.textContent);
     expect(names).toEqual(['Stapleford Town FC Ladies', '0–3', 'Ladies']);
     expect(screen.queryByText(/Last ·/)).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Stapleford Town FC Ladies/ })).toHaveAttribute(
+      'href',
+      'https://fulltime.thefa.com/displayFixture.html?id=822',
+    );
   });
 
   it('lists the Robins ages even when those sides are not in the feed', async () => {

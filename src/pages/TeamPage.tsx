@@ -138,14 +138,14 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       {next.length > 0 ? (
         <>
           <h2 className="block-title block-follow">{COPY.home.next}</h2>
-          <FixtureRows fixtures={next} linked />
+          <FixtureRows fixtures={next} />
         </>
       ) : null}
 
       {latest.length > 0 ? (
         <>
           <h2 className="block-title block-follow">{COPY.home.latest}</h2>
-          <FixtureRows fixtures={latest} linked />
+          <FixtureRows fixtures={latest} />
         </>
       ) : null}
     </div>

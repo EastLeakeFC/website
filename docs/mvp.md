@@ -39,7 +39,9 @@ an explicit reason, not a quiet addition.
   is a card only when it is in the next 7 days. Latest scores on the home
   page and a section page are the last 7 days, home side on the left. A
   section lists published fixtures in that same next 7 days. A side page
-  still shows that side's own next match and latest score. A side
+  still shows that side's own next match and latest score, and links a match
+  out to Full-Time only when the feed includes `fixture_url`. Nowhere else
+  does a fixture or a result link anywhere. A side
   has its own page at `/teams/bantams/{team_slug}`, using `team_slug` from
   the feed. That page
   links to the side's Full-Time page and league table. U11 and below are

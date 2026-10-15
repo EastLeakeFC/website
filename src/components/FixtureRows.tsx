@@ -1,5 +1,5 @@
-import { Link } from 'react-router-dom';
-import { COPY, sidePath } from '../content/site';
+import { ExternalLink } from './ExternalLink';
+import { COPY } from '../content/site';
 import { formatMatchDate, scoreLine, shortTeam, tie, type Fixture } from '../content/fixtures';
 
 function Row({ fixture }: { fixture: Fixture }) {
@@ -22,23 +22,25 @@ function Row({ fixture }: { fixture: Fixture }) {
 }
 
 /** One quiet row per match. Home is on the left, because a score is home goals first. */
-export function FixtureRows({ fixtures, linked }: { fixtures: readonly Fixture[]; linked: boolean }) {
+export function FixtureRows({ fixtures, linkFixtures = false }: { fixtures: readonly Fixture[]; linkFixtures?: boolean }) {
   if (fixtures.length === 0) return null;
   return (
     <ul className="fixture-rows">
-      {fixtures.map((fixture) => (
-        <li key={fixture.id}>
-          {linked ? (
-            <Link className="fixture-row" to={sidePath(fixture.sectionId, fixture.slug)}>
-              <Row fixture={fixture} />
-            </Link>
-          ) : (
-            <div className="fixture-row">
-              <Row fixture={fixture} />
-            </div>
-          )}
-        </li>
-      ))}
+      {fixtures.map((fixture) => {
+        const row = <Row fixture={fixture} />;
+        const href = linkFixtures ? fixture.fixtureUrl : '';
+        return (
+          <li key={fixture.id}>
+            {href ? (
+              <ExternalLink className="fixture-row" href={href}>
+                {row}
+              </ExternalLink>
+            ) : (
+              <div className="fixture-row">{row}</div>
+            )}
+          </li>
+        );
+      })}
     </ul>
   );
 }
