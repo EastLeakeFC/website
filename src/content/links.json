@@ -12,6 +12,7 @@
   "fontsOrigin": "https://fonts.googleapis.com",
   "fontsStatic": "https://fonts.gstatic.com",
   "favicon": "/images/favicon.svg",
+  "loader": "/images/loader.gif",
   "namePrefixes": ["East Leake FC ", "East Leake "],
   "defaultSection": "robins",
   "routes": {

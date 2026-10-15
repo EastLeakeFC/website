@@ -1,9 +1,10 @@
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { SideDetails } from '../components/SideDetails';
+import { Loader } from '../components/Loader';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, sectionShowsAges, shortTeam, sidesFor } from '../content/fixtures';
 import { documentTitle, NOT_FOUND } from '../content/meta';
-import { COPY, isSectionId, sectionById, teamPath, type SectionId } from '../content/site';
+import { isSectionId, sectionById, teamPath, type SectionId } from '../content/site';
 import { useDocumentMeta } from '../usePageMeta';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -40,7 +41,7 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
     return missing ? <NotFoundPage /> : (
       <div className="wrap page">
         <p className="kicker">{section.name}</p>
-        <h1>{COPY.fixtures.loading}</h1>
+        <Loader />
       </div>
     );
   }

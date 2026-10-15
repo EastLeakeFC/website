@@ -154,6 +154,26 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
   });
 
+  it('shows the crest while the feed is still coming', () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(() => new Promise(() => {})),
+    );
+    const home = renderAt('/');
+    const loader = screen.getByRole('status');
+    expect(loader.querySelector('img')).toHaveAttribute('src', '/images/loader.gif');
+    expect(screen.getByText('Loading…')).toBeInTheDocument();
+    home.unmount();
+
+    const visit = renderAt('/visit');
+    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    visit.unmount();
+
+    renderAt('/teams/bantams/east-leake-bantams-white-u12');
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Bantams White U12' })).not.toBeInTheDocument();
+  });
+
   it('stays on the club front when there is no card yet', async () => {
     vi.stubGlobal(
       'fetch',

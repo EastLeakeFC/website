@@ -835,6 +835,17 @@ a.side-card:hover {
   text-decoration: underline;
 }
 
+.loader {
+  display: flex;
+  justify-content: center;
+  padding: 48px 0 32px;
+}
+
+.loader img {
+  width: 96px;
+  height: 96px;
+}
+
 .playing-days {
   margin: 0;
   color: var(--accent);
