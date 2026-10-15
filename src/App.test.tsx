@@ -381,7 +381,7 @@ describe('public site', () => {
       'href',
       'https://public.eastleakefc.co.uk/matchdays.jpeg',
     );
-    expect(screen.getByText(/Home games are at Costock Road, East Leake, LE12 6LY/)).toBeInTheDocument();
+    expect(screen.getByText(/Home games are at East Leake Playing Fields, Costock Road, East Leake, LE12 6LY/)).toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Share' })).toBeInTheDocument();
     visit.unmount();
 
@@ -402,12 +402,13 @@ describe('public site', () => {
 
   it('names Costock Road as the ground for every section', async () => {
     const visit = renderAt('/visit');
+    expect(screen.getByText('East Leake Playing Fields', { selector: 'address span' })).toBeInTheDocument();
     expect(screen.getByText('Costock Road', { selector: 'address span' })).toBeInTheDocument();
     expect(screen.getByText(/The Bantams’ matchday sheet/)).toBeInTheDocument();
     visit.unmount();
 
     renderAt('/teams/ladies');
-    expect(screen.getByText('Costock Road, East Leake')).toBeInTheDocument();
+    expect(screen.getByText('East Leake Playing Fields, Costock Road, East Leake')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Next' })).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Sides' })).not.toBeInTheDocument();

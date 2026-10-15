@@ -80,7 +80,7 @@ Nothing below is guessed in the UI.
 | --- | --- | --- | --- |
 | 1 | Replace the current payments link with Team Fee Pay | `feesUrl` in `src/content/links.json` | Whoever sets the club up on Team Fee Pay. Until then Pay fees opens `https://clubs.touchlinehq.co.uk/east-leake-fc/payments` |
 | 2 | A club-wide email, or “section emails only” | Visit page, and only then a contact path | Committee |
-| 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use Costock Road |
+| 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use East Leake Playing Fields, Costock Road |
 | 4 | Full-Time table URL per section | Team pages | Section leads. League names now come from the feed |
 | 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads. U6 is marked training-only, with no night |
 | 6 | A Ladies crest, or keep the wordmark | `public/images/ladies.png` | Done. Black line restored on the bird and the ribbon. The words are white with a thin black edge so they read on a light ground |

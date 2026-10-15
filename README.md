@@ -61,7 +61,7 @@ are not published. A committee email has to be `@eastleakefc.co.uk`.
 `admin@` and the Purelymail address are not on the page. Managers’ reps,
 playing fields and football development have no mailbox yet.
 The Bantams matchday sheet is shown on Find us. Home games for all three
-sections are at Costock Road. Pay fees leaves the site for the current
+sections are at East Leake Playing Fields, Costock Road. Pay fees leaves the site for the current
 payments page. Do not link a public file that is not there.
 
 ### The crests

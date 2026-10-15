@@ -30,15 +30,15 @@
     { "to": "/club", "label": "Club", "end": false }
   ],
   "ground": {
-    "name": "Costock Road",
-    "lines": ["Costock Road", "East Leake, Nottinghamshire", "LE12 6LY"],
+    "name": "East Leake Playing Fields",
+    "lines": ["East Leake Playing Fields", "Costock Road", "East Leake, Nottinghamshire", "LE12 6LY"],
     "mapsHref": "https://maps.google.com/?q=Costock+Road+Playing+Fields,+East+Leake,+LE12+6LY"
   },
   "documents": [
     {
       "title": "Bantams matchday",
       "href": "https://public.eastleakefc.co.uk/matchdays.jpeg",
-      "note": "Pitches, parking and the pavilion at Costock Road.",
+      "note": "Pitches, parking and the pavilion at East Leake Playing Fields.",
       "image": true
     },
     {
