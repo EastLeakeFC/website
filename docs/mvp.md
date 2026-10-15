@@ -45,8 +45,9 @@ an explicit reason, not a quiet addition.
   out to Full-Time only when the feed includes `fixture_url`. Nowhere else
   does a fixture or a result link anywhere. A side
   has its own page at `/teams/bantams/{team_slug}`, using `team_slug` from
-  the feed. That page
-  links to the side's Full-Time page and league table. U11 and below are
+  the feed. That page links to the side's Full-Time page and league table.
+  A section with no age list and only one side, such as Ladies, shows that
+  side on the section page, and the side address redirects there. U11 and below are
   listed on the section page and do not get a fixture, a table, a Full-Time
   link, or a page of their own. An age with sides in the feed is a
   subheading. An age with none is a card, so the list still shows when

@@ -389,7 +389,7 @@ describe('public site', () => {
     expect(document.body.textContent).not.toMatch(/07\d{3}\s?\d{6}/);
   });
 
-  it('names Costock Road as the ground for every section', () => {
+  it('names Costock Road as the ground for every section', async () => {
     const visit = renderAt('/visit');
     expect(screen.getByText('Costock Road', { selector: 'address span' })).toBeInTheDocument();
     expect(screen.getByText(/Home games are at Costock Road/)).toBeInTheDocument();
@@ -397,6 +397,12 @@ describe('public site', () => {
 
     renderAt('/teams/ladies');
     expect(screen.getByText('Costock Road, East Leake')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Sides' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Full-Time/ })).toHaveAttribute(
+      'href',
+      'https://fulltime.thefa.com/displayTeam.html?id=822',
+    );
   });
 
   it('says plainly that registration does not happen on this site', () => {

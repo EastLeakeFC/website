@@ -2,6 +2,7 @@ import { Link, useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
 import { ExternalLink } from '../components/ExternalLink';
 import { FixtureRows } from '../components/FixtureRows';
+import { SideDetails } from '../components/SideDetails';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, groupSidesByAge, inLastDays, inNextDays, latestResults, sectionNextFixtures, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
@@ -66,6 +67,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const latest = latestResults(rows).filter((fixture) => inLastDays(fixture.date, now));
   const training = trainingFor(section.id);
   const grouped = groupSidesByAge(sides, section.ages, section.trainingAges);
+  const solo = section.ages.length === 0 && sides.length === 1 && sides[0] && !sides[0].fixturesHidden ? sides[0] : undefined;
 
   return (
     <div className="wrap page">
@@ -110,44 +112,50 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
         </>
       ) : null}
 
-      <h2 className="block-title block-follow">{COPY.team.sidesTitle}</h2>
-      {section.ages.length > 0 ? (
+      {solo ? (
+        <SideDetails side={solo} />
+      ) : (
         <>
-          <div className="age-board">
-            {grouped.ages.map((group) => (
-              <section
-                key={group.label}
-                className={['age-group', group.teams.length > 0 ? 'has-teams' : '', group.trainingOnly ? 'is-training' : '']
-                  .filter(Boolean)
-                  .join(' ')}
-              >
-                <h3>{group.label}</h3>
-                {group.trainingOnly ? <p className="age-note">{COPY.team.trainingOnly}</p> : null}
-                {group.teams.length > 0 ? <SideList sides={group.teams} /> : null}
-              </section>
-            ))}
-          </div>
-          {grouped.rest.length > 0 ? <SideList sides={grouped.rest} /> : null}
-        </>
-      ) : status === 'ready' && sides.length > 0 ? (
-        <SideList sides={sides} />
-      ) : status === 'ready' ? (
-        <p className="empty">{COPY.team.noSides}</p>
-      ) : null}
+          <h2 className="block-title block-follow">{COPY.team.sidesTitle}</h2>
+          {section.ages.length > 0 ? (
+            <>
+              <div className="age-board">
+                {grouped.ages.map((group) => (
+                  <section
+                    key={group.label}
+                    className={['age-group', group.teams.length > 0 ? 'has-teams' : '', group.trainingOnly ? 'is-training' : '']
+                      .filter(Boolean)
+                      .join(' ')}
+                  >
+                    <h3>{group.label}</h3>
+                    {group.trainingOnly ? <p className="age-note">{COPY.team.trainingOnly}</p> : null}
+                    {group.teams.length > 0 ? <SideList sides={group.teams} /> : null}
+                  </section>
+                ))}
+              </div>
+              {grouped.rest.length > 0 ? <SideList sides={grouped.rest} /> : null}
+            </>
+          ) : status === 'ready' && sides.length > 0 ? (
+            <SideList sides={sides} />
+          ) : status === 'ready' ? (
+            <p className="empty">{COPY.team.noSides}</p>
+          ) : null}
 
-      {next.length > 0 ? (
-        <>
-          <h2 className="block-title block-follow">{COPY.home.next}</h2>
-          <FixtureRows fixtures={next} />
-        </>
-      ) : null}
+          {next.length > 0 ? (
+            <>
+              <h2 className="block-title block-follow">{COPY.home.next}</h2>
+              <FixtureRows fixtures={next} />
+            </>
+          ) : null}
 
-      {latest.length > 0 ? (
-        <>
-          <h2 className="block-title block-follow">{COPY.home.latest}</h2>
-          <FixtureRows fixtures={latest} />
+          {latest.length > 0 ? (
+            <>
+              <h2 className="block-title block-follow">{COPY.home.latest}</h2>
+              <FixtureRows fixtures={latest} />
+            </>
+          ) : null}
         </>
-      ) : null}
+      )}
     </div>
   );
 }

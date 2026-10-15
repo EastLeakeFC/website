@@ -1,10 +1,9 @@
-import { useLocation, useParams } from 'react-router-dom';
-import { ExternalLink } from '../components/ExternalLink';
-import { FixtureRows } from '../components/FixtureRows';
+import { Navigate, useLocation, useParams } from 'react-router-dom';
+import { SideDetails } from '../components/SideDetails';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, latestResults, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
+import { fixturesFor, shortTeam, sidesFor } from '../content/fixtures';
 import { documentTitle, NOT_FOUND } from '../content/meta';
-import { COPY, isSectionId, sectionById, type SectionId } from '../content/site';
+import { COPY, isSectionId, sectionById, teamPath, type SectionId } from '../content/site';
 import { useDocumentMeta } from '../usePageMeta';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -19,8 +18,9 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
   const section = sectionById(sectionId);
   const { status, fixtures } = useFixtures();
   const now = new Date();
-  const side =
-    status === 'ready' ? sidesFor(fixturesFor(fixtures, sectionId), now).find((item) => item.slug === sideSlug) : undefined;
+  const sides = status === 'ready' ? sidesFor(fixturesFor(fixtures, sectionId), now) : [];
+  const side = sides.find((item) => item.slug === sideSlug);
+  const onlySide = status === 'ready' && section.ages.length === 0 && sides.length === 1;
   const missing = status === 'ready' && (!side || side.fixturesHidden);
   useDocumentMeta(
     missing
@@ -35,6 +35,7 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
         : null,
     pathname,
   );
+  if (onlySide && side && !side.fixturesHidden) return <Navigate to={teamPath(sectionId)} replace />;
   if (missing || !side) {
     return missing ? <NotFoundPage /> : (
       <div className="wrap page">
@@ -48,41 +49,7 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
     <div className="wrap page">
       <p className="kicker">{section.name}</p>
       <h1>{shortTeam(side.team)}</h1>
-      <SideBody side={side} />
+      <SideDetails side={side} />
     </div>
-  );
-}
-
-function SideBody({ side }: { side: SideSummary }) {
-  const latest = latestResults(side.latest ? [side.latest] : []);
-  return (
-    <>
-      <dl className="facts">
-        {side.league ? (
-          <div>
-            <dt>{COPY.team.league}</dt>
-            <dd>
-              {side.tableUrl ? <ExternalLink href={side.tableUrl}>{side.league}</ExternalLink> : side.league}
-            </dd>
-          </div>
-        ) : null}
-        {side.fulltimeUrl ? (
-          <div>
-            <dt>{COPY.team.fulltime}</dt>
-            <dd>
-              <ExternalLink href={side.fulltimeUrl}>{COPY.team.fulltime}</ExternalLink>
-            </dd>
-          </div>
-        ) : null}
-      </dl>
-      <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
-      {side.next ? <FixtureRows fixtures={[side.next]} linkFixtures /> : <p className="empty">{COPY.team.noUpcoming}</p>}
-      {latest.length > 0 ? (
-        <>
-          <h2 className="block-title block-follow">{COPY.team.latestTitle}</h2>
-          <FixtureRows fixtures={latest} linkFixtures />
-        </>
-      ) : null}
-    </>
   );
 }
