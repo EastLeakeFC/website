@@ -814,14 +814,20 @@ a.side-card:hover {
 
 .age-board {
   display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
+  flex-direction: column;
+  gap: 20px;
   margin-top: 16px;
 }
 
-.age-group {
+.age-group.has-teams {
   display: flex;
-  flex: 1 1 100%;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 12px;
+}
+
+.age-group:not(.has-teams) {
+  display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 4px;
@@ -832,28 +838,25 @@ a.side-card:hover {
   border-radius: var(--radius);
 }
 
-.age-group h3,
-.age-group:not(.has-teams) h3 {
+.age-group h3 {
   margin: 0;
   font-family: var(--font-heading);
   font-weight: 800;
-  font-size: 20px;
   letter-spacing: -0.03em;
 }
 
+.age-group:not(.has-teams) h3 {
+  font-size: 20px;
+}
+
 .age-group.has-teams h3 {
-  font-size: 16px;
+  font-size: 22px;
 }
 
 .age-note {
   margin: 0;
   color: var(--muted);
   font-size: 14px;
-}
-
-.age-group.has-teams {
-  align-items: stretch;
-  gap: 12px;
 }
 
 .age-group .side-grid {

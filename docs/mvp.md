@@ -48,7 +48,9 @@ an explicit reason, not a quiet addition.
   the feed. That page
   links to the side's Full-Time page and league table. U11 and below are
   listed on the section page and do not get a fixture, a table, a Full-Time
-  link, or a page of their own. A secondary nav under the site
+  link, or a page of their own. An age with sides in the feed is a
+  subheading. An age with none is a card, so the list still shows when
+  the feed is missing. A secondary nav under the site
   menu switches between the three sections, and only on those pages. They are
   not items in the site nav. `/teams` redirects home. The season stays on Full-Time.
 - Each public page is its own HTML file, with its own title, description and

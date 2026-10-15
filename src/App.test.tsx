@@ -349,9 +349,11 @@ describe('public site', () => {
     expect(screen.getByRole('heading', { name: 'U15' })).toBeInTheDocument();
     const u6 = screen.getByRole('heading', { name: 'U6' }).closest('section');
     expect(u6).not.toBeNull();
+    expect(u6).not.toHaveClass('has-teams');
     expect(within(u6 as HTMLElement).getByText('Training only.')).toBeInTheDocument();
     expect(within(u6 as HTMLElement).queryByText(/Next ·/)).not.toBeInTheDocument();
     const u8 = screen.getByRole('heading', { name: 'U8' }).closest('section');
+    expect(u8).toHaveClass('has-teams');
     expect(within(u8 as HTMLElement).getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
     const u12 = screen
       .getAllByRole('heading', { name: 'Bantams White U12' })
