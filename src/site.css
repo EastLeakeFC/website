@@ -357,6 +357,17 @@ button {
   padding: 0;
 }
 
+.featured-next > li,
+.club-next > li {
+  display: flex;
+}
+
+.featured-next .featured-card,
+.club-next a {
+  flex: 1;
+  width: 100%;
+}
+
 .featured-next .featured-card {
   display: flex;
   flex-direction: column;
@@ -1027,10 +1038,7 @@ address {
     grid-template-columns: 1fr 1fr;
   }
 
-  .club-next {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
+  .club-next,
   .match-grid,
   .side-grid,
   .doc-list,
