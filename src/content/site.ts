@@ -102,3 +102,7 @@ export function fill(template: string, values: Record<string, string>): string {
 export function teamPath(id: string): string {
   return linksJson.routes.team.replace(':sectionId', id);
 }
+
+export function sidePath(sectionId: string, slug: string): string {
+  return linksJson.routes.side.replace(':sectionId', sectionId).replace(':sideSlug', slug);
+}

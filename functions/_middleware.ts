@@ -25,7 +25,7 @@
  * building its own asset responses, those headers must be attached by hand.
  */
 
-import { isAssetPath, metaForPath, NOT_FOUND, redirectTarget, rewriteMeta } from '../src/content/meta';
+import { isAssetPath, isSidePath, metaForPath, NOT_FOUND, redirectTarget, rewriteMeta } from '../src/content/meta';
 import links from '../src/content/links.json';
 
 /** The one address the site should be reached at. */
@@ -64,7 +64,7 @@ export const onRequest = async (context: MiddlewareContext): Promise<Response> =
   if (home) return Response.redirect(`${home}${url.search}`, 301);
 
   const response = await context.next();
-  if (isAssetPath(url.pathname) || metaForPath(url.pathname)) return response;
+  if (isAssetPath(url.pathname) || metaForPath(url.pathname) || isSidePath(url.pathname)) return response;
 
   const headers = new Headers(response.headers);
   const type = headers.get('content-type') ?? '';

@@ -34,10 +34,14 @@ an explicit reason, not a quiet addition.
   a coach or a squad.
 - Training groups that never appear in the feed can still be listed from
   `src/content/training.json`. That list is empty. Do not invent a group.
-- There is no fixtures page, and no separate teams index. The next match and
-  the three section doors are on the home page. A latest result can sit with
-  the next match. Each section still has its own page. A secondary nav under
-  the site menu switches between the three, and only on those pages. They are
+- There is no fixtures page, and no separate teams index. The home page
+  shows the next fixture for the Robins and for the Ladies. A latest result
+  can sit with them. Each section lists the next match of every side whose
+  fixtures are published. A side has its own page at
+  `/teams/bantams/{team_slug}`, using `team_slug` from the feed. That page
+  links to the side's Full-Time page and league table. U11 and below do not
+  get a fixture, a table or a Full-Time link. A secondary nav under the site
+  menu switches between the three sections, and only on those pages. They are
   not items in the site nav. `/teams` redirects home. The season stays on Full-Time.
 - Each public page is its own HTML file, with its own title, description and
   canonical URL. The share image is `public/images/og.png`. Unknown addresses

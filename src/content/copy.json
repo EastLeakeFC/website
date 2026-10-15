@@ -34,7 +34,7 @@
     "title": "East Leake FC",
     "loading": "Loading…",
     "none": "No game listed.",
-    "next": "Next fixture",
+    "next": "Next fixtures",
     "doorsTitle": "Bantams, Ladies and Robins.",
     "latest": "Latest result"
   },
@@ -55,6 +55,7 @@
     "nextLine": "Next · {date} · {time} · {where}",
     "lastLine": "Last · {where} · {score} against {opponent}",
     "league": "League",
+    "fulltime": "Full-Time",
     "ground": "Ground",
     "email": "Email",
     "facebook": "Facebook"

@@ -18,6 +18,7 @@
     "home": "/",
     "teams": "/teams",
     "team": "/teams/:sectionId",
+    "side": "/teams/:sectionId/:sideSlug",
     "visit": "/visit",
     "club": "/club",
     "join": "/join",

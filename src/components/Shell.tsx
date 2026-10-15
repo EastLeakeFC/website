@@ -8,7 +8,7 @@ import { SiteHeader } from './SiteHeader';
 
 export function Shell() {
   const { pathname } = useLocation();
-  const section = matchPath({ path: LINKS.routes.team, end: true }, pathname);
+  const section = matchPath({ path: LINKS.routes.team, end: false }, pathname);
   const onSection = isSectionId(section?.params.sectionId);
   usePageMeta();
 

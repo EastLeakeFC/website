@@ -6,6 +6,9 @@ import {
   formatMatchDate,
   latestResult,
   nextPosterFixture,
+  featuredFixtures,
+  sectionNextFixtures,
+  sideSlug,
   teamFixturesHidden,
   resultFixtures,
   scoreLine,
@@ -314,5 +317,16 @@ describe('feed mapping', () => {
     ]);
     expect(playingDays([{ date: '2026-10-17' }])).toEqual([6]);
     expect(grouped.ages[0]?.teams[1]?.playingDays).toEqual([0]);
+  });
+
+  it('uses the feed slug, and otherwise the same slug the feed would', () => {
+    expect(sideSlug('East Leake Bantams Green^ U12')).toBe('east-leake-bantams-green-u12');
+    expect(sideSlug('East Leake Bantams Green^ U12', 'from-the-feed')).toBe('from-the-feed');
+  });
+
+  it('features the Robins and the Ladies, and lists every published next match', () => {
+    expect(featuredFixtures(CARD, NOW).map((fixture) => fixture.id)).toEqual(['robins', 'ladies-next']);
+    const bantams = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
+    expect(sectionNextFixtures(bantams).map((fixture) => fixture.id)).toEqual(['u12', 'u15']);
   });
 });

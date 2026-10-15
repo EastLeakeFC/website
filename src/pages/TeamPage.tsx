@@ -1,11 +1,11 @@
-import { useParams } from 'react-router-dom';
+import { Link, useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
 import { ExternalLink } from '../components/ExternalLink';
 import { MatchCard } from '../components/MatchCard';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, formatMatchDate, groupSidesByAge, nextPosterFixture, scoreLine, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
-import { COPY, fill, isSectionId, sectionById, trainingFor, type SectionId } from '../content/site';
+import { fixturesFor, formatMatchDate, groupSidesByAge, scoreLine, sectionNextFixtures, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
+import { COPY, fill, isSectionId, sectionById, sidePath, trainingFor, type SectionId } from '../content/site';
 import { NotFoundPage } from './NotFoundPage';
 
 function playingDayLabel(days: readonly number[]): string {
@@ -33,7 +33,9 @@ function SideCard({ side }: { side: SideSummary }) {
   return (
     <li className="side-card">
       {days ? <p className="playing-days">{days}</p> : null}
-      <h4>{shortTeam(side.team)}</h4>
+      <h4>
+        <Link to={sidePath(side.sectionId, side.slug)}>{shortTeam(side.team)}</Link>
+      </h4>
       {side.fixturesHidden ? null : side.next ? (
         <p>
           {fill(COPY.team.nextLine, {
@@ -69,8 +71,8 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const { status, fixtures } = useFixtures();
   const now = new Date();
   const rows = fixturesFor(fixtures, section.id);
-  const next = status === 'ready' ? nextPosterFixture(rows, now) : undefined;
   const sides = status === 'ready' ? sidesFor(rows, now) : [];
+  const next = sectionNextFixtures(sides);
   const training = trainingFor(section.id);
   const grouped = groupSidesByAge(sides, section.ages, section.trainingAges);
 
@@ -88,12 +90,6 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       <p className="lede">{section.about}</p>
 
       <dl className="facts">
-        {section.league ? (
-          <div>
-            <dt>{COPY.team.league}</dt>
-            <dd>{section.league}</dd>
-          </div>
-        ) : null}
         {section.ground ? (
           <div>
             <dt>{COPY.team.ground}</dt>
@@ -125,8 +121,19 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
 
       <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
       {status === 'loading' ? <p className="empty">{COPY.fixtures.loading}</p> : null}
-      {status === 'ready' && next ? <MatchCard fixture={next} showSection={false} /> : null}
-      {status === 'ready' && !next ? <p className="empty">{COPY.team.nothingYet}</p> : null}
+      {status === 'ready' && next.length > 0 ? (
+        <div className="next-stack">
+          {next.map((fixture) => (
+            <div key={fixture.id}>
+              <h3>
+                <Link to={sidePath(fixture.sectionId, fixture.slug)}>{shortTeam(fixture.team)}</Link>
+              </h3>
+              <MatchCard fixture={fixture} showSection={false} />
+            </div>
+          ))}
+        </div>
+      ) : null}
+      {status === 'ready' && next.length === 0 ? <p className="empty">{COPY.team.nothingYet}</p> : null}
 
       <h2 className="block-title block-follow">{COPY.team.sidesTitle}</h2>
       {section.ages.length > 0 ? (

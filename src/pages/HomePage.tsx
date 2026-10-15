@@ -1,16 +1,16 @@
+import { Link } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
-import { formatMatchDate, latestResult, nextPosterFixture, scoreLine, tie } from '../content/fixtures';
-import { COPY, LINKS, SECTIONS } from '../content/site';
+import { featuredFixtures, formatMatchDate, latestResult, scoreLine, shortTeam, tie } from '../content/fixtures';
+import { COPY, LINKS, SECTIONS, sidePath } from '../content/site';
 import { Crest } from '../components/Crest';
 import { SectionDoors } from '../components/SectionDoors';
 
 export function HomePage() {
   const { status, fixtures } = useFixtures();
   const now = new Date();
-  const next = status === 'ready' ? nextPosterFixture(fixtures, now) : undefined;
+  const featured = status === 'ready' ? featuredFixtures(fixtures, now) : [];
   const latest = status === 'ready' ? latestResult(fixtures) : undefined;
   const crests = SECTIONS.map((section) => section.crest).filter((crest) => crest !== null);
-  const where = next?.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away;
 
   return (
     <>
@@ -20,27 +20,36 @@ export function HomePage() {
           <div>
             {status === 'loading' ? (
               <h1>{COPY.home.loading}</h1>
-            ) : next ? (
+            ) : featured.length > 0 ? (
               <>
                 <p className="kicker">{COPY.home.next}</p>
-                <h1 className="fixture-line">
-                  <span>{next.team}</span>
-                  <span className="fixture-vs">{COPY.fixtures.versus}</span>
-                  <span>{next.opponent}</span>
-                </h1>
-                <p className="hero-meta">
-                  <span>{formatMatchDate(next.date)}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{next.time}</span>
-                  <span aria-hidden="true">·</span>
-                  <span>{where}</span>
-                  {next.venue ? (
-                    <>
-                      <span aria-hidden="true">·</span>
-                      <span>{next.venue}</span>
-                    </>
-                  ) : null}
-                </p>
+                <h1>{COPY.home.title}</h1>
+                <div className="featured-list">
+                  {featured.map((fixture) => {
+                    const where = fixture.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away;
+                    return (
+                      <Link
+                        key={fixture.id}
+                        className="featured-fixture"
+                        to={sidePath(fixture.sectionId, fixture.slug)}
+                      >
+                        <p className="kicker">{shortTeam(fixture.team)}</p>
+                        <p className="fixture-line">
+                          <span>{fixture.team}</span>
+                          <span className="fixture-vs">{COPY.fixtures.versus}</span>
+                          <span>{fixture.opponent}</span>
+                        </p>
+                        <p className="hero-meta">
+                          <span>{formatMatchDate(fixture.date)}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{fixture.time}</span>
+                          <span aria-hidden="true">·</span>
+                          <span>{where}</span>
+                        </p>
+                      </Link>
+                    );
+                  })}
+                </div>
               </>
             ) : (
               <>

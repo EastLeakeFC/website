@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { isAssetPath } from '../src/content/meta';
+import { isAssetPath, isSidePath } from '../src/content/meta';
 import { isProductionPagesDev } from './_middleware';
 
 // This predicate decides who gets redirected away from the site. Both failure
@@ -31,5 +31,8 @@ describe('isProductionPagesDev', () => {
     expect(isAssetPath('/teams/bantams')).toBe(false);
     expect(isAssetPath('/images/og.png')).toBe(true);
     expect(isAssetPath('/api/fixtures')).toBe(true);
+    expect(isSidePath('/teams/bantams/east-leake-bantams-green-u12')).toBe(true);
+    expect(isSidePath('/teams/bantams')).toBe(false);
+    expect(isSidePath('/teams/nope/somewhere')).toBe(false);
   });
 });

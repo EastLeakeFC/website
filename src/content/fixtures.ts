@@ -17,12 +17,17 @@ export interface Fixture {
   sectionId: SectionId;
   /** The side named in the feed, e.g. "East Leake Robins Reserves". */
   team: string;
+  /** From `team_slug` when the feed sends it, otherwise the same slug the feed would. */
+  slug: string;
   date: string;
   time: string;
   at: 'home' | 'away';
   opponent: string;
   venue: string;
   competition: string;
+  leagueName: string;
+  tableUrl: string;
+  fulltimeUrl: string;
   homeGoals: number | null;
   awayGoals: number | null;
   /** FA youth redaction. These rows are dropped before the card is built. */
@@ -40,6 +45,8 @@ export interface FeedRow {
   venue?: string;
   division?: string;
   league?: string;
+  table_url?: string;
+  team_slug?: string;
   home_score?: number | null;
   away_score?: number | null;
   publication_restricted?: boolean;
@@ -49,6 +56,14 @@ export interface ClubFeed {
   fixtures?: FeedRow[];
   results?: FeedRow[];
   participation?: FeedRow[];
+  teams?: FeedTeam[];
+}
+
+export interface FeedTeam {
+  name: string;
+  team_id?: string;
+  team_slug?: string;
+  fulltime_url?: string;
 }
 
 /**
@@ -87,7 +102,20 @@ export function isTrainingOnly(team: string): boolean {
   return section?.trainingAges.some((label) => ageGroup(label) === age) ?? false;
 }
 
-function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
+function slugify(name: string): string {
+  return name
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
+/** Prefer the feed's `team_slug`. The fallback matches fulltimeFeeds `slug()`. */
+export function sideSlug(name: string, supplied?: string | null): string {
+  const given = supplied?.trim();
+  return given || slugify(name);
+}
+
+function mapRow(row: FeedRow, kind: FixtureKind, team?: FeedTeam): Fixture {
   const restricted =
     kind === 'participation' || row.publication_restricted === true || teamFixturesHidden(row.team) || isTrainingOnly(row.team);
   const goalsKnown =
@@ -96,12 +124,16 @@ function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
     id: row.id,
     sectionId: sectionForTeam(row.team),
     team: row.team,
+    slug: sideSlug(row.team, team?.team_slug || row.team_slug),
     date: row.date,
     time: row.time,
     at: row.home_away,
     opponent: restricted ? '' : (row.opponent ?? ''),
     venue: restricted ? '' : (row.venue ?? ''),
     competition: restricted ? '' : row.division || row.league || '',
+    leagueName: restricted ? '' : (row.league ?? ''),
+    tableUrl: restricted ? '' : (row.table_url ?? ''),
+    fulltimeUrl: team?.fulltime_url ?? '',
     homeGoals: goalsKnown ? row.home_score! : null,
     awayGoals: goalsKnown ? row.away_score! : null,
     restricted,
@@ -110,10 +142,12 @@ function mapRow(row: FeedRow, kind: FixtureKind): Fixture {
 }
 
 export function fixturesFromFeed(feed: ClubFeed): Fixture[] {
+  const teams = new Map((feed.teams ?? []).map((team) => [team.name, team]));
+  const map = (row: FeedRow, kind: FixtureKind) => mapRow(row, kind, teams.get(row.team));
   return [
-    ...(feed.fixtures ?? []).map((row) => mapRow(row, 'fixture')),
-    ...(feed.results ?? []).map((row) => mapRow(row, 'result')),
-    ...(feed.participation ?? []).map((row) => mapRow(row, 'participation')),
+    ...(feed.fixtures ?? []).map((row) => map(row, 'fixture')),
+    ...(feed.results ?? []).map((row) => map(row, 'result')),
+    ...(feed.participation ?? []).map((row) => map(row, 'participation')),
   ];
 }
 
@@ -193,6 +227,19 @@ export function nextPosterFixture(fixtures: readonly Fixture[], now: Date): Fixt
     .sort(byTime)[0];
 }
 
+/** The lead sides the home page features, poster first. One next fixture each. */
+export function featuredFixtures(fixtures: readonly Fixture[], now: Date): Fixture[] {
+  return SECTIONS.filter((section) => section.lead && section.leadTeam)
+    .sort((a, b) => Number(b.poster) - Number(a.poster))
+    .flatMap((section) => {
+      const next = nextPosterFixture(
+        fixtures.filter((fixture) => fixture.team === section.leadTeam),
+        now,
+      );
+      return next ? [next] : [];
+    });
+}
+
 export function latestResult(fixtures: readonly Fixture[]): Fixture | undefined {
   return resultFixtures(fixtures).find((fixture) => fixture.kind === 'result');
 }
@@ -216,6 +263,11 @@ export function tidyPlace(value: string): string {
 
 export interface SideSummary {
   team: string;
+  sectionId: SectionId;
+  slug: string;
+  fulltimeUrl: string;
+  league: string;
+  tableUrl: string;
   /** U7 to U11. The name is public. The matches are not. */
   fixturesHidden: boolean;
   trainingOnly: boolean;
@@ -274,6 +326,15 @@ export function groupSidesByAge(
   return { ages: grouped, rest: sides.filter((side) => !used.has(side.team)).sort(byDayThenName) };
 }
 
+function publishedLeague(rows: readonly Fixture[]): { league: string; tableUrl: string } {
+  const open = rows.filter((row) => !row.restricted);
+  const byRecent = (a: Fixture, b: Fixture) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
+  const withTable = open.filter((row) => row.tableUrl).sort(byRecent);
+  if (withTable[0]) return { league: withTable[0].leagueName, tableUrl: withTable[0].tableUrl };
+  const named = open.filter((row) => row.leagueName).sort(byRecent);
+  return { league: named[0]?.leagueName ?? '', tableUrl: '' };
+}
+
 /** One card per side in a section, from the names the feed uses. */
 export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[] {
   const teams = [...new Set(fixtures.map((fixture) => fixture.team))];
@@ -281,8 +342,14 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
     .map((team) => {
       const hidden = teamFixturesHidden(team) || isTrainingOnly(team);
       const rows = fixtures.filter((fixture) => fixture.team === team);
+      const league = hidden ? { league: '', tableUrl: '' } : publishedLeague(rows);
       return {
         team,
+        sectionId: rows[0]?.sectionId ?? sectionForTeam(team),
+        slug: rows[0]?.slug ?? sideSlug(team),
+        fulltimeUrl: hidden ? '' : (rows.find((row) => row.fulltimeUrl)?.fulltimeUrl ?? ''),
+        league: league.league,
+        tableUrl: league.tableUrl,
         fixturesHidden: hidden,
         trainingOnly: isTrainingOnly(team),
         playingDays: playingDays(rows),
@@ -297,5 +364,10 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
       const rank = Number(HEADLINE_TEAMS.has(b.team)) - Number(HEADLINE_TEAMS.has(a.team));
       return rank || shortTeam(a.team).localeCompare(shortTeam(b.team));
     });
+}
+
+/** Every published side's next match, soonest kick-off first. */
+export function sectionNextFixtures(sides: readonly SideSummary[]): Fixture[] {
+  return sides.flatMap((side) => (side.next ? [side.next] : [])).sort(byKickoff);
 }
 

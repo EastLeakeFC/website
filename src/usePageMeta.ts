@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { canonicalUrl, metaForPath, NOT_FOUND, ogImageUrl, type PageMeta } from './content/meta';
+import { canonicalUrl, isSidePath, metaForPath, NOT_FOUND, ogImageUrl, type PageMeta } from './content/meta';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -40,11 +40,15 @@ function apply(page: PageMeta, pathname: string) {
 }
 
 /** Tab title and the tags a crawler would have been served for this address. */
+export function useDocumentMeta(page: PageMeta | null, pathname: string) {
+  useEffect(() => {
+    if (page) apply(page, pathname);
+  }, [page, pathname]);
+}
+
 export function usePageMeta() {
   const { pathname } = useLocation();
-  const page = metaForPath(pathname) ?? NOT_FOUND;
-
-  useEffect(() => {
-    apply(page, pathname);
-  }, [page, pathname]);
+  const known = metaForPath(pathname);
+  const page = known ?? (isSidePath(pathname) ? null : NOT_FOUND);
+  useDocumentMeta(page, pathname);
 }

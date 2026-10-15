@@ -77,6 +77,13 @@ export function metaForPath(pathname: string): PageMeta | null {
   return publicPages().find((page) => page.path === path) ?? null;
 }
 
+/** `/teams/bantams/east-leake-bantams-green-u12`. The slug comes from the feed, so these are not built ahead. */
+export function isSidePath(pathname: string): boolean {
+  const match = /^\/teams\/([^/]+)\/([^/]+)$/.exec(normalisePath(pathname));
+  if (!match) return false;
+  return sections.some((section) => section.id === match[1]);
+}
+
 export function canonicalUrl(pathname: string): string {
   const path = normalisePath(pathname);
   return `${links.canonicalOrigin}${path === '/' ? '/' : path}`;

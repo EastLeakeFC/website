@@ -18,6 +18,8 @@ const FEED: ClubFeed = {
       opponent: 'Keyworth United',
       venue: 'EAST LEAKE PLAYING FIELDS',
       division: 'U12 Saturday',
+      league: 'YEL East Midlands Sunday 26/27',
+      table_url: 'https://fulltime.thefa.com/table.html?selectedFixtureGroupKey=1_957545864',
     },
     {
       id: 'u15',
@@ -84,6 +86,23 @@ const FEED: ClubFeed = {
       division: 'U11 Sun',
     },
   ],
+  teams: [
+    {
+      name: 'East Leake Bantams White U12',
+      team_slug: 'east-leake-bantams-white-u12',
+      fulltime_url: 'https://fulltime.thefa.com/displayTeam.html?id=418',
+    },
+    {
+      name: 'East Leake Robins',
+      team_slug: 'east-leake-robins',
+      fulltime_url: 'https://fulltime.thefa.com/displayTeam.html?id=881',
+    },
+    {
+      name: 'East Leake FC Ladies',
+      team_slug: 'east-leake-fc-ladies',
+      fulltime_url: 'https://fulltime.thefa.com/displayTeam.html?id=822',
+    },
+  ],
 };
 
 function renderAt(path: string) {
@@ -126,7 +145,8 @@ describe('public site', () => {
       }),
     );
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins vs Ashland Rovers/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /East Leake Robins vs Ashland Rovers/ })).toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
   });
@@ -170,7 +190,16 @@ describe('public site', () => {
   it('opens on the next named fixture and gives the three sections equal doors', async () => {
     renderAt('/');
 
-    expect(await screen.findByRole('heading', { level: 1, name: /East Leake Robins vs Ashland Rovers/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /East Leake Robins vs Ashland Rovers/ })).toHaveAttribute(
+      'href',
+      '/teams/robins/east-leake-robins',
+    );
+    expect(screen.getByRole('link', { name: /East Leake FC Ladies vs Ravenshead Reds/ })).toHaveAttribute(
+      'href',
+      '/teams/ladies/east-leake-fc-ladies',
+    );
+    expect(screen.queryByText('Keyworth United')).not.toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toHaveAttribute('href', '/teams/bantams');
     expect(screen.getByRole('link', { name: 'Ladies' })).toHaveAttribute('href', '/teams/ladies');
@@ -228,24 +257,53 @@ describe('public site', () => {
 
   it('does not list casual football', async () => {
     const teams = renderAt('/teams');
-    expect(await screen.findByRole('heading', { level: 1, name: /Ashland Rovers/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
+    expect(screen.getByText(/Ashland Rovers/)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Teams' })).not.toBeInTheDocument();
     expect(screen.queryByText(/casual football/i)).not.toBeInTheDocument();
     teams.unmount();
 
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: /Ashland Rovers/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
+    expect(screen.getByText(/Ashland Rovers/)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
     expect(screen.queryByText(/casual football/i)).not.toBeInTheDocument();
   });
 
   it('does not turn the next match into a fixture list', async () => {
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: /Ashland Rovers/ })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
+    expect(screen.getByText(/Ashland Rovers/)).toBeInTheDocument();
     expect(screen.queryByRole('tab', { name: 'Results' })).not.toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('Bantams Black U11')).not.toBeInTheDocument();
     expect(screen.getByText(/Stapleford Town FC Ladies/)).toBeInTheDocument();
+  });
+
+  it('lists every published next fixture on the section, and not the league line', async () => {
+    renderAt('/teams/bantams');
+    expect(await screen.findByText('Keyworth United')).toBeInTheDocument();
+    expect(screen.getByText('Cotgrave')).toBeInTheDocument();
+    expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
+    expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
+    expect(screen.queryByText('League')).not.toBeInTheDocument();
+    expect(screen.getAllByRole('link', { name: 'Bantams White U12' }).every((link) =>
+      link.getAttribute('href') === '/teams/bantams/east-leake-bantams-white-u12',
+    )).toBe(true);
+  });
+
+  it('gives a side its Full-Time page and league table', async () => {
+    renderAt('/teams/bantams/east-leake-bantams-white-u12');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Bantams White U12' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^YEL East Midlands Sunday/ })).toHaveAttribute(
+      'href',
+      'https://fulltime.thefa.com/table.html?selectedFixtureGroupKey=1_957545864',
+    );
+    expect(screen.getByRole('link', { name: /^Full-Time/ })).toHaveAttribute(
+      'href',
+      'https://fulltime.thefa.com/displayTeam.html?id=418',
+    );
+    expect(screen.getByText('Keyworth United')).toBeInTheDocument();
   });
 
   it('says whether a last result was home or away', async () => {
@@ -271,8 +329,8 @@ describe('public site', () => {
 
   it('gives a section its sides, not only a fixture list', async () => {
     renderAt('/teams/bantams');
-    expect(await screen.findByRole('heading', { name: 'Bantams White U12' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { name: 'Bantams Black U15' })).toBeInTheDocument();
+    expect(await screen.findAllByRole('heading', { name: 'Bantams White U12' })).not.toHaveLength(0);
+    expect(screen.getAllByRole('heading', { name: 'Bantams Black U15' }).length).toBeGreaterThan(0);
     expect(screen.getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'Bantams Black U11' })).toBeInTheDocument();
     expect(screen.queryByText('Fixtures are not published for this age.')).not.toBeInTheDocument();
@@ -285,7 +343,10 @@ describe('public site', () => {
     expect(within(u6 as HTMLElement).queryByText(/Next ·/)).not.toBeInTheDocument();
     const u8 = screen.getByRole('heading', { name: 'U8' }).closest('section');
     expect(within(u8 as HTMLElement).getByRole('heading', { name: 'Bantams Black U8' })).toBeInTheDocument();
-    const u12 = screen.getByRole('heading', { name: 'Bantams White U12' }).closest('li');
+    const u12 = screen
+      .getAllByRole('heading', { name: 'Bantams White U12' })
+      .map((heading) => heading.closest('li'))
+      .find((item) => item !== null);
     expect(within(u12 as HTMLElement).getByText('Saturday')).toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
