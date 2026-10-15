@@ -24,10 +24,10 @@ export function Shell() {
     <div className="shell">
       <SiteHeader />
       {!loading && onSection ? <SectionSwitch /> : null}
-      <main id="content" className="shell-main">
+      <main id="content" className={loading ? 'shell-main is-loading' : 'shell-main'}>
         {loading ? <Loader /> : <Outlet />}
       </main>
-      <SiteFooter />
+      {loading ? null : <SiteFooter />}
     </div>
   );
 }

@@ -124,6 +124,11 @@ button {
   flex: 1;
 }
 
+.shell-main.is-loading {
+  display: flex;
+  flex-direction: column;
+}
+
 .wrap {
   width: min(1080px, calc(100% - 40px));
   margin-inline: auto;
@@ -837,10 +842,9 @@ a.side-card:hover {
 
 .loader {
   display: flex;
+  flex: 1;
   align-items: center;
   justify-content: center;
-  min-height: 50vh;
-  padding: 48px 0;
 }
 
 .loader img {

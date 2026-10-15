@@ -163,6 +163,7 @@ describe('public site', () => {
     const loader = screen.getByRole('status');
     expect(loader.querySelector('img')).toHaveAttribute('src', '/images/loader.gif');
     expect(screen.getByText('Loading…')).toBeInTheDocument();
+    expect(screen.queryByText('East Leake, Nottinghamshire')).not.toBeInTheDocument();
     home.unmount();
 
     const visit = renderAt('/visit');
@@ -188,9 +189,9 @@ describe('public site', () => {
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
 
-  it('sends WhatsApp out to the club channel', () => {
+  it('sends WhatsApp out to the club channel', async () => {
     renderAt('/');
-    const links = screen.getAllByRole('link', { name: /^WhatsApp/ });
+    const links = await screen.findAllByRole('link', { name: /^WhatsApp/ });
     expect(links.length).toBeGreaterThan(0);
     for (const link of links) {
       expect(link).toHaveAttribute('href', LINKS.whatsappUrl);
