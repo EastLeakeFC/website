@@ -226,13 +226,17 @@ describe('public site', () => {
     }
   });
 
-  it('switches between dark and light', () => {
+  it('cycles the section themes and leaves the theme alone when you move', () => {
     renderAt('/');
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to light mode' }));
-    expect(document.documentElement).toHaveAttribute('data-theme', 'light');
-    expect(localStorage.getItem('eastleake-theme')).toBe('light');
-    fireEvent.click(screen.getByRole('button', { name: 'Switch to dark mode' }));
-    expect(document.documentElement).toHaveAttribute('data-theme', 'dark');
+    fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Ladies.' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ladies');
+    expect(localStorage.getItem('eastleake-theme')).toBe('ladies');
+    fireEvent.click(screen.getByRole('button', { name: 'Ladies theme. Switch to Robins.' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
+    fireEvent.click(screen.getByRole('button', { name: 'Robins theme. Switch to Bantams.' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
+    fireEvent.click(screen.getByRole('link', { name: 'Ladies' }));
+    expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
   });
 
   it('sends Pay fees to the current payments page', () => {

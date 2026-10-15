@@ -14,8 +14,12 @@
     "external": "opens in a new tab",
     "openMenu": "Open menu",
     "closeMenu": "Close menu",
-    "themeToLight": "Switch to light mode",
-    "themeToDark": "Switch to dark mode",
+    "themeSwitch": "{current} theme. Switch to {next}.",
+    "themes": {
+      "bantams": "Bantams",
+      "ladies": "Ladies",
+      "robins": "Robins"
+    },
     "primaryNav": "Primary",
     "menuNav": "Menu",
     "footerPlace": "East Leake, Nottinghamshire",

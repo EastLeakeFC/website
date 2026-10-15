@@ -8,11 +8,20 @@
     <link rel="canonical" href="https://eastleakefc.co.uk/" />
     <meta name="theme-color" content="#0d0d0d" />
     <script>
-      try {
-        if (localStorage.getItem('eastleake-theme') === 'light') {
-          document.documentElement.dataset.theme = 'light';
-        }
-      } catch (e) {}
+      (function () {
+        var theme = 'bantams';
+        var stored = null;
+        try { stored = localStorage.getItem('eastleake-theme'); } catch (e) {}
+        var match = location.pathname.match(/^\/teams\/(bantams|ladies|robins)(\/|$)/);
+        if (match) theme = match[1];
+        else if (stored === 'ladies' || stored === 'robins' || stored === 'bantams') theme = stored;
+        else if (stored === 'light') theme = 'robins';
+        var colors = { bantams: '#0d0d0d', ladies: '#1c1016', robins: '#f5f5f5' };
+        document.documentElement.dataset.theme = theme;
+        var meta = document.querySelector('meta[name="theme-color"]');
+        if (meta) meta.setAttribute('content', colors[theme]);
+        try { localStorage.setItem('eastleake-theme', theme); } catch (e) {}
+      })();
     </script>
 
     <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />

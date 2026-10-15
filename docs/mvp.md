@@ -56,7 +56,9 @@ an explicit reason, not a quiet addition.
   subheading. An age with none is a card, so the list still shows when
   the feed is missing. A secondary nav under the site
   menu switches between the three sections, and only on those pages. They are
-  not items in the site nav. `/teams` redirects home. The season stays on Full-Time.
+  not items in the site nav. The header crest cycles Bantams, Ladies and Robins.
+  A section theme is set only when that page is opened, not when you click
+  through to it. `/teams` redirects home. The season stays on Full-Time.
 - Each public page is its own HTML file, with its own title, description and
   canonical URL. The share image is `public/images/og.png`. Unknown addresses
   return 404. `robots.txt` allows crawling and points at the sitemap. It does

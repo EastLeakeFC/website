@@ -9,9 +9,9 @@ database, no analytics. Routes are real paths (`/teams/bantams`, not a hash), wi
 a Cloudflare rewrite in `public/_redirects` so a refresh on those paths still
 loads the app.
 
-The palette is the Bantams crest: orange `#f37b01` on near-black. The page
-opens dark. The header switch sets light or dark and remembers the choice. See
-`src/theme.ts`.
+The header crest cycles three themes: Bantams (dark, orange), Ladies (plum,
+kit pink `#c82a5f`) and Robins (light, crest red `#a00008`). Opening a section
+page sets that theme. Moving around after that does not.
 
 ## Running it
 
