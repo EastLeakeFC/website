@@ -282,14 +282,15 @@ describe('public site', () => {
 
   it('lists every published next fixture on the section, and not the league line', async () => {
     renderAt('/teams/bantams');
-    expect(await screen.findByText('Keyworth United')).toBeInTheDocument();
-    expect(screen.getByText('Cotgrave')).toBeInTheDocument();
+    expect(await screen.findByText(/Keyworth United/)).toBeInTheDocument();
+    expect(screen.getByText(/Cotgrave/)).toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
     expect(screen.queryByText('League')).not.toBeInTheDocument();
-    expect(screen.getAllByRole('link', { name: 'Bantams White U12' }).every((link) =>
+    expect(screen.getAllByRole('link', { name: /Bantams White U12/ }).every((link) =>
       link.getAttribute('href') === '/teams/bantams/east-leake-bantams-white-u12',
     )).toBe(true);
+    expect(screen.queryByRole('link', { name: /Bantams Black U8/ })).not.toBeInTheDocument();
   });
 
   it('gives a side its Full-Time page and league table', async () => {
@@ -307,7 +308,7 @@ describe('public site', () => {
   });
 
   it('says whether a last result was home or away', async () => {
-    renderAt('/teams/ladies');
+    renderAt('/teams/ladies/east-leake-fc-ladies');
     expect(await screen.findByText('Last · Away · 0–3 against Stapleford Town FC Ladies')).toBeInTheDocument();
   });
 

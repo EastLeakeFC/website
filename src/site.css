@@ -394,27 +394,54 @@ button {
   letter-spacing: -0.03em;
 }
 
-.next-stack {
+.next-list {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+}
+
+.next-list a {
   display: grid;
-  gap: 12px;
-}
-
-.next-card {
+  gap: 2px;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
   color: inherit;
   text-decoration: none;
+  font-size: 15px;
 }
 
-.next-card:hover .match-card {
-  border-color: var(--accent);
+.next-list li:last-child a {
+  border-bottom: 1px solid var(--line);
 }
 
-.side-card h4 a {
-  color: inherit;
-  text-decoration: none;
+.next-list a span:first-child {
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
-.side-card h4 a:hover {
+.next-list a:hover span:last-child {
   color: var(--accent);
+}
+
+.side-grid > li {
+  display: flex;
+}
+
+.side-grid > li > .side-card {
+  flex: 1;
+  width: 100%;
+}
+
+a.side-card {
+  color: inherit;
+  text-decoration: none;
+}
+
+a.side-card:hover {
+  border-color: var(--accent);
 }
 
 .visually-hidden {

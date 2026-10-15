@@ -21,27 +21,34 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
   const now = new Date();
   const side =
     status === 'ready' ? sidesFor(fixturesFor(fixtures, sectionId), now).find((item) => item.slug === sideSlug) : undefined;
-  const missing = status === 'ready' && !side;
+  const missing = status === 'ready' && (!side || side.fixturesHidden);
   useDocumentMeta(
-    side
-      ? {
-          path: pathname,
-          title: documentTitle(shortTeam(side.team)),
-          description: side.league || section.about,
-          index: !side.fixturesHidden,
-        }
-      : missing
-        ? { ...NOT_FOUND, path: pathname }
+    missing
+      ? { ...NOT_FOUND, path: pathname }
+      : side
+        ? {
+            path: pathname,
+            title: documentTitle(shortTeam(side.team)),
+            description: side.league || section.about,
+            index: true,
+          }
         : null,
     pathname,
   );
-  if (missing) return <NotFoundPage />;
+  if (missing || !side) {
+    return missing ? <NotFoundPage /> : (
+      <div className="wrap page">
+        <p className="kicker">{section.name}</p>
+        <h1>{COPY.fixtures.loading}</h1>
+      </div>
+    );
+  }
 
   return (
     <div className="wrap page">
       <p className="kicker">{section.name}</p>
-      <h1>{side ? shortTeam(side.team) : COPY.fixtures.loading}</h1>
-      {side ? <SideBody side={side} /> : <p className="empty">{COPY.fixtures.loading}</p>}
+      <h1>{shortTeam(side.team)}</h1>
+      <SideBody side={side} />
     </div>
   );
 }
@@ -52,7 +59,7 @@ function SideBody({ side }: { side: SideSummary }) {
   return (
     <>
       <dl className="facts">
-        {!side.fixturesHidden && side.league ? (
+        {side.league ? (
           <div>
             <dt>{COPY.team.league}</dt>
             <dd>
@@ -60,7 +67,7 @@ function SideBody({ side }: { side: SideSummary }) {
             </dd>
           </div>
         ) : null}
-        {!side.fixturesHidden && side.fulltimeUrl ? (
+        {side.fulltimeUrl ? (
           <div>
             <dt>{COPY.team.fulltime}</dt>
             <dd>
@@ -69,24 +76,17 @@ function SideBody({ side }: { side: SideSummary }) {
           </div>
         ) : null}
       </dl>
-
-      {side.fixturesHidden ? (
-        side.trainingOnly ? <p className="lede">{COPY.team.trainingOnly}</p> : null
-      ) : (
-        <>
-          <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
-          {side.next ? <MatchCard fixture={side.next} showSection={false} /> : <p className="empty">{COPY.team.noUpcoming}</p>}
-          {last && score ? (
-            <p className="lede">
-              {fill(COPY.team.lastLine, {
-                where: last.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away,
-                score,
-                opponent: shortTeam(last.opponent),
-              })}
-            </p>
-          ) : null}
-        </>
-      )}
+      <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
+      {side.next ? <MatchCard fixture={side.next} showSection={false} /> : <p className="empty">{COPY.team.noUpcoming}</p>}
+      {last && score ? (
+        <p className="lede">
+          {fill(COPY.team.lastLine, {
+            where: last.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away,
+            score,
+            opponent: shortTeam(last.opponent),
+          })}
+        </p>
+      ) : null}
     </>
   );
 }

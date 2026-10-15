@@ -39,8 +39,9 @@ an explicit reason, not a quiet addition.
   can sit with them. Each section lists the next match of every side whose
   fixtures are published. A side has its own page at
   `/teams/bantams/{team_slug}`, using `team_slug` from the feed. That page
-  links to the side's Full-Time page and league table. U11 and below do not
-  get a fixture, a table or a Full-Time link. A secondary nav under the site
+  links to the side's Full-Time page and league table. U11 and below are
+  listed on the section page and do not get a fixture, a table, a Full-Time
+  link, or a page of their own. A secondary nav under the site
   menu switches between the three sections, and only on those pages. They are
   not items in the site nav. `/teams` redirects home. The season stays on Full-Time.
 - Each public page is its own HTML file, with its own title, description and
