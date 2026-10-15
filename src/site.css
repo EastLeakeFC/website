@@ -173,24 +173,6 @@ button {
   flex: none;
 }
 
-.brand-crest-bantams {
-  display: block;
-  height: 28px;
-  width: auto;
-}
-
-.brand-crest-robins {
-  display: block;
-  height: 22px;
-  width: auto;
-}
-
-.brand-crest-ladies {
-  display: block;
-  height: 27px;
-  width: auto;
-}
-
 .desktop-nav {
   display: none;
   align-items: center;

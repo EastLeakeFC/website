@@ -73,8 +73,8 @@ payments page. Do not link a public file that is not there.
 | `public/images/ladies.png` | East Leake Ladies | 1055×1288, transparent. The black line stays on the bird and the ribbon. The words are white with a thin black edge |
 
 The three crests are matched on **width**, not height. A wide badge at the same
-height as a tall one would dominate. Hero heights of 168, 134 and 152 (and 28,
-22 and 25 in the header) come out at about the same width. If you swap a file,
+height as a tall one would dominate. Hero heights of 168, 134 and 152 come out
+at about the same width. The header is the wordmark only. If you swap a file,
 keep that width match.
 
 `public/images/favicon.svg` is deliberately **neither crest** — a plain orange

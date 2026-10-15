@@ -3,8 +3,7 @@ import { flushSync } from 'react-dom';
 import { createPortal } from 'react-dom';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IconMenu2, IconX } from '@tabler/icons-react';
-import { COPY, LINKS, NAV, SECTIONS } from '../content/site';
-import { Crest } from './Crest';
+import { COPY, LINKS, NAV } from '../content/site';
 import { FeesLink, ShopLink } from './ExternalLink';
 import { ThemeSwitch } from './ThemeSwitch';
 
@@ -41,8 +40,6 @@ export function SiteHeader() {
     };
   }, [open]);
 
-  const crests = SECTIONS.map((section) => section.crest).filter((crest) => crest !== null);
-
   return (
     <header className="site-header">
       <a className="skip" href="#content">
@@ -50,9 +47,6 @@ export function SiteHeader() {
       </a>
       <div className="wrap bar">
         <Link className="brand" to={LINKS.routes.home} aria-label={COPY.chrome.homeLabel}>
-          {crests.map((crest) => (
-            <Crest key={crest.src} crest={crest} variant="brand" />
-          ))}
           <span className="brand-name">{COPY.chrome.brand}</span>
         </Link>
         <div className="bar-end">
