@@ -3,7 +3,6 @@ import { featuredFixtures, formatMatchDate, inLastDays, inNextDays, latestResult
 import { COPY, SECTIONS } from '../content/site';
 import { Crest } from '../components/Crest';
 import { FixtureRows } from '../components/FixtureRows';
-import { Loader } from '../components/Loader';
 import { SectionDoors } from '../components/SectionDoors';
 
 function FeaturedNext({ fixtures }: { fixtures: readonly Fixture[] }) {
@@ -58,8 +57,6 @@ export function HomePage() {
       <section className="wrap doors-section">
         <SectionDoors />
       </section>
-
-      {status === 'loading' ? <Loader /> : null}
 
       {featured.length > 0 ? (
         <section className="wrap result-section">

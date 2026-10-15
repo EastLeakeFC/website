@@ -2,7 +2,6 @@ import { Link, useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
 import { ExternalLink } from '../components/ExternalLink';
 import { FixtureRows } from '../components/FixtureRows';
-import { Loader } from '../components/Loader';
 import { SideDetails } from '../components/SideDetails';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
@@ -114,9 +113,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
         </>
       ) : null}
 
-      {status === 'loading' ? (
-        <Loader />
-      ) : solo ? (
+      {solo ? (
         <SideDetails side={solo} />
       ) : (
         <>

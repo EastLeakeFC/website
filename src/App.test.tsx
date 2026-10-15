@@ -166,7 +166,8 @@ describe('public site', () => {
     home.unmount();
 
     const visit = renderAt('/visit');
-    expect(screen.queryByRole('status')).not.toBeInTheDocument();
+    expect(screen.getByRole('status')).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Find us' })).not.toBeInTheDocument();
     visit.unmount();
 
     renderAt('/teams/bantams/east-leake-bantams-white-u12');
@@ -246,7 +247,7 @@ describe('public site', () => {
     }
   });
 
-  it('cycles the section themes and leaves the theme alone when you move', () => {
+  it('cycles the section themes and leaves the theme alone when you move', async () => {
     renderAt('/');
     fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Ladies.' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'ladies');
@@ -255,7 +256,7 @@ describe('public site', () => {
     expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
     fireEvent.click(screen.getByRole('button', { name: 'Robins theme. Switch to Bantams.' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
-    fireEvent.click(screen.getByRole('link', { name: 'Ladies' }));
+    fireEvent.click(await screen.findByRole('link', { name: 'Ladies' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
   });
 
@@ -270,10 +271,10 @@ describe('public site', () => {
     }
   });
 
-  it('keeps each section’s Facebook address exact', () => {
+  it('keeps each section’s Facebook address exact', async () => {
     for (const section of SECTIONS) {
       const { unmount } = renderAt(`/teams/${section.id}`);
-      const link = screen.getByRole('link', { name: new RegExp(`^${section.facebook.label}`) });
+      const link = await screen.findByRole('link', { name: new RegExp(`^${section.facebook.label}`) });
       expect(link).toHaveAttribute('href', section.facebook.href);
       expect(link).toHaveAttribute('target', '_blank');
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
@@ -398,9 +399,9 @@ describe('public site', () => {
     expect(screen.queryByRole('link', { name: 'All Bantams matchdays' })).not.toBeInTheDocument();
   });
 
-  it('shows the matchday sheet on Find us, not on the club page', () => {
+  it('shows the matchday sheet on Find us, not on the club page', async () => {
     const visit = renderAt('/visit');
-    expect(screen.getByRole('img', { name: /pitches, parking and the pavilion/i })).toBeInTheDocument();
+    expect(await screen.findByRole('img', { name: /pitches, parking and the pavilion/i })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^Open Bantams matchday/ })).toHaveAttribute(
       'href',
       'https://public.eastleakefc.co.uk/matchdays.jpeg',
@@ -409,9 +410,10 @@ describe('public site', () => {
     visit.unmount();
 
     renderAt('/club');
+    expect(await screen.findByRole('heading', { name: 'The club' })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /pitches, parking and the pavilion/i })).not.toBeInTheDocument();
     if (COMMITTEE.length === 0) {
-      expect(screen.getByText(/not published on this page yet/)).toBeInTheDocument();
+      expect(await screen.findByText(/not published on this page yet/)).toBeInTheDocument();
     }
     for (const member of COMMITTEE) {
       expect(screen.getAllByText(member.name).length).toBeGreaterThan(0);
@@ -425,14 +427,14 @@ describe('public site', () => {
 
   it('names Costock Road as the ground for every section', async () => {
     const visit = renderAt('/visit');
-    expect(screen.getByText('East Leake Playing Fields', { selector: 'address span' })).toBeInTheDocument();
+    expect(await screen.findByText('East Leake Playing Fields', { selector: 'address span' })).toBeInTheDocument();
     expect(screen.getByText('Costock Road', { selector: 'address span' })).toBeInTheDocument();
     expect(screen.getByText(/The Bantams’ matchday sheet/)).toBeInTheDocument();
     visit.unmount();
 
     renderAt('/teams/ladies');
-    expect(screen.getByText('East Leake Playing Fields, Costock Road, East Leake')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.getByText('East Leake Playing Fields, Costock Road, East Leake')).toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Share fixture' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Sides' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^Full-Time/ })).toHaveAttribute(
@@ -441,16 +443,16 @@ describe('public site', () => {
     );
   });
 
-  it('says plainly that registration does not happen on this site', () => {
+  it('says plainly that registration does not happen on this site', async () => {
     renderAt('/privacy');
-    expect(screen.getByText(/don’t need an account/)).toBeInTheDocument();
+    expect(await screen.findByText(/don’t need an account/)).toBeInTheDocument();
     expect(screen.getByText(/no registration form/)).toBeInTheDocument();
   });
 
-  it('misses unknown addresses, including a section that does not exist', () => {
+  it('misses unknown addresses, including a section that does not exist', async () => {
     for (const path of ['/no-such-page', '/teams/under-5s', '/fixtures']) {
       const { unmount } = renderAt(path);
-      expect(screen.getByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
+      expect(await screen.findByRole('heading', { name: 'Page not found' })).toBeInTheDocument();
       expect(document.title).toBe('Page not found — East Leake FC');
       unmount();
     }

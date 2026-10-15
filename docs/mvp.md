@@ -27,6 +27,8 @@ an explicit reason, not a quiet addition.
 - No database. The fixture card is read from the existing Full-Time feed
   (`fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`) through
   `/api/fixtures`. It is not typed in by hand, and it is not stored here.
+  The page stays on the crest loader until that feed has arrived, and for at
+  least a second, so the fixtures do not pop in on their own.
 - U7 to U11 are listed as sides. Their fixtures, opponents, venues and scores
   are not, and the page does not say that a fixture was withheld.
 - An age can be marked training-only in `trainingAges` on its section. U6 is.

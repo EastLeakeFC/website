@@ -1,6 +1,5 @@
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { SideDetails } from '../components/SideDetails';
-import { Loader } from '../components/Loader';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, sectionShowsAges, shortTeam, sidesFor } from '../content/fixtures';
 import { documentTitle, NOT_FOUND } from '../content/meta';
@@ -37,14 +36,8 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
     pathname,
   );
   if (onlySide && side && !side.fixturesHidden) return <Navigate to={teamPath(sectionId)} replace />;
-  if (missing || !side) {
-    return missing ? <NotFoundPage /> : (
-      <div className="wrap page">
-        <p className="kicker">{section.name}</p>
-        <Loader />
-      </div>
-    );
-  }
+  if (missing) return <NotFoundPage />;
+  if (!side) return null;
 
   return (
     <div className="wrap page">
