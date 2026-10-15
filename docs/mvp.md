@@ -37,8 +37,9 @@ an explicit reason, not a quiet addition.
 - There is no fixtures page, and no separate teams index. The home page
   shows the club name, then a handwritten "We are", then "Bantams, Ladies,
   Robins.". The crests sit on the right. On a small screen they sit
-  between those lines. The Robins and Ladies next match
-  is a card only when it is in the next 7 days. Latest scores on the home
+  between those lines. The Robins and Ladies next match shows only when
+  it is in the next 7 days, as type rather than a button. Nothing in that
+  list is a link. Latest scores on the home
   page and a section page are the last 7 days, home side on the left. A
   section lists published fixtures in that same next 7 days. A side page
   still shows that side's own next match and latest score, and links a match
