@@ -66,7 +66,9 @@ an explicit reason, not a quiet addition.
 
 Teams are filed onto the three doors by the name in the feed: “Bantams” to the
 youth door, “Ladies” to the women’s door, and every other Robins side (first
-team, reserves, vets, U16, U18) to the Robins door.
+team, reserves, vets, U16, U18) to the Robins door. On that page U16 and U18
+keep their own headings. The first team, reserves and vets sit under Seniors.
+Ladies is marked Seniors too, but with one side the page stays the side itself.
 
 ## Required decisions
 

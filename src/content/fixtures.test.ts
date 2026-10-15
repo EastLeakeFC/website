@@ -19,6 +19,7 @@ import {
   tie,
   upcomingFixtures,
   groupSidesByAge,
+  sectionShowsAges,
   shortTeam,
   playingDays,
   sidesFor,
@@ -320,6 +321,35 @@ describe('feed mapping', () => {
     ]);
     expect(playingDays([{ date: '2026-10-17' }])).toEqual([6]);
     expect(grouped.ages[0]?.teams[1]?.playingDays).toEqual([0]);
+  });
+
+  it('files the first team, reserves and vets under Seniors', () => {
+    const sides = sidesFor(
+      fixturesFromFeed({
+        fixtures: [
+          { id: 'first', date: '2026-10-17', time: '14:00', team: 'East Leake Robins', home_away: 'home', opponent: 'A' },
+          { id: 'reserves', date: '2026-10-17', time: '14:00', team: 'East Leake Robins Reserves', home_away: 'home', opponent: 'B' },
+          { id: 'vets', date: '2026-10-18', time: '10:30', team: 'East Leake Robins Vets', home_away: 'home', opponent: 'C' },
+          { id: 'u16', date: '2026-10-17', time: '10:00', team: 'East Leake Robins Black U16', home_away: 'home', opponent: 'D' },
+          { id: 'u18', date: '2026-10-18', time: '10:00', team: 'East Leake Robins Blue U18', home_away: 'home', opponent: 'E' },
+          { id: 'ladies', date: '2026-10-18', time: '14:00', team: 'East Leake FC Ladies', home_away: 'home', opponent: 'F' },
+        ],
+      }),
+      NOW,
+    );
+    const robins = groupSidesByAge(
+      sides.filter((side) => side.sectionId === 'robins'),
+      ['U16', 'U18', 'Seniors'],
+    );
+    expect(robins.ages.map((group) => [group.label, group.teams.map((team) => team.team)])).toEqual([
+      ['U16', ['East Leake Robins Black U16']],
+      ['U18', ['East Leake Robins Blue U18']],
+      ['Seniors', ['East Leake Robins', 'East Leake Robins Reserves', 'East Leake Robins Vets']],
+    ]);
+    expect(robins.rest).toEqual([]);
+    expect(sectionShowsAges(['Seniors'], 1)).toBe(false);
+    expect(sectionShowsAges(['Seniors'], 2)).toBe(true);
+    expect(sectionShowsAges(['U16', 'U18', 'Seniors'], 1)).toBe(true);
   });
 
   it('uses the feed slug, and otherwise the same slug the feed would', () => {

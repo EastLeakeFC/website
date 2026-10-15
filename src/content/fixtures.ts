@@ -355,7 +355,7 @@ const HEADLINE_TEAMS = new Set(
   SECTIONS.flatMap((section) => (section.lead && section.leadTeam ? [section.leadTeam] : [])),
 );
 
-/** File feed sides under the section's age list. Anything left is a senior side. */
+/** A label with no age, such as Seniors, takes the sides that have none. */
 export function groupSidesByAge(
   sides: readonly SideSummary[],
   ages: readonly string[],
@@ -367,11 +367,20 @@ export function groupSidesByAge(
   const used = new Set<string>();
   const grouped = ages.map((label) => {
     const age = ageGroup(label);
-    const teams = age === null ? [] : sides.filter((side) => ageGroup(side.team) === age).sort(byDayThenName);
+    const teams = sides
+      .filter((side) => (age === null ? ageGroup(side.team) === null : ageGroup(side.team) === age))
+      .sort(byDayThenName);
     for (const team of teams) used.add(team.team);
     return { label, teams, trainingOnly: age !== null && training.has(age) };
   });
   return { ages: grouped, rest: sides.filter((side) => !used.has(side.team)).sort(byDayThenName) };
+}
+
+/** A Seniors-only section stays one page until it has more than one side. */
+export function sectionShowsAges(ages: readonly string[], sideCount: number): boolean {
+  if (ages.length === 0) return false;
+  if (ages.every((label) => ageGroup(label) === null) && sideCount <= 1) return false;
+  return true;
 }
 
 function publishedLeague(rows: readonly Fixture[]): { league: string; tableUrl: string } {

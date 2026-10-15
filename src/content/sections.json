@@ -50,7 +50,7 @@
     "email": null,
     "league": "Nottinghamshire Girls and Ladies League, Seniors Division 3",
     "ground": "Costock Road, East Leake",
-    "ages": [],
+    "ages": ["Seniors"],
     "trainingAges": []
   },
   {
@@ -77,7 +77,7 @@
     "email": "eastleakerobinsfc@gmail.com",
     "league": "Nottinghamshire Senior League, Division One",
     "ground": "Costock Road, East Leake",
-    "ages": ["U16", "U18"],
+    "ages": ["U16", "U18", "Seniors"],
     "trainingAges": []
   }
 ]

@@ -5,7 +5,7 @@ import { FixtureRows } from '../components/FixtureRows';
 import { SideDetails } from '../components/SideDetails';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, groupSidesByAge, inLastDays, inNextDays, latestResults, sectionNextFixtures, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
+import { fixturesFor, groupSidesByAge, inLastDays, inNextDays, latestResults, sectionNextFixtures, sectionShowsAges, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
 import { COPY, isSectionId, sectionById, sidePath, trainingFor, type SectionId } from '../content/site';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -67,7 +67,8 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const latest = latestResults(rows).filter((fixture) => inLastDays(fixture.date, now));
   const training = trainingFor(section.id);
   const grouped = groupSidesByAge(sides, section.ages, section.trainingAges);
-  const solo = section.ages.length === 0 && sides.length === 1 && sides[0] && !sides[0].fixturesHidden ? sides[0] : undefined;
+  const showAges = sectionShowsAges(section.ages, sides.length);
+  const solo = !showAges && sides.length === 1 && sides[0] && !sides[0].fixturesHidden ? sides[0] : undefined;
 
   return (
     <div className="wrap page">
@@ -117,7 +118,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       ) : (
         <>
           <h2 className="block-title block-follow">{COPY.team.sidesTitle}</h2>
-          {section.ages.length > 0 ? (
+          {showAges ? (
             <>
               <div className="age-board">
                 {grouped.ages.map((group) => (

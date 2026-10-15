@@ -1,7 +1,7 @@
 import { Navigate, useLocation, useParams } from 'react-router-dom';
 import { SideDetails } from '../components/SideDetails';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, shortTeam, sidesFor } from '../content/fixtures';
+import { fixturesFor, sectionShowsAges, shortTeam, sidesFor } from '../content/fixtures';
 import { documentTitle, NOT_FOUND } from '../content/meta';
 import { COPY, isSectionId, sectionById, teamPath, type SectionId } from '../content/site';
 import { useDocumentMeta } from '../usePageMeta';
@@ -20,7 +20,7 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
   const now = new Date();
   const sides = status === 'ready' ? sidesFor(fixturesFor(fixtures, sectionId), now) : [];
   const side = sides.find((item) => item.slug === sideSlug);
-  const onlySide = status === 'ready' && section.ages.length === 0 && sides.length === 1;
+  const onlySide = status === 'ready' && !sectionShowsAges(section.ages, sides.length) && sides.length === 1;
   const missing = status === 'ready' && (!side || side.fixturesHidden);
   useDocumentMeta(
     missing

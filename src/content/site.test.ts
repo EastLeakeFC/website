@@ -38,11 +38,11 @@ describe('club content', () => {
     expect(SECTION_IDS).toEqual(['bantams', 'ladies', 'robins']);
   });
 
-  it('gives each section its age groups, including an empty list', () => {
+  it('gives each section its age groups', () => {
     const ages = Object.fromEntries(SECTIONS.map((section) => [section.id, section.ages]));
     expect(ages.bantams).toEqual(['U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15']);
-    expect(ages.robins).toEqual(['U16', 'U18']);
-    expect(ages.ladies).toEqual([]);
+    expect(ages.robins).toEqual(['U16', 'U18', 'Seniors']);
+    expect(ages.ladies).toEqual(['Seniors']);
     expect(SECTIONS.find((section) => section.id === 'bantams')?.trainingAges).toEqual(['U6']);
     expect(SECTIONS.find((section) => section.id === 'ladies')?.trainingAges).toEqual([]);
     expect(SECTIONS.find((section) => section.id === 'robins')?.trainingAges).toEqual([]);

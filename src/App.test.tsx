@@ -325,6 +325,9 @@ describe('public site', () => {
     renderAt('/teams/robins');
     expect(await screen.findByRole('heading', { name: 'U16' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { name: 'U18' })).toBeInTheDocument();
+    const seniors = screen.getByRole('heading', { name: 'Seniors' }).closest('section');
+    expect(seniors).not.toBeNull();
+    expect(within(seniors as HTMLElement).getByRole('heading', { name: 'Robins' })).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'U6' })).not.toBeInTheDocument();
   });
 
