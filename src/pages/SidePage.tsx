@@ -1,7 +1,6 @@
 import { useLocation, useParams } from 'react-router-dom';
 import { ExternalLink } from '../components/ExternalLink';
-import { MatchCard } from '../components/MatchCard';
-import { ResultList } from '../components/ResultList';
+import { FixtureRows } from '../components/FixtureRows';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, latestResults, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
 import { documentTitle, NOT_FOUND } from '../content/meta';
@@ -77,11 +76,11 @@ function SideBody({ side }: { side: SideSummary }) {
         ) : null}
       </dl>
       <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
-      {side.next ? <MatchCard fixture={side.next} showSection={false} /> : <p className="empty">{COPY.team.noUpcoming}</p>}
+      {side.next ? <FixtureRows fixtures={[side.next]} linked={false} /> : <p className="empty">{COPY.team.noUpcoming}</p>}
       {latest.length > 0 ? (
         <>
           <h2 className="block-title block-follow">{COPY.home.latest}</h2>
-          <ResultList fixtures={latest} linked={false} />
+          <FixtureRows fixtures={latest} linked={false} />
         </>
       ) : null}
     </>

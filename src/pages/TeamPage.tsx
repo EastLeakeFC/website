@@ -1,11 +1,11 @@
 import { Link, useParams } from 'react-router-dom';
 import { Crest } from '../components/Crest';
 import { ExternalLink } from '../components/ExternalLink';
+import { FixtureRows } from '../components/FixtureRows';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, formatMatchDate, groupSidesByAge, latestResults, sectionNextFixtures, shortTeam, sidesFor, tie, type Fixture, type SideSummary } from '../content/fixtures';
+import { fixturesFor, groupSidesByAge, latestResults, sectionNextFixtures, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
 import { COPY, isSectionId, sectionById, sidePath, trainingFor, type SectionId } from '../content/site';
-import { ResultList } from '../components/ResultList';
 import { NotFoundPage } from './NotFoundPage';
 
 function playingDayLabel(days: readonly number[]): string {
@@ -47,29 +47,6 @@ function SideCard({ side }: { side: SideSummary }) {
         {body}
       </Link>
     </li>
-  );
-}
-
-function NextList({ fixtures }: { fixtures: readonly Fixture[] }) {
-  return (
-    <ul className="next-list">
-      {fixtures.map((fixture) => {
-        const sides = tie(fixture);
-        const where = fixture.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away;
-        return (
-          <li key={fixture.id}>
-            <Link to={sidePath(fixture.sectionId, fixture.slug)}>
-              <span>
-                {formatMatchDate(fixture.date)} · {fixture.time} · {where}
-              </span>
-              <span>
-                {shortTeam(sides.home)} {COPY.fixtures.versus} {shortTeam(sides.away)}
-              </span>
-            </Link>
-          </li>
-        );
-      })}
-    </ul>
   );
 }
 
@@ -161,14 +138,14 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       {next.length > 0 ? (
         <>
           <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
-          <NextList fixtures={next} />
+          <FixtureRows fixtures={next} linked />
         </>
       ) : null}
 
       {latest.length > 0 ? (
         <>
           <h2 className="block-title block-follow">{COPY.home.latest}</h2>
-          <ResultList fixtures={latest} linked />
+          <FixtureRows fixtures={latest} linked />
         </>
       ) : null}
     </div>

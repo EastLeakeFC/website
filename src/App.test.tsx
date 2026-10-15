@@ -146,7 +146,7 @@ describe('public site', () => {
     );
     renderAt('/');
     expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /East Leake Robins vs Ashland Rovers/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Robins vs Ashland Rovers/ })).toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
   });
@@ -159,7 +159,7 @@ describe('public site', () => {
       }),
     );
     renderAt('/');
-    expect(await screen.findByRole('heading', { level: 1, name: 'No game listed.' })).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
@@ -191,11 +191,11 @@ describe('public site', () => {
     renderAt('/');
 
     expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /East Leake Robins vs Ashland Rovers/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Robins vs Ashland Rovers/ })).toHaveAttribute(
       'href',
       '/teams/robins/east-leake-robins',
     );
-    expect(screen.getByRole('link', { name: /East Leake FC Ladies vs Ravenshead Reds/ })).toHaveAttribute(
+    expect(screen.getByRole('link', { name: /Ladies vs Ravenshead Reds/ })).toHaveAttribute(
       'href',
       '/teams/ladies/east-leake-fc-ladies',
     );
@@ -310,9 +310,8 @@ describe('public site', () => {
   it('says whether a last result was home or away', async () => {
     renderAt('/teams/ladies/east-leake-fc-ladies');
     const score = await screen.findByText('0–3');
-    const line = score.closest('.scoreline');
-    expect(line?.textContent?.indexOf('Stapleford Town FC Ladies')).toBeLessThan(line?.textContent?.indexOf('0–3') ?? -1);
-    expect(line?.textContent?.indexOf('0–3')).toBeLessThan(line?.textContent?.indexOf('East Leake FC Ladies') ?? -1);
+    const names = [...(score.closest('.fixture-tie')?.querySelectorAll(':scope > span') ?? [])].map((node) => node.textContent);
+    expect(names).toEqual(['Stapleford Town FC Ladies', '0–3', 'Ladies']);
     expect(screen.queryByText(/Last ·/)).not.toBeInTheDocument();
   });
 

@@ -1,9 +1,8 @@
-import { Link } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
-import { featuredFixtures, formatMatchDate, latestResults, shortTeam } from '../content/fixtures';
-import { COPY, LINKS, SECTIONS, sidePath } from '../content/site';
+import { featuredFixtures, latestResults } from '../content/fixtures';
+import { COPY, SECTIONS } from '../content/site';
 import { Crest } from '../components/Crest';
-import { ResultList } from '../components/ResultList';
+import { FixtureRows } from '../components/FixtureRows';
 import { SectionDoors } from '../components/SectionDoors';
 
 export function HomePage() {
@@ -19,45 +18,7 @@ export function HomePage() {
         <div className="hero-bar" aria-hidden="true" />
         <div className="wrap hero-grid">
           <div>
-            {status === 'loading' ? (
-              <h1>{COPY.home.loading}</h1>
-            ) : featured.length > 0 ? (
-              <>
-                <p className="kicker">{COPY.home.next}</p>
-                <h1>{COPY.home.title}</h1>
-                <div className="featured-list">
-                  {featured.map((fixture) => {
-                    const where = fixture.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away;
-                    return (
-                      <Link
-                        key={fixture.id}
-                        className="featured-fixture"
-                        to={sidePath(fixture.sectionId, fixture.slug)}
-                      >
-                        <p className="kicker">{shortTeam(fixture.team)}</p>
-                        <p className="fixture-line">
-                          <span>{fixture.team}</span>
-                          <span className="fixture-vs">{COPY.fixtures.versus}</span>
-                          <span>{fixture.opponent}</span>
-                        </p>
-                        <p className="hero-meta">
-                          <span>{formatMatchDate(fixture.date)}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{fixture.time}</span>
-                          <span aria-hidden="true">·</span>
-                          <span>{where}</span>
-                        </p>
-                      </Link>
-                    );
-                  })}
-                </div>
-              </>
-            ) : (
-              <>
-                <p className="kicker">{LINKS.clubName}</p>
-                <h1>{COPY.home.none}</h1>
-              </>
-            )}
+            <h1>{status === 'loading' ? COPY.home.loading : COPY.home.title}</h1>
           </div>
           <div className="hero-crests">
             {crests.map((crest) => (
@@ -72,10 +33,17 @@ export function HomePage() {
         <SectionDoors />
       </section>
 
+      {featured.length > 0 ? (
+        <section className="wrap result-section">
+          <h2 className="block-title">{COPY.home.next}</h2>
+          <FixtureRows fixtures={featured} linked />
+        </section>
+      ) : null}
+
       {latest.length > 0 ? (
         <section className="wrap result-section">
           <h2 className="block-title">{COPY.home.latest}</h2>
-          <ResultList fixtures={latest} linked />
+          <FixtureRows fixtures={latest} linked />
         </section>
       ) : null}
     </>

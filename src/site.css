@@ -349,60 +349,17 @@ button {
   letter-spacing: -0.04em;
 }
 
-.hero h1.fixture-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2em 0.45em;
-  font-size: clamp(28px, 4vw, 44px);
-  line-height: 1.15;
-}
-
-.fixture-vs {
-  color: var(--accent);
-  font-size: 0.55em;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.featured-list {
-  display: grid;
-  gap: 28px;
-  margin-top: 28px;
-}
-
-.featured-fixture {
-  color: inherit;
-  text-decoration: none;
-}
-
-.featured-fixture .kicker {
-  margin-bottom: 6px;
-}
-
-.fixture-line {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 0.2em 0.45em;
-  margin: 0;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(26px, 4vw, 40px);
-  line-height: 1.15;
-  letter-spacing: -0.03em;
-}
-
-.next-list {
+.fixture-rows {
   list-style: none;
   margin: 4px 0 0;
   padding: 0;
 }
 
-.next-list a {
+.fixture-row {
   display: grid;
-  gap: 2px;
+  grid-template-columns: 9.5rem minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  align-items: baseline;
   padding: 10px 0;
   border-top: 1px solid var(--line);
   color: inherit;
@@ -410,20 +367,62 @@ button {
   font-size: 15px;
 }
 
-.next-list li:last-child a {
+.fixture-rows li:last-child .fixture-row {
   border-bottom: 1px solid var(--line);
 }
 
-.next-list a span:first-child {
+.fixture-when,
+.fixture-where {
   color: var(--faint);
-  font-size: 12px;
+  font-size: 13px;
   font-weight: 700;
-  letter-spacing: 0.06em;
+}
+
+.fixture-where {
+  font-size: 12px;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.next-list a:hover span:last-child {
+.fixture-tie {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25em 0.45em;
+  font-weight: 700;
+}
+
+.fixture-score {
   color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+
+.fixture-vs {
+  color: var(--faint);
+  font-weight: 600;
+}
+
+a.fixture-row:hover .fixture-tie {
+  color: var(--accent);
+}
+
+@media (max-width: 640px) {
+  .fixture-row {
+    grid-template-columns: 1fr auto;
+  }
+
+  .fixture-tie {
+    grid-column: 1 / -1;
+    grid-row: 1;
+  }
+
+  .fixture-when {
+    grid-row: 2;
+  }
+
+  .fixture-where {
+    grid-row: 2;
+    justify-self: end;
+  }
 }
 
 .side-grid > li {
@@ -610,47 +609,6 @@ a.side-card:hover {
   font-size: 15px;
 }
 
-.scoreline {
-  display: grid;
-  gap: 8px;
-  margin-top: 0;
-  padding: 16px 0;
-  border-top: 1px solid var(--line);
-  color: inherit;
-  text-decoration: none;
-}
-
-.scorelines .scoreline:last-child {
-  border-bottom: 1px solid var(--line);
-}
-
-a.scoreline:hover .scoreline-teams {
-  color: var(--accent);
-}
-
-.scoreline-teams {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 10px 16px;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: clamp(22px, 3vw, 28px);
-  letter-spacing: -0.03em;
-}
-
-.scoreline-score {
-  font-variant-numeric: tabular-nums;
-  color: var(--accent);
-}
-
-.scoreline-meta,
-.unconfirmed {
-  margin: 0;
-  color: var(--faint);
-  font-size: 14px;
-}
-
 .filters {
   display: flex;
   flex-wrap: wrap;
@@ -706,7 +664,6 @@ a.scoreline:hover .scoreline-teams {
   margin-top: 16px;
 }
 
-.match-card,
 .side-card,
 .doc-card,
 .committee li {
@@ -719,12 +676,6 @@ a.scoreline:hover .scoreline-teams {
   border-radius: var(--radius);
 }
 
-.page > .match-card {
-  max-width: 640px;
-  margin-top: 16px;
-}
-
-.match-card-top,
 .committee-role {
   color: var(--faint);
   font-size: 12px;
@@ -733,37 +684,6 @@ a.scoreline:hover .scoreline-teams {
   text-transform: uppercase;
 }
 
-.match-card-top {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.match-card-tie {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  gap: 8px 12px;
-  font-family: var(--font-heading);
-  font-weight: 800;
-  font-size: 22px;
-  letter-spacing: -0.03em;
-  line-height: 1.15;
-}
-
-.match-card-score {
-  color: var(--accent);
-  font-variant-numeric: tabular-nums;
-}
-
-.match-card-vs {
-  color: var(--faint);
-  font-family: var(--font-body);
-  font-weight: 600;
-  font-size: 14px;
-}
-
-.match-card-meta,
 .side-card p,
 .doc-card p {
   margin: 0;
