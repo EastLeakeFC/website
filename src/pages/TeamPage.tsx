@@ -124,12 +124,9 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
       {status === 'ready' && next.length > 0 ? (
         <div className="next-stack">
           {next.map((fixture) => (
-            <div key={fixture.id}>
-              <h3>
-                <Link to={sidePath(fixture.sectionId, fixture.slug)}>{shortTeam(fixture.team)}</Link>
-              </h3>
+            <Link key={fixture.id} className="next-card" to={sidePath(fixture.sectionId, fixture.slug)}>
               <MatchCard fixture={fixture} showSection={false} />
-            </div>
+            </Link>
           ))}
         </div>
       ) : null}
