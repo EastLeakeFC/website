@@ -36,8 +36,8 @@ an explicit reason, not a quiet addition.
   `src/content/training.json`. That list is empty. Do not invent a group.
 - There is no fixtures page, and no separate teams index. The home page
   shows the club, then the three sections. Next fixtures for the Robins and
-  the Ladies sit under that, in the same row a section page and a side page
-  use. Latest scores use that row too, home side on the left. Each section
+  the Ladies sit under that as two cards, not the row used everywhere else.
+  Latest scores stay in that row, home side on the left. Each section
   lists the next match of every side whose fixtures are published. A side
   has its own page at `/teams/bantams/{team_slug}`, using `team_slug` from
   the feed. That page

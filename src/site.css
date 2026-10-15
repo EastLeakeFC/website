@@ -349,6 +349,57 @@ button {
   letter-spacing: -0.04em;
 }
 
+.featured-next {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 16px 0 0;
+  padding: 0;
+}
+
+.featured-next a {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 148px;
+  padding: 20px;
+  color: inherit;
+  text-decoration: none;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.featured-next a:hover {
+  border-color: var(--accent);
+}
+
+.featured-tie {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.15em 0.4em;
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.featured-tie .fixture-vs {
+  color: var(--accent);
+  font-size: 0.55em;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.featured-meta {
+  margin: auto 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
 .fixture-rows {
   list-style: none;
   margin: 4px 0 0;
@@ -963,6 +1014,10 @@ address {
   .doors,
   .club-sections {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .featured-next {
+    grid-template-columns: 1fr 1fr;
   }
 
   .club-next {

@@ -1,9 +1,36 @@
+import { Link } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
-import { featuredFixtures, latestResults } from '../content/fixtures';
-import { COPY, SECTIONS } from '../content/site';
+import { featuredFixtures, formatMatchDate, latestResults, shortTeam, tie, type Fixture } from '../content/fixtures';
+import { COPY, SECTIONS, sidePath } from '../content/site';
 import { Crest } from '../components/Crest';
 import { FixtureRows } from '../components/FixtureRows';
 import { SectionDoors } from '../components/SectionDoors';
+
+function FeaturedNext({ fixtures }: { fixtures: readonly Fixture[] }) {
+  return (
+    <ul className="featured-next">
+      {fixtures.map((fixture) => {
+        const sides = tie(fixture);
+        const where = fixture.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away;
+        return (
+          <li key={fixture.id}>
+            <Link to={sidePath(fixture.sectionId, fixture.slug)}>
+              <p className="door-kicker">{shortTeam(fixture.team)}</p>
+              <p className="featured-tie">
+                <span>{shortTeam(sides.home)}</span>
+                <span className="fixture-vs">{COPY.fixtures.versus}</span>
+                <span>{shortTeam(sides.away)}</span>
+              </p>
+              <p className="featured-meta">
+                {formatMatchDate(fixture.date)} · {fixture.time} · {where}
+              </p>
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
 
 export function HomePage() {
   const { status, fixtures } = useFixtures();
@@ -36,7 +63,7 @@ export function HomePage() {
       {featured.length > 0 ? (
         <section className="wrap result-section">
           <h2 className="block-title">{COPY.home.next}</h2>
-          <FixtureRows fixtures={featured} linked />
+          <FeaturedNext fixtures={featured} />
         </section>
       ) : null}
 
