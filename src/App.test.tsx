@@ -195,7 +195,7 @@ describe('public site', () => {
 
     expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
     expect(screen.getByRole('heading', { level: 2, name: 'Bantams, Ladies, Robins.' })).toBeInTheDocument();
-    expect(screen.getAllByText('We are')).toHaveLength(2);
+    expect(screen.getAllByText('We are')).toHaveLength(1);
     expect(screen.getByText('Ashland Rovers')).toBeInTheDocument();
     expect(screen.getByText('Ravenshead Reds')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Ashland Rovers/ })).not.toBeInTheDocument();

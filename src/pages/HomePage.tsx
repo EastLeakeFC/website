@@ -43,19 +43,14 @@ export function HomePage() {
       <section className="hero">
         <div className="hero-bar" aria-hidden="true" />
         <div className="wrap hero-stack">
-          <div className="slogan">
-            <p className="script">{COPY.home.weAre}</p>
-            <h1>{COPY.home.title}</h1>
-          </div>
+          <h1>{COPY.home.title}</h1>
+          <p className="script">{COPY.home.weAre}</p>
           <div className="hero-crests">
             {crests.map((crest) => (
               <Crest key={crest.src} crest={crest} variant="hero" />
             ))}
           </div>
-          <div className="slogan">
-            <p className="script">{COPY.home.weAre}</p>
-            <h2 className="slogan-line">{COPY.home.doorsTitle}</h2>
-          </div>
+          <h2 className="slogan-line">{COPY.home.doorsTitle}</h2>
         </div>
       </section>
 
