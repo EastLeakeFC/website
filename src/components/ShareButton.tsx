@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { COPY } from '../content/site';
 
-export function ShareButton({ text }: { text: string }) {
+export function ShareButton({ text, label }: { text: string; label: string }) {
   const [copied, setCopied] = useState(false);
 
   async function share() {
@@ -25,7 +25,7 @@ export function ShareButton({ text }: { text: string }) {
 
   return (
     <button type="button" className="share-button" onClick={() => void share()}>
-      {copied ? COPY.share.copied : COPY.share.label}
+      {copied ? COPY.share.copied : label}
     </button>
   );
 }

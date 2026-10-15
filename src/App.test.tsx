@@ -309,7 +309,7 @@ describe('public site', () => {
     expect(screen.getByText('Keyworth United')).toBeInTheDocument();
     const writeText = vi.fn().mockResolvedValue(undefined);
     Object.assign(navigator, { clipboard: { writeText } });
-    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Share fixture' }));
     await waitFor(() =>
       expect(writeText).toHaveBeenCalledWith(expect.stringContaining('https://public.eastleakefc.co.uk/matchdays.jpeg')),
     );
@@ -381,8 +381,7 @@ describe('public site', () => {
       'href',
       'https://public.eastleakefc.co.uk/matchdays.jpeg',
     );
-    expect(screen.getByText(/Home games are at East Leake Playing Fields, Costock Road, East Leake, LE12 6LY/)).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: 'Share' })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Share matchday info' })).toBeInTheDocument();
     visit.unmount();
 
     renderAt('/club');
@@ -410,7 +409,7 @@ describe('public site', () => {
     renderAt('/teams/ladies');
     expect(screen.getByText('East Leake Playing Fields, Costock Road, East Leake')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Next' })).toBeInTheDocument();
-    expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Share fixture' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Sides' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^Full-Time/ })).toHaveAttribute(
       'href',

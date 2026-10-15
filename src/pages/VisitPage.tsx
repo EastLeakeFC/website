@@ -27,9 +27,8 @@ export function VisitPage() {
         <figure className="doc-card visit-sheet">
           <img src={MATCHDAY.href} alt={`${MATCHDAY.title}. ${MATCHDAY.note}`} />
           <figcaption>
-            <p className="share-message">{sheet}</p>
             <div className="share-row">
-              <ShareButton text={sheet} />
+              <ShareButton text={sheet} label={COPY.share.sheet} />
               <ExternalLink href={MATCHDAY.href}>{fill(COPY.visit.openDoc, { title: MATCHDAY.title })}</ExternalLink>
             </div>
           </figcaption>

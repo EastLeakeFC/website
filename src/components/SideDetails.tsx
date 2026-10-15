@@ -26,13 +26,11 @@ export function SideDetails({ side }: { side: SideSummary }) {
           </div>
         ) : null}
       </dl>
-      <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
+      <div className="section-head block-follow">
+        <h2 className="block-title">{COPY.team.nextTitle}</h2>
+        {share ? <ShareButton text={share} label={COPY.share.fixture} /> : null}
+      </div>
       {side.next ? <FixtureRows fixtures={[side.next]} linkFixtures /> : <p className="empty">{COPY.team.noUpcoming}</p>}
-      {share ? (
-        <div className="share-row">
-          <ShareButton text={share} />
-        </div>
-      ) : null}
       {latest.length > 0 ? (
         <>
           <h2 className="block-title block-follow">{COPY.team.latestTitle}</h2>
