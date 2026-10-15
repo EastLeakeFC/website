@@ -1,15 +1,16 @@
 import { Link } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
-import { featuredFixtures, formatMatchDate, latestResult, scoreLine, shortTeam, tie } from '../content/fixtures';
+import { featuredFixtures, formatMatchDate, latestResults, shortTeam } from '../content/fixtures';
 import { COPY, LINKS, SECTIONS, sidePath } from '../content/site';
 import { Crest } from '../components/Crest';
+import { ResultList } from '../components/ResultList';
 import { SectionDoors } from '../components/SectionDoors';
 
 export function HomePage() {
   const { status, fixtures } = useFixtures();
   const now = new Date();
   const featured = status === 'ready' ? featuredFixtures(fixtures, now) : [];
-  const latest = status === 'ready' ? latestResult(fixtures) : undefined;
+  const latest = status === 'ready' ? latestResults(fixtures) : [];
   const crests = SECTIONS.map((section) => section.crest).filter((crest) => crest !== null);
 
   return (
@@ -71,20 +72,10 @@ export function HomePage() {
         <SectionDoors />
       </section>
 
-      {latest ? (
+      {latest.length > 0 ? (
         <section className="wrap result-section">
           <h2 className="block-title">{COPY.home.latest}</h2>
-          <div className="scoreline">
-            <div className="scoreline-teams">
-              <span>{tie(latest).home}</span>
-              <span className="scoreline-score">{scoreLine(latest)}</span>
-              <span>{tie(latest).away}</span>
-            </div>
-            <p className="scoreline-meta">
-              {latest.team} · {formatMatchDate(latest.date)}
-              {latest.venue ? ` · ${latest.venue}` : ''}
-            </p>
-          </div>
+          <ResultList fixtures={latest} linked />
         </section>
       ) : null}
     </>

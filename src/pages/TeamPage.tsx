@@ -3,8 +3,9 @@ import { Crest } from '../components/Crest';
 import { ExternalLink } from '../components/ExternalLink';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, formatMatchDate, groupSidesByAge, sectionNextFixtures, shortTeam, sidesFor, tie, type Fixture, type SideSummary } from '../content/fixtures';
+import { fixturesFor, formatMatchDate, groupSidesByAge, latestResults, sectionNextFixtures, shortTeam, sidesFor, tie, type Fixture, type SideSummary } from '../content/fixtures';
 import { COPY, isSectionId, sectionById, sidePath, trainingFor, type SectionId } from '../content/site';
+import { ResultList } from '../components/ResultList';
 import { NotFoundPage } from './NotFoundPage';
 
 function playingDayLabel(days: readonly number[]): string {
@@ -85,6 +86,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const rows = fixturesFor(fixtures, section.id);
   const sides = status === 'ready' ? sidesFor(rows, now) : [];
   const next = sectionNextFixtures(sides);
+  const latest = latestResults(rows);
   const training = trainingFor(section.id);
   const grouped = groupSidesByAge(sides, section.ages, section.trainingAges);
 
@@ -160,6 +162,13 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
         <>
           <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
           <NextList fixtures={next} />
+        </>
+      ) : null}
+
+      {latest.length > 0 ? (
+        <>
+          <h2 className="block-title block-follow">{COPY.home.latest}</h2>
+          <ResultList fixtures={latest} linked />
         </>
       ) : null}
     </div>

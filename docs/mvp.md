@@ -35,10 +35,12 @@ an explicit reason, not a quiet addition.
 - Training groups that never appear in the feed can still be listed from
   `src/content/training.json`. That list is empty. Do not invent a group.
 - There is no fixtures page, and no separate teams index. The home page
-  shows the next fixture for the Robins and for the Ladies. A latest result
-  can sit with them. Each section lists the next match of every side whose
-  fixtures are published. A side has its own page at
-  `/teams/bantams/{team_slug}`, using `team_slug` from the feed. That page
+  shows the next fixture for the Robins and for the Ladies. Each side's
+  latest score is listed under that, newest kick-off first. A section page
+  and a side page use the same scoreline for their own sides. Each section
+  lists the next match of every side whose fixtures are published. A side
+  has its own page at `/teams/bantams/{team_slug}`, using `team_slug` from
+  the feed. That page
   links to the side's Full-Time page and league table. U11 and below are
   listed on the section page and do not get a fixture, a table, a Full-Time
   link, or a page of their own. A secondary nav under the site

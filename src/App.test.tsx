@@ -309,7 +309,11 @@ describe('public site', () => {
 
   it('says whether a last result was home or away', async () => {
     renderAt('/teams/ladies/east-leake-fc-ladies');
-    expect(await screen.findByText('Last · Away · 0–3 against Stapleford Town FC Ladies')).toBeInTheDocument();
+    const score = await screen.findByText('0–3');
+    const line = score.closest('.scoreline');
+    expect(line?.textContent?.indexOf('Stapleford Town FC Ladies')).toBeLessThan(line?.textContent?.indexOf('0–3') ?? -1);
+    expect(line?.textContent?.indexOf('0–3')).toBeLessThan(line?.textContent?.indexOf('East Leake FC Ladies') ?? -1);
+    expect(screen.queryByText(/Last ·/)).not.toBeInTheDocument();
   });
 
   it('lists the Robins ages even when those sides are not in the feed', async () => {

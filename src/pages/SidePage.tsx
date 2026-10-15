@@ -1,10 +1,11 @@
 import { useLocation, useParams } from 'react-router-dom';
 import { ExternalLink } from '../components/ExternalLink';
 import { MatchCard } from '../components/MatchCard';
+import { ResultList } from '../components/ResultList';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, scoreLine, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
+import { fixturesFor, latestResults, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
 import { documentTitle, NOT_FOUND } from '../content/meta';
-import { COPY, fill, isSectionId, sectionById, type SectionId } from '../content/site';
+import { COPY, isSectionId, sectionById, type SectionId } from '../content/site';
 import { useDocumentMeta } from '../usePageMeta';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -54,8 +55,7 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
 }
 
 function SideBody({ side }: { side: SideSummary }) {
-  const last = side.latest;
-  const score = last ? scoreLine(last) : null;
+  const latest = latestResults(side.latest ? [side.latest] : []);
   return (
     <>
       <dl className="facts">
@@ -78,14 +78,11 @@ function SideBody({ side }: { side: SideSummary }) {
       </dl>
       <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
       {side.next ? <MatchCard fixture={side.next} showSection={false} /> : <p className="empty">{COPY.team.noUpcoming}</p>}
-      {last && score ? (
-        <p className="lede">
-          {fill(COPY.team.lastLine, {
-            where: last.at === 'home' ? COPY.fixtures.home : COPY.fixtures.away,
-            score,
-            opponent: shortTeam(last.opponent),
-          })}
-        </p>
+      {latest.length > 0 ? (
+        <>
+          <h2 className="block-title block-follow">{COPY.home.latest}</h2>
+          <ResultList fixtures={latest} linked={false} />
+        </>
       ) : null}
     </>
   );

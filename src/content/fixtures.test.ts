@@ -5,6 +5,7 @@ import {
   fixturesFromFeed,
   formatMatchDate,
   latestResult,
+  latestResults,
   nextPosterFixture,
   featuredFixtures,
   sectionNextFixtures,
@@ -328,5 +329,66 @@ describe('feed mapping', () => {
     expect(featuredFixtures(CARD, NOW).map((fixture) => fixture.id)).toEqual(['robins', 'ladies-next']);
     const bantams = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
     expect(sectionNextFixtures(bantams).map((fixture) => fixture.id)).toEqual(['u12', 'u15']);
+  });
+
+  it('keeps one latest score per side, newest kick-off first, then the younger age', () => {
+    const results = latestResults(
+      fixturesFromFeed({
+        results: [
+          {
+            id: 'older',
+            date: '2026-10-04',
+            time: '14:00',
+            team: 'East Leake FC Ladies',
+            home_away: 'home',
+            opponent: 'Old',
+            home_score: 1,
+            away_score: 0,
+          },
+          {
+            id: 'late',
+            date: '2026-10-11',
+            time: '14:00',
+            team: 'East Leake Robins',
+            home_away: 'home',
+            opponent: 'Late',
+            home_score: 2,
+            away_score: 1,
+          },
+          {
+            id: 'u15',
+            date: '2026-10-11',
+            time: '10:00',
+            team: 'East Leake Bantams Black U15',
+            home_away: 'home',
+            opponent: 'Older age',
+            home_score: 1,
+            away_score: 1,
+          },
+          {
+            id: 'u12',
+            date: '2026-10-11',
+            time: '10:00',
+            team: 'East Leake Bantams White U12',
+            home_away: 'away',
+            opponent: 'Younger age',
+            home_score: 0,
+            away_score: 3,
+          },
+          {
+            id: 'u12-earlier',
+            date: '2026-10-04',
+            time: '10:00',
+            team: 'East Leake Bantams White U12',
+            home_away: 'home',
+            opponent: 'Not the latest',
+            home_score: 4,
+            away_score: 0,
+          },
+        ],
+      }),
+    );
+    expect(results.map((fixture) => fixture.id)).toEqual(['late', 'u12', 'u15', 'older']);
+    expect(results.find((fixture) => fixture.team.includes('U12'))?.opponent).toBe('Younger age');
   });
 });

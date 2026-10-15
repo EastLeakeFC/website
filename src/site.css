@@ -613,9 +613,19 @@ a.side-card:hover {
 .scoreline {
   display: grid;
   gap: 8px;
-  margin-top: 20px;
-  padding: 20px 0;
+  margin-top: 0;
+  padding: 16px 0;
   border-top: 1px solid var(--line);
+  color: inherit;
+  text-decoration: none;
+}
+
+.scorelines .scoreline:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+a.scoreline:hover .scoreline-teams {
+  color: var(--accent);
 }
 
 .scoreline-teams {

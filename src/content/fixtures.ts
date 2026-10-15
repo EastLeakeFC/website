@@ -240,8 +240,33 @@ export function featuredFixtures(fixtures: readonly Fixture[], now: Date): Fixtu
     });
 }
 
+function byRecentThenAge(a: Fixture, b: Fixture): number {
+  const ageA = ageGroup(a.team) ?? Number.POSITIVE_INFINITY;
+  const ageB = ageGroup(b.team) ?? Number.POSITIVE_INFINITY;
+  return (
+    b.date.localeCompare(a.date) ||
+    b.time.localeCompare(a.time) ||
+    ageA - ageB ||
+    shortTeam(a.team).localeCompare(shortTeam(b.team))
+  );
+}
+
+/** One published score per side, newest kick-off first. Same kick-off: youngest age, then name. */
+export function latestResults(fixtures: readonly Fixture[]): Fixture[] {
+  const byTeam = new Map<string, Fixture>();
+  for (const fixture of fixtures) {
+    if (fixture.restricted || fixture.kind !== 'result') continue;
+    if (fixture.homeGoals === null || fixture.awayGoals === null) continue;
+    const current = byTeam.get(fixture.team);
+    if (!current || fixture.date > current.date || (fixture.date === current.date && fixture.time >= current.time)) {
+      byTeam.set(fixture.team, fixture);
+    }
+  }
+  return [...byTeam.values()].sort(byRecentThenAge);
+}
+
 export function latestResult(fixtures: readonly Fixture[]): Fixture | undefined {
-  return resultFixtures(fixtures).find((fixture) => fixture.kind === 'result');
+  return latestResults(fixtures)[0];
 }
 
 export function fixturesFor(fixtures: readonly Fixture[], sectionId: SectionId): Fixture[] {
