@@ -32,10 +32,11 @@
   },
   "home": {
     "title": "East Leake FC",
+    "weAre": "We are",
     "loading": "Loading…",
     "none": "No game listed.",
     "next": "Next 7 days",
-    "doorsTitle": "Bantams, Ladies and Robins.",
+    "doorsTitle": "Bantams, Ladies, Robins.",
     "latest": "Last 7 days"
   },
   "teams": {

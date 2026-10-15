@@ -18,6 +18,7 @@
   --accent-ink: #1a0d00;
   --font-heading: "Plus Jakarta Sans", "Inter", system-ui, sans-serif;
   --font-body: "Inter", system-ui, sans-serif;
+  --font-script: "Caveat", "Segoe Print", cursive;
   --header-h: 64px;
   --radius: 14px;
   --space: 8px;
@@ -324,10 +325,27 @@ button {
   background: var(--accent);
 }
 
-.hero-grid {
-  display: grid;
-  gap: 32px;
-  align-items: center;
+.hero-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.slogan {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.script {
+  margin: 0 0 -0.28em 2px;
+  color: var(--accent);
+  font-family: var(--font-script);
+  font-size: clamp(34px, 5vw, 52px);
+  font-weight: 600;
+  line-height: 0.8;
+  transform: rotate(-6deg);
+  transform-origin: left center;
 }
 
 .kicker {
@@ -589,9 +607,13 @@ a.side-card:hover {
   font-size: clamp(36px, 6vw, 56px);
 }
 
-.doors-title {
-  margin: 0;
-  font-size: clamp(28px, 4vw, 40px);
+.slogan-line {
+  margin: 8px 0 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(28px, 5vw, 48px);
+  line-height: 0.98;
+  letter-spacing: -0.04em;
 }
 
 .doors-section,
@@ -1021,12 +1043,28 @@ address {
 }
 
 @media (min-width: 800px) {
-  .hero-grid {
+  .hero-stack {
+    display: grid;
     grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    column-gap: 40px;
+    row-gap: 12px;
   }
 
-  .hero-grid .hero-crests {
+  .hero-stack .hero-crests {
+    grid-column: 2;
+    grid-row: 1 / span 2;
     justify-content: flex-end;
+  }
+
+  .hero-stack .slogan:first-of-type {
+    grid-column: 1;
+    grid-row: 1;
+  }
+
+  .hero-stack .slogan:last-of-type {
+    grid-column: 1;
+    grid-row: 2;
   }
 
   .doors,
