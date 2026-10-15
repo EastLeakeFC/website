@@ -234,9 +234,11 @@ describe('feed mapping', () => {
     const home = CARD.find((fixture) => fixture.id === 'u12');
     const away = CARD.find((fixture) => fixture.id === 'u15');
     expect(fixtureShareText(home!)).toBe(
-      'Bantams White U12\nSat 17 Oct, 14:30\nv Keyworth United\nEast Leake Playing Fields, Costock Road, East Leake\n\nMatchday info:\nhttps://public.eastleakefc.co.uk/matchdays.jpeg',
+      'Saturday 17 October, 14:30\nEast Leake Bantams White U12 v Keyworth United\nEast Leake Playing Fields, Costock Road\n\nMatchday info:\nhttps://public.eastleakefc.co.uk/matchdays.jpeg',
     );
-    expect(fixtureShareText(away!)).toBe('Bantams Black U15\nSat 17 Oct, 15:00\nv Cotgrave\nAway, Cotgrave Welfare');
+    expect(fixtureShareText(away!)).toBe(
+      'Saturday 17 October, 15:00\nEast Leake Bantams Black U15 v Cotgrave\nAway, Cotgrave Welfare',
+    );
     expect(fixtureShareText(away!)).not.toContain('matchdays.jpeg');
   });
 

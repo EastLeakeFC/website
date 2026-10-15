@@ -1,4 +1,4 @@
-import { COPY, DOCUMENTS, fill, LINKS, SECTIONS, type SectionId } from './site';
+import { COPY, DOCUMENTS, fill, GROUND, LINKS, SECTIONS, type SectionId } from './site';
 
 /**
  * The club card comes from the Full-Time scrape published at
@@ -189,13 +189,34 @@ export function formatMatchDate(iso: string): string {
   return `${DAYS[date.getDay()]} ${day} ${MONTHS[month - 1]}`;
 }
 
+const SHARE_MONTHS = [
+  'January',
+  'February',
+  'March',
+  'April',
+  'May',
+  'June',
+  'July',
+  'August',
+  'September',
+  'October',
+  'November',
+  'December',
+] as const;
+
+function shareWhen(fixture: Fixture): string {
+  const [year, month, day] = fixture.date.split('-').map(Number);
+  const date = new Date(year, month - 1, day);
+  const weekday = COPY.team.weekdays[date.getDay()];
+  return `${weekday} ${day} ${SHARE_MONTHS[month - 1]}, ${fixture.time}`;
+}
+
 /** Plain text for a Bantams next fixture. Home games include the matchday sheet. */
 export function fixtureShareText(fixture: Fixture): string {
-  const team = shortTeam(fixture.team);
-  const when = `${formatMatchDate(fixture.date)}, ${fixture.time}`;
-  const values = { team, when, opponent: fixture.opponent };
+  const when = shareWhen(fixture);
+  const values = { team: fixture.team, when, opponent: fixture.opponent };
   if (fixture.at === 'home') {
-    const ground = SECTIONS.find((section) => section.id === fixture.sectionId)?.ground ?? '';
+    const ground = GROUND.lines.slice(0, 2).join(', ');
     const url = DOCUMENTS.find((doc) => doc.image)?.href ?? '';
     return fill(COPY.share.home, { ...values, ground, url });
   }

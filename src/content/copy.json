@@ -71,8 +71,8 @@
     "fixture": "Share fixture",
     "sheet": "Share matchday info",
     "copied": "Copied",
-    "home": "{team}\n{when}\nv {opponent}\n{ground}\n\nMatchday info:\n{url}",
-    "away": "{team}\n{when}\nv {opponent}\n{where}",
+    "home": "{when}\n{team} v {opponent}\n{ground}\n\nMatchday info:\n{url}",
+    "away": "{when}\n{team} v {opponent}\n{where}",
     "visit": "Home games are at East Leake Playing Fields, Costock Road, East Leake, LE12 6LY.\n\nMatchday info:\n{url}"
   },
   "visit": {
