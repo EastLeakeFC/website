@@ -34,9 +34,9 @@
     "title": "East Leake FC",
     "loading": "Loading…",
     "none": "No game listed.",
-    "next": "Next fixtures",
+    "next": "Next 7 days",
     "doorsTitle": "Bantams, Ladies and Robins.",
-    "latest": "Latest results"
+    "latest": "Last 7 days"
   },
   "teams": {
     "title": "Teams",
@@ -45,6 +45,7 @@
   },
   "team": {
     "nextTitle": "Next",
+    "latestTitle": "Latest result",
     "sidesTitle": "Sides",
     "trainingTitle": "Training",
     "nothingYet": "No game listed.",

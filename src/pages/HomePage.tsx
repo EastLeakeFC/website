@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
-import { featuredFixtures, formatMatchDate, latestResults, shortTeam, tie, type Fixture } from '../content/fixtures';
+import { featuredFixtures, formatMatchDate, inLastDays, inNextDays, latestResults, shortTeam, tie, type Fixture } from '../content/fixtures';
 import { COPY, SECTIONS, sidePath } from '../content/site';
 import { Crest } from '../components/Crest';
 import { FixtureRows } from '../components/FixtureRows';
@@ -35,8 +35,8 @@ function FeaturedNext({ fixtures }: { fixtures: readonly Fixture[] }) {
 export function HomePage() {
   const { status, fixtures } = useFixtures();
   const now = new Date();
-  const featured = status === 'ready' ? featuredFixtures(fixtures, now) : [];
-  const latest = status === 'ready' ? latestResults(fixtures) : [];
+  const featured = status === 'ready' ? featuredFixtures(fixtures, now).filter((fixture) => inNextDays(fixture.date, now)) : [];
+  const latest = status === 'ready' ? latestResults(fixtures).filter((fixture) => inLastDays(fixture.date, now)) : [];
   const crests = SECTIONS.map((section) => section.crest).filter((crest) => crest !== null);
 
   return (

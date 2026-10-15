@@ -160,6 +160,25 @@ export function localISODate(now: Date): string {
   return `${now.getFullYear()}-${month}-${day}`;
 }
 
+function shiftISODate(iso: string, days: number): string {
+  const [year, month, day] = iso.split('-').map(Number);
+  const date = new Date(year, (month ?? 1) - 1, day ?? 1);
+  date.setDate(date.getDate() + days);
+  return localISODate(date);
+}
+
+/** Today through the same weekday next week, inclusive. */
+export function inNextDays(date: string, now: Date, days = 7): boolean {
+  const today = localISODate(now);
+  return date >= today && date <= shiftISODate(today, days);
+}
+
+/** Today back through the same weekday last week, inclusive. */
+export function inLastDays(date: string, now: Date, days = 7): boolean {
+  const today = localISODate(now);
+  return date <= today && date >= shiftISODate(today, -days);
+}
+
 export function formatMatchDate(iso: string): string {
   const [year, month, day] = iso.split('-').map(Number);
   const date = new Date(year, month - 1, day);

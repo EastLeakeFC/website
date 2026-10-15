@@ -8,6 +8,8 @@ import {
   latestResults,
   nextPosterFixture,
   featuredFixtures,
+  inLastDays,
+  inNextDays,
   sectionNextFixtures,
   sideSlug,
   teamFixturesHidden,
@@ -329,6 +331,10 @@ describe('feed mapping', () => {
     expect(featuredFixtures(CARD, NOW).map((fixture) => fixture.id)).toEqual(['robins', 'ladies-next']);
     const bantams = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
     expect(sectionNextFixtures(bantams).map((fixture) => fixture.id)).toEqual(['u12', 'u15']);
+    expect(inNextDays('2026-10-20', NOW)).toBe(true);
+    expect(inNextDays('2026-10-21', NOW)).toBe(false);
+    expect(inLastDays('2026-10-06', NOW)).toBe(true);
+    expect(inLastDays('2026-10-05', NOW)).toBe(false);
   });
 
   it('keeps one latest score per side, newest kick-off first, then the younger age', () => {

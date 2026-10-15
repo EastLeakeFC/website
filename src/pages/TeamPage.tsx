@@ -4,7 +4,7 @@ import { ExternalLink } from '../components/ExternalLink';
 import { FixtureRows } from '../components/FixtureRows';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
-import { fixturesFor, groupSidesByAge, latestResults, sectionNextFixtures, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
+import { fixturesFor, groupSidesByAge, inLastDays, inNextDays, latestResults, sectionNextFixtures, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
 import { COPY, isSectionId, sectionById, sidePath, trainingFor, type SectionId } from '../content/site';
 import { NotFoundPage } from './NotFoundPage';
 
@@ -62,8 +62,8 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
   const now = new Date();
   const rows = fixturesFor(fixtures, section.id);
   const sides = status === 'ready' ? sidesFor(rows, now) : [];
-  const next = sectionNextFixtures(sides);
-  const latest = latestResults(rows);
+  const next = sectionNextFixtures(sides).filter((fixture) => inNextDays(fixture.date, now));
+  const latest = latestResults(rows).filter((fixture) => inLastDays(fixture.date, now));
   const training = trainingFor(section.id);
   const grouped = groupSidesByAge(sides, section.ages, section.trainingAges);
 
@@ -137,7 +137,7 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
 
       {next.length > 0 ? (
         <>
-          <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
+          <h2 className="block-title block-follow">{COPY.home.next}</h2>
           <FixtureRows fixtures={next} linked />
         </>
       ) : null}

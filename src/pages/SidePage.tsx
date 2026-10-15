@@ -79,7 +79,7 @@ function SideBody({ side }: { side: SideSummary }) {
       {side.next ? <FixtureRows fixtures={[side.next]} linked={false} /> : <p className="empty">{COPY.team.noUpcoming}</p>}
       {latest.length > 0 ? (
         <>
-          <h2 className="block-title block-follow">{COPY.home.latest}</h2>
+          <h2 className="block-title block-follow">{COPY.team.latestTitle}</h2>
           <FixtureRows fixtures={latest} linked={false} />
         </>
       ) : null}
