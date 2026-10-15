@@ -1,11 +1,13 @@
 import { ExternalLink } from './ExternalLink';
 import { FixtureRows } from './FixtureRows';
-import { latestResults, type SideSummary } from '../content/fixtures';
+import { ShareButton } from './ShareButton';
+import { fixtureShareText, latestResults, type SideSummary } from '../content/fixtures';
 import { COPY } from '../content/site';
 
 /** League, Full-Time and this side's own next match and latest score. */
 export function SideDetails({ side }: { side: SideSummary }) {
   const latest = latestResults(side.latest ? [side.latest] : []);
+  const share = side.sectionId === 'bantams' && side.next?.opponent ? fixtureShareText(side.next) : '';
   return (
     <>
       <dl className="facts">
@@ -26,6 +28,11 @@ export function SideDetails({ side }: { side: SideSummary }) {
       </dl>
       <h2 className="block-title block-follow">{COPY.team.nextTitle}</h2>
       {side.next ? <FixtureRows fixtures={[side.next]} linkFixtures /> : <p className="empty">{COPY.team.noUpcoming}</p>}
+      {share ? (
+        <div className="share-row">
+          <ShareButton text={share} />
+        </div>
+      ) : null}
       {latest.length > 0 ? (
         <>
           <h2 className="block-title block-follow">{COPY.team.latestTitle}</h2>

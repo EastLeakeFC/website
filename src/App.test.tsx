@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { fireEvent, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { App } from './App';
 import { fixturesFromFeed } from './content/fixtures';
@@ -307,6 +307,12 @@ describe('public site', () => {
       'https://fulltime.thefa.com/displayTeam.html?id=418',
     );
     expect(screen.getByText('Keyworth United')).toBeInTheDocument();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    Object.assign(navigator, { clipboard: { writeText } });
+    fireEvent.click(screen.getByRole('button', { name: 'Share' }));
+    await waitFor(() =>
+      expect(writeText).toHaveBeenCalledWith(expect.stringContaining('https://public.eastleakefc.co.uk/matchdays.jpeg')),
+    );
   });
 
   it('says whether a last result was home or away', async () => {
@@ -375,6 +381,8 @@ describe('public site', () => {
       'href',
       'https://public.eastleakefc.co.uk/matchdays.jpeg',
     );
+    expect(screen.getByText(/Home games are at Costock Road, East Leake, LE12 6LY/)).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: 'Share' })).toBeInTheDocument();
     visit.unmount();
 
     renderAt('/club');
@@ -395,12 +403,13 @@ describe('public site', () => {
   it('names Costock Road as the ground for every section', async () => {
     const visit = renderAt('/visit');
     expect(screen.getByText('Costock Road', { selector: 'address span' })).toBeInTheDocument();
-    expect(screen.getByText(/Home games are at Costock Road/)).toBeInTheDocument();
+    expect(screen.getByText(/The Bantams’ matchday sheet/)).toBeInTheDocument();
     visit.unmount();
 
     renderAt('/teams/ladies');
     expect(screen.getByText('Costock Road, East Leake')).toBeInTheDocument();
     expect(await screen.findByRole('heading', { name: 'Next' })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Share' })).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Sides' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /^Full-Time/ })).toHaveAttribute(
       'href',

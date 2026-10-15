@@ -8,6 +8,7 @@ import {
   latestResults,
   nextPosterFixture,
   featuredFixtures,
+  fixtureShareText,
   inLastDays,
   inNextDays,
   sectionNextFixtures,
@@ -227,6 +228,16 @@ describe('feed mapping', () => {
     expect(shortTeam('Ashland Rovers')).toBe('Ashland Rovers');
     expect(tidyPlace('EAST LEAKE PLAYING FIELDS')).toBe('East Leake Playing Fields');
     expect(tidyPlace('Costock Road LE12 6LY')).toBe('Costock Road LE12 6LY');
+  });
+
+  it('writes a home share with the matchday sheet, and an away share without it', () => {
+    const home = CARD.find((fixture) => fixture.id === 'u12');
+    const away = CARD.find((fixture) => fixture.id === 'u15');
+    expect(fixtureShareText(home!)).toBe(
+      'Bantams White U12\nSat 17 Oct, 14:30\nv Keyworth United\nCostock Road, East Leake\n\nMatchday info:\nhttps://public.eastleakefc.co.uk/matchdays.jpeg',
+    );
+    expect(fixtureShareText(away!)).toBe('Bantams Black U15\nSat 17 Oct, 15:00\nv Cotgrave\nAway, Cotgrave Welfare');
+    expect(fixtureShareText(away!)).not.toContain('matchdays.jpeg');
   });
 
   it('keeps a later match off the home poster', () => {

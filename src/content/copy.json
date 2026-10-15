@@ -62,6 +62,13 @@
     "email": "Email",
     "facebook": "Facebook"
   },
+  "share": {
+    "label": "Share",
+    "copied": "Copied",
+    "home": "{team}\n{when}\nv {opponent}\n{ground}\n\nMatchday info:\n{url}",
+    "away": "{team}\n{when}\nv {opponent}\n{where}",
+    "visit": "Home games are at Costock Road, East Leake, LE12 6LY.\n\nMatchday info:\n{url}"
+  },
   "visit": {
     "title": "Find us",
     "intro": "Home games are at Costock Road. The Bantams’ matchday sheet shows the pitches, parking and the pavilion.",

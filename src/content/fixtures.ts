@@ -1,4 +1,4 @@
-import { LINKS, SECTIONS, type SectionId } from './site';
+import { COPY, DOCUMENTS, fill, LINKS, SECTIONS, type SectionId } from './site';
 
 /**
  * The club card comes from the Full-Time scrape published at
@@ -187,6 +187,21 @@ export function formatMatchDate(iso: string): string {
   const [year, month, day] = iso.split('-').map(Number);
   const date = new Date(year, month - 1, day);
   return `${DAYS[date.getDay()]} ${day} ${MONTHS[month - 1]}`;
+}
+
+/** Plain text for a Bantams next fixture. Home games include the matchday sheet. */
+export function fixtureShareText(fixture: Fixture): string {
+  const team = shortTeam(fixture.team);
+  const when = `${formatMatchDate(fixture.date)}, ${fixture.time}`;
+  const values = { team, when, opponent: fixture.opponent };
+  if (fixture.at === 'home') {
+    const ground = SECTIONS.find((section) => section.id === fixture.sectionId)?.ground ?? '';
+    const url = DOCUMENTS.find((doc) => doc.image)?.href ?? '';
+    return fill(COPY.share.home, { ...values, ground, url });
+  }
+  const place = tidyPlace(fixture.venue);
+  const where = place ? `${COPY.fixtures.away}, ${place}` : COPY.fixtures.away;
+  return fill(COPY.share.away, { ...values, where });
 }
 
 export function tie(fixture: Fixture): { home: string; away: string } {
