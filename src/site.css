@@ -1089,6 +1089,55 @@ address {
   justify-content: space-between;
 }
 
+/* Small screens: compact horizontal doors, crest left with text beside it. */
+@media (max-width: 640px) {
+  .door {
+    display: grid;
+    grid-template-columns: 64px minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+    align-content: center;
+    column-gap: 16px;
+    row-gap: 2px;
+    min-height: 0;
+    padding: 16px;
+  }
+
+  .door-mark {
+    grid-column: 1;
+    grid-row: 1 / span 3;
+    justify-content: center;
+    min-height: 0;
+    margin: 0;
+  }
+
+  .door-kicker,
+  .door-name,
+  .door-line {
+    grid-column: 2;
+  }
+
+  .door-name {
+    font-size: 20px;
+  }
+
+  .door-line {
+    font-size: 14px;
+  }
+
+  .door .crest-bantams,
+  .door .crest-ladies {
+    height: 64px;
+  }
+
+  .door .crest-robins {
+    height: 56px;
+  }
+
+  .door .wordmark {
+    font-size: 22px;
+  }
+}
+
 @media (min-width: 800px) {
   .hero-stack {
     display: grid;
