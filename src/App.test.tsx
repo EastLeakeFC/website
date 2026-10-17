@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { fireEvent, render, screen, waitFor, within } from '@testing-library/react';
-import { MemoryRouter } from 'react-router-dom';
+import { MemoryRouter, useLocation } from 'react-router-dom';
 import { App } from './App';
 import { fixturesFromFeed } from './content/fixtures';
 import { FEED_CACHE_KEY } from './content/FixturesProvider';
@@ -107,13 +107,22 @@ const FEED: ClubFeed = {
   ],
 };
 
+/** Shows the router's current address, so tests can read what a visitor would share. */
+function Address() {
+  const { pathname, search, hash } = useLocation();
+  return <span hidden data-testid="address">{`${pathname}${search}${hash}`}</span>;
+}
+
 function renderAt(path: string) {
   return render(
     <MemoryRouter initialEntries={[path]}>
       <App />
+      <Address />
     </MemoryRouter>
   );
 }
+
+const address = () => screen.getByTestId('address').textContent;
 
 describe('public site', () => {
   beforeEach(() => {
@@ -259,6 +268,39 @@ describe('public site', () => {
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
     fireEvent.click(await screen.findByRole('link', { name: 'Ladies' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
+  });
+
+  it('opens a shared link in the theme it names', () => {
+    localStorage.setItem('eastleake-theme', 'bantams');
+    renderAt('/visit?theme=Robins');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
+    expect(localStorage.getItem('eastleake-theme')).toBe('robins');
+    expect(address()).toBe('/visit?theme=robins');
+  });
+
+  it('lets a shared theme override the section address', () => {
+    renderAt('/teams/ladies?theme=bantams');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
+    expect(address()).toBe('/teams/ladies?theme=bantams');
+  });
+
+  it('ignores a theme it does not know and writes the real one back', () => {
+    localStorage.setItem('eastleake-theme', 'ladies');
+    renderAt('/?theme=purple&ref=fb');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'ladies');
+    expect(address()).toBe('/?theme=ladies&ref=fb');
+  });
+
+  it('puts the theme in the address, follows switches, and keeps it as you move', async () => {
+    renderAt('/');
+    expect(address()).toBe('/?theme=bantams');
+    fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Ladies.' }));
+    expect(address()).toBe('/?theme=ladies');
+    fireEvent.click(screen.getByRole('button', { name: 'Ladies theme. Switch to Robins.' }));
+    expect(address()).toBe('/?theme=robins');
+    fireEvent.click(await screen.findByRole('link', { name: 'Ladies' }));
+    expect(address()).toBe('/teams/ladies?theme=robins');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
   });
 
   it('sends Pay fees to the current payments page', () => {

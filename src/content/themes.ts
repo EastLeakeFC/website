@@ -6,6 +6,9 @@ export type ThemeId = (typeof THEMES)[number];
 
 export const THEME_KEY = 'eastleake-theme';
 
+/** The query parameter that carries a theme in a shared link, e.g. `?theme=ladies`. */
+export const THEME_PARAM = 'theme';
+
 /** Browser chrome colour. Matches the page ground of each theme. */
 export const THEME_COLOR: Record<ThemeId, string> = {
   bantams: '#0d0d0d',
@@ -22,10 +25,30 @@ export function nextTheme(theme: ThemeId): ThemeId {
 }
 
 /**
- * A section address sets that theme. Anywhere else keeps the saved choice.
- * An old light or dark value becomes Robins or Bantams.
+ * The theme named by `?theme=` in a query string, or null when there is none
+ * or it is not one of ours. Case and surrounding spaces are forgiven, so a
+ * hand-typed `?theme=Robins` still works.
  */
-export function themeForLanding(pathname: string, stored: string | null): ThemeId {
+export function themeFromSearch(search: string): ThemeId | null {
+  const value = new URLSearchParams(search).get(THEME_PARAM)?.trim().toLowerCase();
+  return isThemeId(value) ? value : null;
+}
+
+/** `search` with `?theme=` set to `theme`, keeping any other parameters. */
+export function withThemeParam(search: string, theme: ThemeId): string {
+  const params = new URLSearchParams(search);
+  params.set(THEME_PARAM, theme);
+  return `?${params.toString()}`;
+}
+
+/**
+ * A `?theme=` in the link wins, so a shared link opens in the theme it was
+ * shared in. Otherwise a section address sets that theme, and anywhere else
+ * keeps the saved choice. An old light or dark value becomes Robins or Bantams.
+ */
+export function themeForLanding(pathname: string, stored: string | null, search = ''): ThemeId {
+  const linked = themeFromSearch(search);
+  if (linked) return linked;
   const match = pathname.match(/^\/teams\/(bantams|ladies|robins)(?:\/|$)/);
   if (match && isThemeId(match[1])) return match[1];
   if (stored === 'light') return 'robins';

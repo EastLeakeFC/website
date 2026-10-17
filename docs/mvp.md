@@ -61,7 +61,8 @@ an explicit reason, not a quiet addition.
   menu switches between the three sections, and only on those pages. They are
   not items in the site nav. The header crest cycles Bantams, Ladies and Robins.
   A section theme is set only when that page is opened, not when you click
-  through to it. `/teams` redirects home. The season stays on Full-Time.
+  through to it. Every address carries `?theme=`, so a shared link opens in
+  the sharer's theme; that parameter beats the section page. `/teams` redirects home. The season stays on Full-Time.
 - Each public page is its own HTML file, with its own title, description and
   canonical URL. The share image is `public/images/og.png`. Unknown addresses
   return 404. `robots.txt` allows crawling and points at the sitemap. It does
