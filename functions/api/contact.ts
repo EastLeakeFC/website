@@ -19,6 +19,39 @@ export interface EmailSender {
   send(message: OutboundEmail): Promise<unknown>;
 }
 
+export interface EmailEnv {
+  EMAIL_ACCOUNT_ID?: string;
+  EMAIL_TOKEN?: string;
+}
+
+/** Pages has no Send email binding, so mail goes out through the Email Sending API. */
+export function senderFromEnv(env: EmailEnv, fetchImpl: typeof fetch = fetch): EmailSender | undefined {
+  const account = env.EMAIL_ACCOUNT_ID?.trim() ?? '';
+  const token = env.EMAIL_TOKEN?.trim() ?? '';
+  if (!account || !token) return undefined;
+  return {
+    async send(message) {
+      const response = await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${account}/email/sending/send`, {
+        method: 'POST',
+        headers: {
+          authorization: `Bearer ${token}`,
+          'content-type': 'application/json',
+        },
+        body: JSON.stringify({
+          to: message.to,
+          from: message.from.email,
+          reply_to: message.replyTo,
+          subject: message.subject,
+          text: message.text,
+        }),
+      });
+      const payload: unknown = await response.json().catch(() => null);
+      const failed = !response.ok || (typeof payload === 'object' && payload !== null && 'success' in payload && payload.success === false);
+      if (failed) throw new Error('send failed');
+    },
+  };
+}
+
 export interface ContactFields {
   name: string;
   email: string;
@@ -103,6 +136,6 @@ export async function handleContact(request: Request, sender: EmailSender | unde
   return json({ ok: true }, 200);
 }
 
-export function onRequestPost(context: { request: Request; env: { EMAIL?: EmailSender } }): Promise<Response> {
-  return handleContact(context.request, context.env.EMAIL);
+export function onRequestPost(context: { request: Request; env: EmailEnv }): Promise<Response> {
+  return handleContact(context.request, senderFromEnv(context.env));
 }

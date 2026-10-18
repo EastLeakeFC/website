@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CONTACT_FROM, CONTACT_TO, handleContact, type EmailSender, type OutboundEmail } from './contact';
+import { CONTACT_FROM, CONTACT_TO, handleContact, senderFromEnv, type EmailSender, type OutboundEmail } from './contact';
 
 function post(body: unknown): Request {
   return new Request('https://eastleakefc.co.uk/api/contact', {
@@ -60,5 +60,36 @@ describe('contact form', () => {
     const response = await handleContact(post(message), undefined);
     expect(response.status).toBe(503);
     expect(await response.json()).toEqual({ error: 'unavailable' });
+  });
+
+  it('posts to the email API with the sender as reply-to, and stays quiet without both secrets', async () => {
+    expect(senderFromEnv({})).toBeUndefined();
+    expect(senderFromEnv({ EMAIL_ACCOUNT_ID: 'acct' })).toBeUndefined();
+    let sentUrl = '';
+    let sentBody = '';
+    let sentAuth = '';
+    const fetchImpl = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+      sentUrl = String(url);
+      sentAuth = new Headers(init?.headers).get('authorization') ?? '';
+      sentBody = String(init?.body ?? '');
+      return new Response(JSON.stringify({ success: true, result: { delivered: [] } }), { status: 200 });
+    });
+    const sender = senderFromEnv({ EMAIL_ACCOUNT_ID: 'acct', EMAIL_TOKEN: 'secret-token' }, fetchImpl as unknown as typeof fetch);
+    await sender?.send({
+      to: CONTACT_TO,
+      from: { email: CONTACT_FROM, name: 'East Leake FC' },
+      replyTo: 'sam@example.com',
+      subject: 'Website: General — Sam',
+      text: 'Hello',
+    });
+    expect(sentUrl).toBe('https://api.cloudflare.com/client/v4/accounts/acct/email/sending/send');
+    expect(sentAuth).toBe('Bearer secret-token');
+    expect(JSON.parse(sentBody)).toEqual({
+      to: 'info@eastleakefc.co.uk',
+      from: 'website@eastleakefc.co.uk',
+      reply_to: 'sam@example.com',
+      subject: 'Website: General — Sam',
+      text: 'Hello',
+    });
   });
 });

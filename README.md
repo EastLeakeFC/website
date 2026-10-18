@@ -168,9 +168,15 @@ without a Wrangler file: `functions/_middleware.ts` redirects the production
 `pages.dev` hostname, `functions/api/fixtures.ts` proxies the fixture feed,
 and `functions/api/contact.ts` emails the club. There is no D1 and no KV.
 
-The contact function sends through a Pages **send email** binding named
-`EMAIL`, added in the dashboard (Settings → Bindings), not in a Wrangler
-file. Destination `info@eastleakefc.co.uk`. Sender `website@eastleakefc.co.uk`.
-The person’s own address is only the reply-to. Until that binding exists the
-form says it didn’t send. Reintroduce `wrangler.toml` only if the dashboard
-binding is not enough, and make sure `name` matches the Pages project exactly.
+The contact function sends through Cloudflare’s Email Sending API, not a
+Pages binding. That list has no Send email type. Add two variables on the
+Pages project (Settings → Variables and Secrets), for Production and Preview:
+
+- `EMAIL_ACCOUNT_ID`, the account id from the dashboard overview
+- `EMAIL_TOKEN`, a secret API token with permission to send email
+
+The domain has to be onboarded under Compute → Email Service → Email Sending
+first. Sender is `website@eastleakefc.co.uk`. Destination is
+`info@eastleakefc.co.uk`. The person’s own address is only the reply-to.
+Until both variables exist the form says it didn’t send. Do not add a plain
+variable named `EMAIL`.
