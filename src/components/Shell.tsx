@@ -1,9 +1,10 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { matchPath, Outlet, useLocation } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
 import { isSectionId, LINKS } from '../content/site';
 import { usePageMeta } from '../usePageMeta';
 import { Loader } from './Loader';
+import { PageBoundary } from './PageBoundary';
 import { SectionSwitch } from './SectionSwitch';
 import { SiteFooter } from './SiteFooter';
 import { SiteHeader } from './SiteHeader';
@@ -14,7 +15,8 @@ export function Shell() {
   const section = matchPath({ path: LINKS.routes.team, end: false }, pathname);
   const onSection = isSectionId(section?.params.sectionId);
   const loading = status === 'loading';
-  usePageMeta();
+  const [fault, setFault] = useState(false);
+  usePageMeta(fault);
 
   useEffect(() => {
     window.scrollTo(0, 0);
@@ -23,9 +25,11 @@ export function Shell() {
   return (
     <div className="shell">
       <SiteHeader />
-      {!loading && onSection ? <SectionSwitch /> : null}
+      {!loading && onSection && !fault ? <SectionSwitch /> : null}
       <main id="content" className={loading ? 'shell-main is-loading' : 'shell-main'}>
-        {loading ? <Loader /> : <Outlet />}
+        <PageBoundary resetKey={pathname} onFault={setFault}>
+          {loading ? <Loader /> : <Outlet />}
+        </PageBoundary>
       </main>
       {loading ? null : <SiteFooter />}
     </div>
