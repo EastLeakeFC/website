@@ -1,11 +1,11 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CONTACT_TO, handleContact, senderFromEnv, type EmailSender, type OutboundEmail } from './contact';
+import { CONTACT_TO, fromOurDeployment, handleContact, senderFromEnv, type EmailSender, type OutboundEmail } from './contact';
 import { deliverSmtp, type MailLine } from './smtp';
 
-function post(body: unknown): Request {
-  return new Request('https://eastleakefc.co.uk/api/contact', {
+function post(body: unknown, url = 'https://eastleakefc.co.uk/api/contact'): Request {
+  return new Request(url, {
     method: 'POST',
-    headers: { 'content-type': 'application/json' },
+    headers: { 'content-type': 'application/json', origin: new URL(url).origin },
     body: JSON.stringify(body),
   });
 }
@@ -66,7 +66,6 @@ describe('contact form', () => {
   it('posts to the email API with the sender as reply-to, and stays quiet without both secrets', async () => {
     expect(senderFromEnv({})).toBeUndefined();
     expect(senderFromEnv({ SMTP_USER: 'info@eastleakefc.co.uk' })).toBeUndefined();
-    expect(senderFromEnv({}, undefined, { user: 'info@eastleakefc.co.uk', password: 'from-the-build' })).toBeDefined();
     const written: string[] = [];
     const replies = [
       '220 ready',
@@ -104,6 +103,25 @@ describe('contact form', () => {
     expect(session).toContain('Reply-To: sam@example.com');
     expect(session).not.toContain('mailbox-secret');
     expect(session).toContain('\r\n.\r\n');
+  });
+
+  it('does not send unless the request came from one of our deployments', async () => {
+    const sender: EmailSender = { send: vi.fn() };
+    const preview = await handleContact(
+      post(message, 'https://mvp-public-site.eastleakefc.pages.dev/api/contact'),
+      sender,
+    );
+    expect(preview.status).toBe(200);
+    const stranger = await handleContact(post(message, 'https://example.com/api/contact'), sender);
+    expect(stranger.status).toBe(403);
+    const spoofed = new Request('https://eastleakefc.co.uk/api/contact', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json', origin: 'https://example.com' },
+      body: JSON.stringify(message),
+    });
+    expect((await handleContact(spoofed, sender)).status).toBe(403);
+    expect(sender.send).toHaveBeenCalledTimes(1);
+    expect(fromOurDeployment(new Request('http://localhost/api/contact'))).toBe(true);
   });
 
   it('refuses a server that rejects the login', async () => {

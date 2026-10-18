@@ -168,18 +168,6 @@ without a Wrangler file: `functions/_middleware.ts` redirects the production
 `pages.dev` hostname, `functions/api/fixtures.ts` proxies the fixture feed,
 and `functions/api/contact.ts` emails the club. There is no D1 and no KV.
 
-The contact function sends through the club’s Purelymail mailbox
-(`smtp.purelymail.com`, port 465). Cloudflare Email Sending is a paid
-Workers plan, and Pages has no free send-email binding. Add two variables
-on the Pages project (Settings → Variables and secrets). This dashboard
-does not pass them into the function, so the build copies them in.
-`SMTP_PASSWORD` has to be type **Text**, not Secret, or the build cannot
-read it.
+The contact function is `functions/api/contact.ts`. Pages uploads that directory with the site, which is the server-side function for this project. It only accepts a request whose address is one of our deployments (`*.eastleakefc.pages.dev`, `eastleakefc.co.uk`, or local dev) and whose `Origin` is that same host. It only sends to `info@eastleakefc.co.uk`.
 
-- `SMTP_USER` = `info@eastleakefc.co.uk` (the full address, and that mailbox has to exist)
-- `SMTP_PASSWORD` as **Text**. If the mailbox has two-factor auth, use an app password
-
-The message is sent to that same inbox. The person’s own address is only
-the reply-to. Until both variables exist the form says it didn’t send.
-Do not add `EMAIL`, `EMAIL_TOKEN`, or a resource binding. Do not commit
-`functions/api/mail-env.ts` if a local build has filled it in.
+It logs in to the club’s Purelymail mailbox (`smtp.purelymail.com`, port 465). Cloudflare Email Sending is a paid Workers plan, and the Variables and secrets list on the project settings page is not passed into this function or the build. The login has to be set on the Pages deployment itself (`SMTP_USER`, `SMTP_PASSWORD`). Until both are there the form says it didn’t send.

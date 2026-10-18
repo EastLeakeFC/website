@@ -1,6 +1,5 @@
 import copy from '../../src/content/copy.json';
 import links from '../../src/content/links.json';
-import { MAIL_PASSWORD, MAIL_USER } from './mail-env';
 import { deliverSmtp, openPurelymail, type MailLine } from './smtp';
 
 /** The club inbox. Never taken from the form. */
@@ -27,15 +26,31 @@ export interface EmailEnv {
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE = /^[0-9+().\-\s]{5,30}$/;
+const DEPLOYMENT_HOST =
+  /^(?:(?:[a-z0-9-]+\.)?eastleakefc\.pages\.dev|eastleakefc\.co\.uk|www\.eastleakefc\.co\.uk|localhost|127\.0\.0\.1)$/;
 
-/** The dashboard variables are visible to the build, not to the running function. The build copies them in. */
-export function senderFromEnv(
-  env: EmailEnv,
-  connect: () => Promise<MailLine> = openPurelymail,
-  embedded: { user: string; password: string } = { user: MAIL_USER, password: MAIL_PASSWORD },
-): EmailSender | undefined {
-  const user = (env.SMTP_USER?.trim() || embedded.user).trim();
-  const password = env.SMTP_PASSWORD || embedded.password;
+/** True when the request was made to one of our deployments, from that same deployment. */
+export function fromOurDeployment(request: Request): boolean {
+  let host: string;
+  try {
+    host = new URL(request.url).hostname;
+  } catch {
+    return false;
+  }
+  if (!DEPLOYMENT_HOST.test(host)) return false;
+  const origin = request.headers.get('origin');
+  if (!origin) return host === 'localhost' || host === '127.0.0.1';
+  try {
+    return new URL(origin).hostname === host;
+  } catch {
+    return false;
+  }
+}
+
+/** Logs in to the club's existing Purelymail mailbox and sends from there. */
+export function senderFromEnv(env: EmailEnv, connect: () => Promise<MailLine> = openPurelymail): EmailSender | undefined {
+  const user = env.SMTP_USER?.trim() ?? '';
+  const password = env.SMTP_PASSWORD ?? '';
   if (!EMAIL.test(user) || password === '') {
     console.log(JSON.stringify({ contact: 'unconfigured', user: EMAIL.test(user), password: password !== '' }));
     return undefined;
@@ -129,6 +144,7 @@ function json(body: unknown, status: number): Response {
 
 export async function handleContact(request: Request, sender: EmailSender | undefined): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'invalid' }, 405);
+  if (!fromOurDeployment(request)) return json({ error: 'invalid' }, 403);
   let body: unknown;
   try {
     body = await request.json();
