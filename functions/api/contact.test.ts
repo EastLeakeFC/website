@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CONTACT_FROM, CONTACT_TO, handleContact, senderFromEnv, type EmailSender, type OutboundEmail } from './contact';
+import { CONTACT_TO, handleContact, senderFromEnv, type EmailSender, type OutboundEmail } from './contact';
+import { deliverSmtp, type MailLine } from './smtp';
 
 function post(body: unknown): Request {
   return new Request('https://eastleakefc.co.uk/api/contact', {
@@ -34,7 +35,7 @@ describe('contact form', () => {
     expect(sent).toHaveLength(1);
     expect(sent[0]?.to).toBe(CONTACT_TO);
     expect(sent[0]?.to).toBe('info@eastleakefc.co.uk');
-    expect(sent[0]?.from).toEqual({ email: CONTACT_FROM, name: 'East Leake FC' });
+    expect(sent[0]?.from).toEqual({ email: CONTACT_TO, name: 'East Leake FC' });
     expect(sent[0]?.replyTo).toBe('sam@example.com');
     expect(sent[0]?.subject).toBe('Website: Bantams — Sam Taylor');
     expect(sent[0]?.text).toContain('Which pitch on Sunday?');
@@ -64,32 +65,60 @@ describe('contact form', () => {
 
   it('posts to the email API with the sender as reply-to, and stays quiet without both secrets', async () => {
     expect(senderFromEnv({})).toBeUndefined();
-    expect(senderFromEnv({ EMAIL_ACCOUNT_ID: 'acct' })).toBeUndefined();
-    let sentUrl = '';
-    let sentBody = '';
-    let sentAuth = '';
-    const fetchImpl = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
-      sentUrl = String(url);
-      sentAuth = new Headers(init?.headers).get('authorization') ?? '';
-      sentBody = String(init?.body ?? '');
-      return new Response(JSON.stringify({ success: true, result: { delivered: [] } }), { status: 200 });
+    expect(senderFromEnv({ SMTP_USER: 'info@eastleakefc.co.uk' })).toBeUndefined();
+    const written: string[] = [];
+    const replies = [
+      '220 ready',
+      '250 AUTH LOGIN',
+      '334 user',
+      '334 pass',
+      '235 ok',
+      '250 ok',
+      '250 ok',
+      '354 go',
+      '250 queued',
+    ];
+    const connect = async (): Promise<MailLine> => ({
+      write: async (chunk) => {
+        written.push(chunk);
+      },
+      read: async () => {
+        const next = replies.shift();
+        if (!next) throw new Error('empty');
+        return next;
+      },
+      close: async () => undefined,
     });
-    const sender = senderFromEnv({ EMAIL_ACCOUNT_ID: 'acct', EMAIL_TOKEN: 'secret-token' }, fetchImpl as unknown as typeof fetch);
+    const sender = senderFromEnv({ SMTP_USER: 'info@eastleakefc.co.uk', SMTP_PASSWORD: 'mailbox-secret' }, connect);
     await sender?.send({
       to: CONTACT_TO,
-      from: { email: CONTACT_FROM, name: 'East Leake FC' },
+      from: { email: CONTACT_TO, name: 'East Leake FC' },
       replyTo: 'sam@example.com',
       subject: 'Website: General — Sam',
       text: 'Hello',
     });
-    expect(sentUrl).toBe('https://api.cloudflare.com/client/v4/accounts/acct/email/sending/send');
-    expect(sentAuth).toBe('Bearer secret-token');
-    expect(JSON.parse(sentBody)).toEqual({
-      to: 'info@eastleakefc.co.uk',
-      from: 'website@eastleakefc.co.uk',
-      reply_to: 'sam@example.com',
-      subject: 'Website: General — Sam',
-      text: 'Hello',
-    });
+    const session = written.join('');
+    expect(session).toContain('MAIL FROM:<info@eastleakefc.co.uk>');
+    expect(session).toContain('RCPT TO:<info@eastleakefc.co.uk>');
+    expect(session).toContain('Reply-To: sam@example.com');
+    expect(session).not.toContain('mailbox-secret');
+    expect(session).toContain('\r\n.\r\n');
+  });
+
+  it('refuses a server that rejects the login', async () => {
+    const io: MailLine = {
+      write: async () => undefined,
+      read: async () => '535 no',
+      close: async () => undefined,
+    };
+    await expect(
+      deliverSmtp(io, { user: 'info@eastleakefc.co.uk', password: 'nope' }, {
+        to: CONTACT_TO,
+        name: 'East Leake FC',
+        replyTo: 'sam@example.com',
+        subject: 'Hi',
+        text: 'Hello',
+      }),
+    ).rejects.toThrow('smtp rejected');
   });
 });

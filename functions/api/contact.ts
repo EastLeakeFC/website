@@ -1,9 +1,9 @@
 import copy from '../../src/content/copy.json';
 import links from '../../src/content/links.json';
+import { deliverSmtp, openPurelymail, type MailLine } from './smtp';
 
 /** The club inbox. Never taken from the form. */
 export const CONTACT_TO = links.contactTo;
-export const CONTACT_FROM = links.contactFrom;
 
 const TOPICS = copy.contact.topics;
 
@@ -20,34 +20,32 @@ export interface EmailSender {
 }
 
 export interface EmailEnv {
-  EMAIL_ACCOUNT_ID?: string;
-  EMAIL_TOKEN?: string;
+  SMTP_USER?: string;
+  SMTP_PASSWORD?: string;
 }
 
-/** Pages has no Send email binding, so mail goes out through the Email Sending API. */
-export function senderFromEnv(env: EmailEnv, fetchImpl: typeof fetch = fetch): EmailSender | undefined {
-  const account = env.EMAIL_ACCOUNT_ID?.trim() ?? '';
-  const token = env.EMAIL_TOKEN?.trim() ?? '';
-  if (!account || !token) return undefined;
+const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE = /^[0-9+().\-\s]{5,30}$/;
+
+/** Logs in to the club's existing Purelymail mailbox and sends from there. */
+export function senderFromEnv(env: EmailEnv, connect: () => Promise<MailLine> = openPurelymail): EmailSender | undefined {
+  const user = env.SMTP_USER?.trim() ?? '';
+  const password = env.SMTP_PASSWORD ?? '';
+  if (!EMAIL.test(user) || password === '') return undefined;
   return {
     async send(message) {
-      const response = await fetchImpl(`https://api.cloudflare.com/client/v4/accounts/${account}/email/sending/send`, {
-        method: 'POST',
-        headers: {
-          authorization: `Bearer ${token}`,
-          'content-type': 'application/json',
-        },
-        body: JSON.stringify({
+      const io = await connect();
+      try {
+        await deliverSmtp(io, { user, password }, {
           to: message.to,
-          from: message.from.email,
-          reply_to: message.replyTo,
+          name: message.from.name,
+          replyTo: message.replyTo,
           subject: message.subject,
           text: message.text,
-        }),
-      });
-      const payload: unknown = await response.json().catch(() => null);
-      const failed = !response.ok || (typeof payload === 'object' && payload !== null && 'success' in payload && payload.success === false);
-      if (failed) throw new Error('send failed');
+        });
+      } finally {
+        await io.close();
+      }
     },
   };
 }
@@ -65,9 +63,6 @@ export interface ContactFields {
 export type ContactFailure = 'invalid' | 'unavailable';
 
 export type ContactResult = { ok: true } | { ok: false; status: number; error: ContactFailure };
-
-const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const PHONE = /^[0-9+().\-\s]{5,30}$/;
 
 function oneLine(value: unknown, max: number): string {
   if (typeof value !== 'string') return '';
@@ -105,7 +100,7 @@ export async function submitContact(fields: ContactFields, sender: EmailSender |
   try {
     await sender.send({
       to: CONTACT_TO,
-      from: { email: CONTACT_FROM, name: links.clubName },
+      from: { email: CONTACT_TO, name: links.clubName },
       replyTo: fields.email,
       subject: `Website: ${topic.label} — ${fields.name}`,
       text: lines.join('\n'),

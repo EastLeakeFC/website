@@ -168,15 +168,15 @@ without a Wrangler file: `functions/_middleware.ts` redirects the production
 `pages.dev` hostname, `functions/api/fixtures.ts` proxies the fixture feed,
 and `functions/api/contact.ts` emails the club. There is no D1 and no KV.
 
-The contact function sends through Cloudflare’s Email Sending API, not a
-Pages binding. That list has no Send email type. Add two variables on the
-Pages project (Settings → Variables and Secrets), for Production and Preview:
+The contact function sends through the club’s Purelymail mailbox
+(`smtp.purelymail.com`, port 465). Cloudflare Email Sending is a paid
+Workers plan, and Pages has no free send-email binding. Add two variables
+on the Pages project (Settings → Variables and Secrets), for Production
+and Preview:
 
-- `EMAIL_ACCOUNT_ID`, the account id from the dashboard overview
-- `EMAIL_TOKEN`, a secret API token with permission to send email
+- `SMTP_USER` = `info@eastleakefc.co.uk` (the full address, and that mailbox has to exist)
+- `SMTP_PASSWORD` as a **secret**. If the mailbox has two-factor auth, use an app password
 
-The domain has to be onboarded under Compute → Email Service → Email Sending
-first. Sender is `website@eastleakefc.co.uk`. Destination is
-`info@eastleakefc.co.uk`. The person’s own address is only the reply-to.
-Until both variables exist the form says it didn’t send. Do not add a plain
-variable named `EMAIL`.
+The message is sent to that same inbox. The person’s own address is only
+the reply-to. Until both variables exist the form says it didn’t send.
+Do not add `EMAIL`, `EMAIL_TOKEN`, or a resource binding.

@@ -88,7 +88,7 @@ Nothing below is guessed in the UI.
 | # | Decision | Where it lands | Blocked on |
 | --- | --- | --- | --- |
 | 1 | Replace the current payments link with Team Fee Pay | `feesUrl` in `src/content/links.json` | Whoever sets the club up on Team Fee Pay. Until then Pay fees opens `https://clubs.touchlinehq.co.uk/east-leake-fc/payments` |
-| 2 | A club-wide email, or “section emails only” | `/contact`, and a link from Find us, the club page, fees and each section | Done: messages go to `info@eastleakefc.co.uk`. Pages has no Send email binding, so the project needs two variables, `EMAIL_ACCOUNT_ID` and secret `EMAIL_TOKEN`, before a message actually leaves |
+| 2 | A club-wide email, or “section emails only” | `/contact`, and a link from Find us, the club page, fees and each section | Done: messages go to `info@eastleakefc.co.uk` through the club’s existing Purelymail mailbox. Pages needs `SMTP_USER` and secret `SMTP_PASSWORD`. No Workers Paid plan |
 | 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use East Leake Playing Fields, Costock Road |
 | 4 | Full-Time table URL per section | Team pages | Section leads. League names now come from the feed |
 | 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads. U6 is marked training-only, with no night |
