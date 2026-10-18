@@ -274,7 +274,8 @@ describe('public site', () => {
     fireEvent.change(screen.getByLabelText('Your email'), { target: { value: 'sam@example.com' } });
     fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Which pitch?' } });
     fireEvent.click(screen.getByRole('button', { name: 'Send' }));
-    expect(await screen.findByText('Sent. A reply will come to sam@example.com.')).toBeInTheDocument();
+    expect(await screen.findByRole('heading', { name: 'Message sent' })).toBeInTheDocument();
+    expect(screen.getByText('sam@example.com')).toBeInTheDocument();
     const posted = vi.mocked(fetch).mock.calls.find((call) => String(call[0]).includes('/api/contact'));
     expect(posted).toBeTruthy();
     const body = JSON.parse(String((posted?.[1] as RequestInit | undefined)?.body));

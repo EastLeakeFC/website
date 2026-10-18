@@ -37,9 +37,17 @@ export function ContactPage() {
 
   if (status === 'sent') {
     return (
-      <div className="wrap page prose">
-        <h1>{COPY.contact.title}</h1>
-        <p>{fill(COPY.contact.sent, { email: replyTo })}</p>
+      <div className="wrap page">
+        <p className="kicker">{COPY.contact.title}</p>
+        <h1>{COPY.contact.sentTitle}</h1>
+        <div className="sent-note">
+          <p>
+            {COPY.contact.sentBefore} <strong>{replyTo}</strong>.
+          </p>
+          <button type="button" onClick={() => setStatus('idle')}>
+            {COPY.contact.another}
+          </button>
+        </div>
       </div>
     );
   }
