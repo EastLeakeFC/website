@@ -6,7 +6,7 @@ import { SideDetails } from '../components/SideDetails';
 import { TrainingGroups } from '../components/TrainingGroups';
 import { useFixtures } from '../content/FixturesProvider';
 import { fixturesFor, groupSidesByAge, inLastDays, inNextDays, latestResults, sectionNextFixtures, sectionShowsAges, shortTeam, sidesFor, type SideSummary } from '../content/fixtures';
-import { COPY, isSectionId, sectionById, sidePath, trainingFor, type SectionId } from '../content/site';
+import { COPY, isSectionId, sectionById, sidePath, trainingFor, LINKS, type SectionId } from '../content/site';
 import { NotFoundPage } from './NotFoundPage';
 
 function playingDayLabel(days: readonly number[]): string {
@@ -102,6 +102,12 @@ function TeamView({ sectionId }: { sectionId: SectionId }) {
           <dt>{COPY.team.facebook}</dt>
           <dd>
             <ExternalLink href={section.facebook.href}>{section.facebook.label}</ExternalLink>
+          </dd>
+        </div>
+        <div>
+          <dt>{COPY.team.club}</dt>
+          <dd>
+            <Link to={LINKS.routes.contact}>{COPY.team.contact}</Link>
           </dd>
         </div>
       </dl>

@@ -1,5 +1,6 @@
+import { Link } from 'react-router-dom';
 import { ExternalLink } from '../components/ExternalLink';
-import { COPY, FEES_URL, SECTIONS } from '../content/site';
+import { COPY, FEES_URL, LINKS, SECTIONS } from '../content/site';
 
 export function JoinPage() {
   return (
@@ -16,6 +17,9 @@ export function JoinPage() {
         <p>{COPY.join.notConnected}</p>
       )}
       <h2>{COPY.join.reach}</h2>
+      <p>
+        {COPY.join.question} <Link to={LINKS.routes.contact}>{COPY.contact.link}</Link>
+      </p>
       {FEES_URL ? null : <p>{COPY.join.until}</p>}
       <div className="link-row">
         {SECTIONS.map((section) => (

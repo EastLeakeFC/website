@@ -50,6 +50,12 @@ export function publicPages(): readonly PageMeta[] {
       index: true,
     },
     {
+      path: links.routes.contact,
+      title: documentTitle(copy.contact.title),
+      description: copy.contact.lede,
+      index: true,
+    },
+    {
       path: links.routes.privacy,
       title: documentTitle(copy.privacy.title),
       description: copy.privacy.intro,

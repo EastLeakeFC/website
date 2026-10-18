@@ -67,7 +67,10 @@ an explicit reason, not a quiet addition.
   canonical URL. The share image is `public/images/og.png`. Unknown addresses
   return 404. `robots.txt` allows crawling and points at the sitemap. It does
   not disallow `pages.dev`; those hostnames stay `noindex`.
-- No club-wide contact form until there is a real inbox to send it to.
+- No club-wide contact form that stores messages. `/contact` emails
+  `info@eastleakefc.co.uk` and does not keep a copy. The sender’s own
+  address is the reply-to. Children’s names and medical details stay out
+  of it.
 - Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
@@ -85,7 +88,7 @@ Nothing below is guessed in the UI.
 | # | Decision | Where it lands | Blocked on |
 | --- | --- | --- | --- |
 | 1 | Replace the current payments link with Team Fee Pay | `feesUrl` in `src/content/links.json` | Whoever sets the club up on Team Fee Pay. Until then Pay fees opens `https://clubs.touchlinehq.co.uk/east-leake-fc/payments` |
-| 2 | A club-wide email, or “section emails only” | Visit page, and only then a contact path | Committee |
+| 2 | A club-wide email, or “section emails only” | `/contact`, and a link from Find us, the club page, fees and each section | Done: messages go to `info@eastleakefc.co.uk`. The Pages project still needs an Email binding named `EMAIL` before a message actually leaves |
 | 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use East Leake Playing Fields, Costock Road |
 | 4 | Full-Time table URL per section | Team pages | Section leads. League names now come from the feed |
 | 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads. U6 is marked training-only, with no night |
@@ -107,7 +110,7 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 - [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `documents`. The Bantams matchday sheet is already linked.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.
 - [x] Drop a Ladies crest in `public/images/` and point the Ladies section at it, or record that the wordmark stays.
-- [ ] Read the privacy page once before this is the live site. It matches a site that stores nothing; it will be wrong if a form is added later.
+- [ ] Read the privacy page once before this is the live site. It now says the contact form emails `info@` and keeps nothing.
 - [ ] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop. The menu is portalled onto the page so it sits above the content.
 - [ ] Leave clubsPlatform in place until Team Fee Pay is actually collecting, then stop sending anyone there to pay.
 

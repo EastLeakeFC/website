@@ -5,6 +5,9 @@
   "publicOrigin": "https://public.eastleakefc.co.uk",
   "feedUrl": "https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json",
   "fixturesApi": "/api/fixtures",
+  "contactApi": "/api/contact",
+  "contactTo": "info@eastleakefc.co.uk",
+  "contactFrom": "website@eastleakefc.co.uk",
   "feesUrl": "https://clubs.touchlinehq.co.uk/east-leake-fc/payments",
   "shopUrl": "https://www.clubwebshop.com/a-z/clubs/eastleakebantamsfc/",
   "whatsappUrl": "https://whatsapp.com/channel/0029VbDEuoK7oQhX7849fF3b",
@@ -23,12 +26,14 @@
     "visit": "/visit",
     "club": "/club",
     "join": "/join",
+    "contact": "/contact",
     "privacy": "/privacy"
   },
   "nav": [
     { "to": "/", "label": "Home", "end": true },
     { "to": "/visit", "label": "Find us", "end": false },
-    { "to": "/club", "label": "Club", "end": false }
+    { "to": "/club", "label": "Club", "end": false },
+    { "to": "/contact", "label": "Contact", "end": false }
   ],
   "ground": {
     "name": "East Leake Playing Fields",

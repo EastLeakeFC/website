@@ -1,6 +1,7 @@
 import { ExternalLink } from '../components/ExternalLink';
 import { ShareButton } from '../components/ShareButton';
-import { COPY, DOCUMENTS, fill, GROUND } from '../content/site';
+import { COPY, DOCUMENTS, fill, GROUND, LINKS } from '../content/site';
+import { Link } from 'react-router-dom';
 
 const MATCHDAY = DOCUMENTS.find((doc) => doc.image);
 
@@ -21,6 +22,9 @@ export function VisitPage() {
         </address>
         <p>
           <ExternalLink href={GROUND.mapsHref}>{COPY.visit.maps}</ExternalLink>
+        </p>
+        <p>
+          {COPY.visit.contact} <Link to={LINKS.routes.contact}>{COPY.contact.link}</Link>
         </p>
       </div>
       {MATCHDAY ? (

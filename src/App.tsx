@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { FixturesProvider } from './content/FixturesProvider';
 import { ClubPage } from './pages/ClubPage';
+import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { JoinPage } from './pages/JoinPage';
 import { NotFoundPage } from './pages/NotFoundPage';
@@ -23,6 +24,7 @@ export function App() {
           <Route path={LINKS.routes.visit} element={<VisitPage />} />
           <Route path={LINKS.routes.club} element={<ClubPage />} />
           <Route path={LINKS.routes.join} element={<JoinPage />} />
+          <Route path={LINKS.routes.contact} element={<ContactPage />} />
           <Route path={LINKS.routes.privacy} element={<PrivacyPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>

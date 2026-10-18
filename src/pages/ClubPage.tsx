@@ -86,6 +86,9 @@ export function ClubPage() {
           <Link to={LINKS.routes.visit}>{COPY.club.findUs}</Link>
         </li>
         <li>
+          <Link to={LINKS.routes.contact}>{COPY.club.contact}</Link>
+        </li>
+        <li>
           <ShopLink>{COPY.club.shop}</ShopLink>
         </li>
         <li>

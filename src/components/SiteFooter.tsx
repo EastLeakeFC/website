@@ -10,6 +10,8 @@ export function SiteFooter() {
         <span>
           <Link to={LINKS.routes.club}>{COPY.chrome.footerClub}</Link>
           {' · '}
+          <Link to={LINKS.routes.contact}>{COPY.chrome.footerContact}</Link>
+          {' · '}
           <Link to={LINKS.routes.privacy}>{COPY.chrome.footerPrivacy}</Link>
           {' · '}
           <ShopLink />

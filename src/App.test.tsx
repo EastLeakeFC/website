@@ -257,6 +257,34 @@ describe('public site', () => {
     }
   });
 
+  it('sends a contact message with the sender’s email for the reply', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async (input: RequestInfo | URL) => {
+        if (String(input).includes('/api/contact')) {
+          return new Response(JSON.stringify({ ok: true }), { status: 200 });
+        }
+        return new Response(JSON.stringify(FEED), { status: 200, headers: { 'content-type': 'application/json' } });
+      }),
+    );
+    renderAt('/contact');
+    expect(await screen.findByRole('heading', { name: 'Contact' })).toBeInTheDocument();
+    expect(screen.getByText(/info@eastleakefc.co.uk/)).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText('Your name'), { target: { value: 'Sam Taylor' } });
+    fireEvent.change(screen.getByLabelText('Your email'), { target: { value: 'sam@example.com' } });
+    fireEvent.change(screen.getByLabelText('Message'), { target: { value: 'Which pitch?' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Send' }));
+    expect(await screen.findByText('Sent. A reply will come to sam@example.com.')).toBeInTheDocument();
+    const posted = vi.mocked(fetch).mock.calls.find((call) => String(call[0]).includes('/api/contact'));
+    expect(posted).toBeTruthy();
+    const body = JSON.parse(String((posted?.[1] as RequestInit | undefined)?.body));
+    expect(body.email).toBe('sam@example.com');
+    expect(body.name).toBe('Sam Taylor');
+    expect(body.about).toBe('general');
+    expect(body.message).toBe('Which pitch?');
+    expect(body.to).toBeUndefined();
+  });
+
   it('cycles the section themes and leaves the theme alone when you move', async () => {
     renderAt('/');
     fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Ladies.' }));
@@ -440,6 +468,7 @@ describe('public site', () => {
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('SECRET GROUND')).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'All Bantams matchdays' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Contact the club' })).toHaveAttribute('href', '/contact');
   });
 
   it('shows the matchday sheet on Find us, not on the club page', async () => {
@@ -449,6 +478,7 @@ describe('public site', () => {
       'href',
       'https://public.eastleakefc.co.uk/matchdays.jpeg',
     );
+    expect(screen.getByRole('link', { name: 'Contact the club' })).toHaveAttribute('href', '/contact');
     expect(screen.getByRole('button', { name: 'Share matchday info' })).toBeInTheDocument();
     visit.unmount();
 
@@ -465,6 +495,7 @@ describe('public site', () => {
       }
     }
     expect(screen.queryByText('Example Officer')).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Contact the club' })).toHaveAttribute('href', '/contact');
     expect(document.body.textContent).not.toMatch(/07\d{3}\s?\d{6}/);
   });
 
