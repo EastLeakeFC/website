@@ -157,9 +157,6 @@
     "body": "No page at that address.",
     "back": "Back home",
     "code": "404",
-    "notes": "Match notes",
-    "previous": "Previous note",
-    "next": "Next note",
     "calls": [
       { "mark": "ball", "stat": "Striker not found", "line": "Nobody in the box." },
       { "mark": "pass", "stat": "Wrong pass", "line": "That link didn’t connect." },
@@ -174,9 +171,6 @@
     "back": "Back home",
     "retry": "Try again",
     "code": "Error",
-    "notes": "Match notes",
-    "previous": "Previous note",
-    "next": "Next note",
     "calls": [
       { "mark": "x", "stat": "Goal denied", "line": "That one was ruled out." },
       { "mark": "whistle", "stat": "VAR check", "line": "The decision didn’t stand." },

@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import {
   IconAlertTriangle,
   IconArrowForward,
-  IconArrowLeft,
-  IconArrowRight,
   IconBallFootball,
   IconCircleX,
   IconFlag,
@@ -15,9 +13,6 @@ import {
 import { Crest } from '../components/Crest';
 import { COPY, LINKS, SECTIONS } from '../content/site';
 import { isThemeId, type ThemeId } from '../content/themes';
-
-/** How long one match note stays up. The bar under the note uses the same time. */
-export const MISS_CALL_MS = 5600;
 
 const MARKS = {
   ball: IconBallFootball,
@@ -34,6 +29,13 @@ type Mark = keyof typeof MARKS;
 
 function isMark(value: string): value is Mark {
   return value in MARKS;
+}
+
+/** One call from the list. `random` returns `[0, 1)`, the same range as `Math.random`. */
+export function pickCall<T>(calls: readonly T[], random: () => number = Math.random): T | undefined {
+  if (calls.length === 0) return undefined;
+  const index = Math.min(calls.length - 1, Math.floor(random() * calls.length));
+  return calls[index];
 }
 
 function useThemeId(): ThemeId {
@@ -57,33 +59,15 @@ function useThemeId(): ThemeId {
   return theme;
 }
 
-/**
- * A missing address, or a page that stopped. One match note at a time — the
- * rest wait their turn, so the page doesn’t stack every pun at once.
- */
+/** A missing address, or a page that stopped. One match pun, chosen for this visit. */
 export function MissPage({ kind, onRetry }: { kind: 'missing' | 'fault'; onRetry?: () => void }) {
   const copy = kind === 'fault' ? COPY.fault : COPY.notFound;
-  const calls = copy.calls;
   const theme = useThemeId();
   const section = SECTIONS.find((item) => item.id === theme);
-  const [index, setIndex] = useState(0);
-  const [still] = useState(() => window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-  const call = calls[index] ?? calls[0];
+  const [call] = useState(() => pickCall(copy.calls));
   const Mark = call && isMark(call.mark) ? MARKS[call.mark] : null;
 
-  useEffect(() => {
-    if (still || calls.length < 2) return;
-    const id = window.setInterval(() => {
-      setIndex((value) => (value + 1) % calls.length);
-    }, MISS_CALL_MS);
-    return () => window.clearInterval(id);
-  }, [still, calls.length, index]);
-
   if (!call) return null;
-
-  function choose(next: number) {
-    setIndex((next + calls.length) % calls.length);
-  }
 
   return (
     <div className="wrap page miss">
@@ -99,14 +83,11 @@ export function MissPage({ kind, onRetry }: { kind: 'missing' | 'fault'; onRetry
         )}
       </div>
 
-      <div className={still ? 'miss-card is-still' : 'miss-card'}>
+      <div className="miss-card">
         <p className="miss-kicker">
           <span className="miss-code">{copy.code}</span>
-          <span>
-            {index + 1} / {calls.length}
-          </span>
         </p>
-        <div className="miss-stat-row" aria-live="polite">
+        <div className="miss-stat-row">
           {Mark ? (
             <span className="miss-badge" aria-hidden="true">
               <Mark size={26} stroke={1.75} />
@@ -116,33 +97,6 @@ export function MissPage({ kind, onRetry }: { kind: 'missing' | 'fault'; onRetry
             <p className="miss-stat">{call.stat}</p>
             <p className="miss-line">{call.line}</p>
           </div>
-        </div>
-        <div className="miss-meter" aria-hidden="true">
-          <span key={index} style={{ animationDuration: `${MISS_CALL_MS}ms` }} />
-        </div>
-        <div className="miss-nav">
-          <button type="button" className="miss-step" onClick={() => choose(index - 1)}>
-            <IconArrowLeft size={18} aria-hidden="true" />
-            <span className="visually-hidden">{copy.previous}</span>
-          </button>
-          <div className="miss-dots" role="group" aria-label={copy.notes}>
-            {calls.map((item, itemIndex) => (
-              <button
-                key={item.stat}
-                type="button"
-                className="miss-dot"
-                aria-current={itemIndex === index ? 'true' : undefined}
-                aria-label={item.stat}
-                onClick={() => choose(itemIndex)}
-              >
-                <i />
-              </button>
-            ))}
-          </div>
-          <button type="button" className="miss-step" onClick={() => choose(index + 1)}>
-            <IconArrowRight size={18} aria-hidden="true" />
-            <span className="visually-hidden">{copy.next}</span>
-          </button>
         </div>
       </div>
 

@@ -1296,11 +1296,6 @@ address {
   .door {
     transition: none;
   }
-
-  .miss-meter > span {
-    animation: none;
-    transform: scaleX(1);
-  }
 }
 
 .miss-head {
@@ -1326,7 +1321,7 @@ address {
 .miss-card {
   margin-top: 28px;
   max-width: 40rem;
-  padding: 18px 18px 8px;
+  padding: 20px 20px 22px;
   background: var(--bg-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1378,79 +1373,6 @@ address {
 .miss-line {
   margin: 6px 0 0;
   color: var(--muted);
-}
-
-.miss-meter {
-  margin-top: 18px;
-  height: 4px;
-  overflow: hidden;
-  border-radius: 999px;
-  background: var(--line);
-}
-
-.miss-meter > span {
-  display: block;
-  height: 100%;
-  width: 100%;
-  background: var(--accent);
-  transform: scaleX(0);
-  transform-origin: left center;
-  animation-name: miss-fill;
-  animation-timing-function: linear;
-  animation-fill-mode: forwards;
-}
-
-.miss-card.is-still .miss-meter > span {
-  animation: none;
-  transform: scaleX(1);
-}
-
-@keyframes miss-fill {
-  to {
-    transform: scaleX(1);
-  }
-}
-
-.miss-nav {
-  display: flex;
-  align-items: center;
-  gap: 4px;
-  margin-top: 4px;
-}
-
-.miss-dots {
-  display: flex;
-  flex: 1;
-  justify-content: center;
-}
-
-.miss-step,
-.miss-dot {
-  display: grid;
-  place-items: center;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  color: var(--muted);
-}
-
-.miss-step:hover,
-.miss-dot:hover {
-  background: var(--bg);
-  color: var(--ink);
-}
-
-.miss-dot i {
-  display: block;
-  width: 8px;
-  height: 8px;
-  border-radius: 999px;
-  background: var(--faint);
-}
-
-.miss-dot[aria-current='true'] i {
-  width: 22px;
-  background: var(--accent);
 }
 
 .miss-actions {

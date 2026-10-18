@@ -1,9 +1,10 @@
 import { useState } from 'react';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, fireEvent, render, screen } from '@testing-library/react';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { fireEvent, render, screen } from '@testing-library/react';
 import { MemoryRouter } from 'react-router-dom';
 import { PageBoundary } from '../components/PageBoundary';
-import { MISS_CALL_MS, MissPage } from './MissPage';
+import { COPY } from '../content/site';
+import { MissPage, pickCall } from './MissPage';
 
 function renderMiss() {
   return render(
@@ -13,73 +14,48 @@ function renderMiss() {
   );
 }
 
+describe('pickCall', () => {
+  it('stays inside the list, including when random is 1', () => {
+    const calls = COPY.notFound.calls;
+    expect(pickCall(calls, () => 0)?.stat).toBe('Striker not found');
+    expect(pickCall(calls, () => 0.999)?.stat).toBe('Shot wide');
+    expect(pickCall(calls, () => 1)?.stat).toBe('Shot wide');
+    expect(pickCall([], () => 0)).toBeUndefined();
+  });
+});
+
 describe('miss page', () => {
-  beforeEach(() => {
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
-  });
-
   afterEach(() => {
-    vi.useRealTimers();
+    vi.restoreAllMocks();
   });
 
-  it('shows one match note at a time', () => {
+  it('shows the one pun it drew, and none of the others', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0.99);
     renderMiss();
     expect(screen.getByRole('heading', { name: 'Pitch not found' })).toBeInTheDocument();
-    expect(screen.getByText('Striker not found')).toBeInTheDocument();
-    expect(screen.getByText('Nobody in the box.')).toBeInTheDocument();
+    expect(screen.getByText('Shot wide')).toBeInTheDocument();
+    expect(screen.getByText('None of them on target.')).toBeInTheDocument();
+    expect(screen.queryByText('Striker not found')).not.toBeInTheDocument();
     expect(screen.queryByText('Wrong pass')).not.toBeInTheDocument();
     expect(screen.queryByText('Offside')).not.toBeInTheDocument();
-    expect(screen.queryByText('Clean sheet not found')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Next note' })).not.toBeInTheDocument();
   });
 
-  it('moves to the next note, and wraps after the last', () => {
+  it('can draw the first pun', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     renderMiss();
-    act(() => {
-      vi.advanceTimersByTime(MISS_CALL_MS);
-    });
-    expect(screen.getByText('Wrong pass')).toBeInTheDocument();
-    expect(screen.queryByText('Striker not found')).not.toBeInTheDocument();
-    act(() => {
-      vi.advanceTimersByTime(MISS_CALL_MS * 4);
-    });
     expect(screen.getByText('Striker not found')).toBeInTheDocument();
-  });
-
-  it('lets you pick a note without showing the others', () => {
-    renderMiss();
-    fireEvent.click(screen.getByRole('button', { name: 'Offside' }));
-    expect(screen.getByText('You’ve gone too far.')).toBeInTheDocument();
-    expect(screen.queryByText('Striker not found')).not.toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Next note' }));
-    expect(screen.getByText('Clean sheet not found')).toBeInTheDocument();
-  });
-
-  it('stays on the first note when motion is reduced', () => {
-    vi.useRealTimers();
-    const original = window.matchMedia;
-    window.matchMedia = (query: string) => ({
-      matches: query.includes('reduce'),
-      media: query,
-      onchange: null,
-      addListener: () => {},
-      removeListener: () => {},
-      addEventListener: () => {},
-      removeEventListener: () => {},
-      dispatchEvent: () => false,
-    });
-    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
-    renderMiss();
-    act(() => {
-      vi.advanceTimersByTime(MISS_CALL_MS * 3);
-    });
-    expect(screen.getByText('Striker not found')).toBeInTheDocument();
-    expect(screen.queryByText('Wrong pass')).not.toBeInTheDocument();
-    window.matchMedia = original;
+    expect(screen.getByText('Nobody in the box.')).toBeInTheDocument();
   });
 });
 
 describe('page boundary', () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
   it('shows the abandoned match when a page throws, and retries', () => {
+    vi.spyOn(Math, 'random').mockReturnValue(0);
     const spy = vi.spyOn(console, 'error').mockImplementation(() => {});
     let armed = true;
     function Bomb() {

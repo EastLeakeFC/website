@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { App } from './App';
 import { fixturesFromFeed } from './content/fixtures';
 import { FEED_CACHE_KEY } from './content/FixturesProvider';
-import { COMMITTEE, FEES_URL, LINKS, memberEmails, SECTIONS } from './content/site';
+import { COMMITTEE, COPY, FEES_URL, LINKS, memberEmails, SECTIONS } from './content/site';
 import type { ClubFeed } from './content/fixtures';
 
 const FEED: ClubFeed = {
@@ -529,8 +529,9 @@ describe('public site', () => {
       const { unmount } = renderAt(path);
       expect(await screen.findByRole('heading', { name: 'Pitch not found' })).toBeInTheDocument();
       expect(document.title).toBe('Pitch not found — East Leake FC');
-      expect(screen.getByText('Striker not found')).toBeInTheDocument();
-      expect(screen.queryByText('Wrong pass')).not.toBeInTheDocument();
+      const shown = COPY.notFound.calls.filter((call) => screen.queryByText(call.stat));
+      expect(shown).toHaveLength(1);
+      expect(screen.getByText(shown[0]?.line ?? '')).toBeInTheDocument();
       unmount();
     }
   });
