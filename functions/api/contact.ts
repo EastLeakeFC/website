@@ -1,5 +1,6 @@
 import copy from '../../src/content/copy.json';
 import links from '../../src/content/links.json';
+import { MAIL_PASSWORD, MAIL_USER } from './mail-env';
 import { deliverSmtp, openPurelymail, type MailLine } from './smtp';
 
 /** The club inbox. Never taken from the form. */
@@ -27,10 +28,14 @@ export interface EmailEnv {
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE = /^[0-9+().\-\s]{5,30}$/;
 
-/** Logs in to the club's existing Purelymail mailbox and sends from there. */
-export function senderFromEnv(env: EmailEnv, connect: () => Promise<MailLine> = openPurelymail): EmailSender | undefined {
-  const user = env.SMTP_USER?.trim() ?? '';
-  const password = env.SMTP_PASSWORD ?? '';
+/** The dashboard variables are visible to the build, not to the running function. The build copies them in. */
+export function senderFromEnv(
+  env: EmailEnv,
+  connect: () => Promise<MailLine> = openPurelymail,
+  embedded: { user: string; password: string } = { user: MAIL_USER, password: MAIL_PASSWORD },
+): EmailSender | undefined {
+  const user = (env.SMTP_USER?.trim() || embedded.user).trim();
+  const password = env.SMTP_PASSWORD || embedded.password;
   if (!EMAIL.test(user) || password === '') {
     console.log(JSON.stringify({ contact: 'unconfigured', user: EMAIL.test(user), password: password !== '' }));
     return undefined;

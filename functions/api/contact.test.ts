@@ -66,6 +66,7 @@ describe('contact form', () => {
   it('posts to the email API with the sender as reply-to, and stays quiet without both secrets', async () => {
     expect(senderFromEnv({})).toBeUndefined();
     expect(senderFromEnv({ SMTP_USER: 'info@eastleakefc.co.uk' })).toBeUndefined();
+    expect(senderFromEnv({}, undefined, { user: 'info@eastleakefc.co.uk', password: 'from-the-build' })).toBeDefined();
     const written: string[] = [];
     const replies = [
       '220 ready',

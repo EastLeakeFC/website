@@ -171,12 +171,15 @@ and `functions/api/contact.ts` emails the club. There is no D1 and no KV.
 The contact function sends through the club’s Purelymail mailbox
 (`smtp.purelymail.com`, port 465). Cloudflare Email Sending is a paid
 Workers plan, and Pages has no free send-email binding. Add two variables
-on the Pages project (Settings → Variables and Secrets), for Production
-and Preview:
+on the Pages project (Settings → Variables and secrets). This dashboard
+does not pass them into the function, so the build copies them in.
+`SMTP_PASSWORD` has to be type **Text**, not Secret, or the build cannot
+read it.
 
 - `SMTP_USER` = `info@eastleakefc.co.uk` (the full address, and that mailbox has to exist)
-- `SMTP_PASSWORD` as a **secret**. If the mailbox has two-factor auth, use an app password
+- `SMTP_PASSWORD` as **Text**. If the mailbox has two-factor auth, use an app password
 
 The message is sent to that same inbox. The person’s own address is only
 the reply-to. Until both variables exist the form says it didn’t send.
-Do not add `EMAIL`, `EMAIL_TOKEN`, or a resource binding.
+Do not add `EMAIL`, `EMAIL_TOKEN`, or a resource binding. Do not commit
+`functions/api/mail-env.ts` if a local build has filled it in.
