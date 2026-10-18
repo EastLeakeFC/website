@@ -49,7 +49,7 @@ describe('page meta', () => {
 
   it('marks an unknown address noindex', () => {
     const html = rewriteMeta(HEAD, NOT_FOUND, '/no-such-page');
-    expect(html).toContain('<title>Page not found — East Leake FC</title>');
+    expect(html).toContain('<title>Pitch not found — East Leake FC</title>');
     expect(html).toContain('name="robots" content="noindex"');
     expect(html).toContain('href="https://eastleakefc.co.uk/no-such-page"');
   });

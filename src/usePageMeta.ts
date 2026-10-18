@@ -1,6 +1,6 @@
 import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
-import { canonicalUrl, isSidePath, metaForPath, NOT_FOUND, ogImageUrl, type PageMeta } from './content/meta';
+import { canonicalUrl, FAULT, isSidePath, metaForPath, NOT_FOUND, ogImageUrl, type PageMeta } from './content/meta';
 
 function setMeta(attr: 'name' | 'property', key: string, content: string) {
   let tag = document.head.querySelector<HTMLMetaElement>(`meta[${attr}="${key}"]`);
@@ -46,9 +46,9 @@ export function useDocumentMeta(page: PageMeta | null, pathname: string) {
   }, [page, pathname]);
 }
 
-export function usePageMeta() {
+export function usePageMeta(fault = false) {
   const { pathname } = useLocation();
   const known = metaForPath(pathname);
-  const page = known ?? (isSidePath(pathname) ? null : NOT_FOUND);
+  const page = fault ? { ...FAULT, path: pathname } : (known ?? (isSidePath(pathname) ? null : NOT_FOUND));
   useDocumentMeta(page, pathname);
 }

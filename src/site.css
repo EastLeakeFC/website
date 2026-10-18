@@ -1296,4 +1296,198 @@ address {
   .door {
     transition: none;
   }
+
+  .miss-meter > span {
+    animation: none;
+    transform: scaleX(1);
+  }
+}
+
+.miss-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.miss-head h1 {
+  margin: 0;
+}
+
+.miss .crest-bantams,
+.miss .crest-ladies {
+  height: clamp(88px, 18vw, 140px);
+}
+
+.miss .crest-robins {
+  height: clamp(72px, 15vw, 112px);
+}
+
+.miss-card {
+  margin-top: 28px;
+  max-width: 40rem;
+  padding: 18px 18px 8px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.miss-kicker {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0;
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.miss-code {
+  color: var(--accent);
+}
+
+.miss-stat-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 14px;
+}
+
+.miss-badge {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border: 2px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+}
+
+.miss-stat {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(26px, 4vw, 34px);
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.miss-line {
+  margin: 6px 0 0;
+  color: var(--muted);
+}
+
+.miss-meter {
+  margin-top: 18px;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--line);
+}
+
+.miss-meter > span {
+  display: block;
+  height: 100%;
+  width: 100%;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left center;
+  animation-name: miss-fill;
+  animation-timing-function: linear;
+  animation-fill-mode: forwards;
+}
+
+.miss-card.is-still .miss-meter > span {
+  animation: none;
+  transform: scaleX(1);
+}
+
+@keyframes miss-fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.miss-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+
+.miss-dots {
+  display: flex;
+  flex: 1;
+  justify-content: center;
+}
+
+.miss-step,
+.miss-dot {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  color: var(--muted);
+}
+
+.miss-step:hover,
+.miss-dot:hover {
+  background: var(--bg);
+  color: var(--ink);
+}
+
+.miss-dot i {
+  display: block;
+  width: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: var(--faint);
+}
+
+.miss-dot[aria-current='true'] i {
+  width: 22px;
+  background: var(--accent);
+}
+
+.miss-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 22px;
+}
+
+.miss-home {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  text-decoration: none;
+}
+
+button.miss-home {
+  border: 0;
+}
+
+.miss-text {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .miss-head {
+    align-items: flex-start;
+  }
 }

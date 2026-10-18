@@ -71,6 +71,13 @@ export const NOT_FOUND: PageMeta = {
   index: false,
 };
 
+export const FAULT: PageMeta = {
+  path: '',
+  title: documentTitle(copy.fault.title),
+  description: copy.fault.body,
+  index: false,
+};
+
 export function normalisePath(pathname: string): string {
   if (pathname === '') return '/';
   const withSlash = pathname.startsWith('/') ? pathname : `/${pathname}`;

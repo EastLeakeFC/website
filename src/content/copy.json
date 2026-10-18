@@ -153,8 +153,35 @@
     ]
   },
   "notFound": {
-    "title": "Page not found",
+    "title": "Pitch not found",
     "body": "No page at that address.",
-    "back": "Home"
+    "back": "Back home",
+    "code": "404",
+    "notes": "Match notes",
+    "previous": "Previous note",
+    "next": "Next note",
+    "calls": [
+      { "mark": "ball", "stat": "Striker not found", "line": "Nobody in the box." },
+      { "mark": "pass", "stat": "Wrong pass", "line": "That link didn’t connect." },
+      { "mark": "flag", "stat": "Offside", "line": "You’ve gone too far." },
+      { "mark": "shield", "stat": "Clean sheet not found", "line": "No defence for that address." },
+      { "mark": "wide", "stat": "Shot wide", "line": "None of them on target." }
+    ]
+  },
+  "fault": {
+    "title": "Match abandoned",
+    "body": "Something stopped this page.",
+    "back": "Back home",
+    "retry": "Try again",
+    "code": "Error",
+    "notes": "Match notes",
+    "previous": "Previous note",
+    "next": "Next note",
+    "calls": [
+      { "mark": "x", "stat": "Goal denied", "line": "That one was ruled out." },
+      { "mark": "whistle", "stat": "VAR check", "line": "The decision didn’t stand." },
+      { "mark": "flag", "stat": "Pulled up", "line": "The page didn’t finish." },
+      { "mark": "card", "stat": "Red card", "line": "Play stopped. Kick off again." }
+    ]
   }
 }
