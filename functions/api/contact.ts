@@ -31,7 +31,10 @@ const PHONE = /^[0-9+().\-\s]{5,30}$/;
 export function senderFromEnv(env: EmailEnv, connect: () => Promise<MailLine> = openPurelymail): EmailSender | undefined {
   const user = env.SMTP_USER?.trim() ?? '';
   const password = env.SMTP_PASSWORD ?? '';
-  if (!EMAIL.test(user) || password === '') return undefined;
+  if (!EMAIL.test(user) || password === '') {
+    console.log(JSON.stringify({ contact: 'unconfigured', user: EMAIL.test(user), password: password !== '' }));
+    return undefined;
+  }
   return {
     async send(message) {
       const io = await connect();
@@ -106,6 +109,7 @@ export async function submitContact(fields: ContactFields, sender: EmailSender |
       text: lines.join('\n'),
     });
   } catch {
+    console.log(JSON.stringify({ contact: 'smtp failed' }));
     return { ok: false, status: 502, error: 'unavailable' };
   }
   return { ok: true };
