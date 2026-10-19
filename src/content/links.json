@@ -4,6 +4,7 @@
   "canonicalOrigin": "https://eastleakefc.co.uk",
   "publicOrigin": "https://public.eastleakefc.co.uk",
   "feedUrl": "https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json",
+  "calendarBase": "https://fixtures.touchlinehq.co.uk/calendars",
   "fixturesApi": "/api/fixtures",
   "contactApi": "/api/contact",
   "contactTo": "info@eastleakefc.co.uk",

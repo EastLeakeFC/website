@@ -19,6 +19,7 @@ const FEED: ClubFeed = {
       venue: 'EAST LEAKE PLAYING FIELDS',
       division: 'U12 Saturday',
       league: 'YEL East Midlands Sunday 26/27',
+      league_slug: 'yel-east-midlands-sunday-26-27',
       table_url: 'https://fulltime.thefa.com/table.html?selectedFixtureGroupKey=1_957545864',
     },
     {
@@ -402,6 +403,14 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: /^Full-Time/ })).toHaveAttribute(
       'href',
       'https://fulltime.thefa.com/displayTeam.html?id=418',
+    );
+    expect(screen.getByRole('link', { name: /^Download \.ics/ })).toHaveAttribute(
+      'href',
+      'https://fixtures.touchlinehq.co.uk/calendars/yel-east-midlands-sunday-26-27/east-leake-bantams-white-u12.ics',
+    );
+    expect(screen.getByRole('link', { name: /^Add to Google Calendar/ })).toHaveAttribute(
+      'href',
+      `https://calendar.google.com/calendar/r?cid=${encodeURIComponent('webcal://fixtures.touchlinehq.co.uk/calendars/yel-east-midlands-sunday-26-27/east-leake-bantams-white-u12.ics')}`,
     );
     expect(screen.getByText('Keyworth United')).toBeInTheDocument();
     const writeText = vi.fn().mockResolvedValue(undefined);

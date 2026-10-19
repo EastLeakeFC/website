@@ -474,4 +474,44 @@ describe('feed mapping', () => {
     );
     expect(rows.find((fixture) => fixture.id === 'hidden')?.fixtureUrl).toBe('');
   });
+
+  it('links a published side to its Touchline calendar, and not a hidden age', () => {
+    const sides = sidesFor(
+      fixturesFromFeed({
+        fixtures: [
+          {
+            id: 'green',
+            date: '2026-10-18',
+            time: '10:00',
+            team: 'East Leake Bantams Green^ U12',
+            home_away: 'home',
+            opponent: 'Eastwood',
+            league: 'YEL East Midlands Sunday 26/27',
+            league_slug: 'yel-east-midlands-sunday-26-27',
+            team_slug: 'east-leake-bantams-green-u12',
+          },
+        ],
+        results: [
+          {
+            id: 'u8',
+            date: '2026-10-11',
+            time: '10:00',
+            team: 'East Leake Bantams Black U8',
+            home_away: 'home',
+            league_slug: 'yel-east-midlands-saturday-26-27',
+            team_slug: 'east-leake-bantams-black-u8',
+            publication_restricted: true,
+          },
+        ],
+      }),
+      NOW,
+    );
+    const ics =
+      'https://fixtures.touchlinehq.co.uk/calendars/yel-east-midlands-sunday-26-27/east-leake-bantams-green-u12.ics';
+    expect(sides.find((side) => side.slug === 'east-leake-bantams-green-u12')?.calendar).toEqual({
+      ics,
+      google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(ics.replace(/^https:/, 'webcal:'))}`,
+    });
+    expect(sides.find((side) => side.team.includes('U8'))?.calendar).toBeUndefined();
+  });
 });

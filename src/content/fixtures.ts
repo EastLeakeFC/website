@@ -26,6 +26,7 @@ export interface Fixture {
   venue: string;
   competition: string;
   leagueName: string;
+  leagueSlug: string;
   tableUrl: string;
   fulltimeUrl: string;
   /** Full-Time match page, when the feed includes `fixture_url`. */
@@ -47,6 +48,7 @@ export interface FeedRow {
   venue?: string;
   division?: string;
   league?: string;
+  league_slug?: string;
   table_url?: string;
   team_slug?: string;
   fixture_url?: string;
@@ -135,6 +137,7 @@ function mapRow(row: FeedRow, kind: FixtureKind, team?: FeedTeam): Fixture {
     venue: restricted ? '' : (row.venue ?? ''),
     competition: restricted ? '' : row.division || row.league || '',
     leagueName: restricted ? '' : (row.league ?? ''),
+    leagueSlug: restricted ? '' : (row.league_slug ?? ''),
     tableUrl: restricted ? '' : (row.table_url ?? ''),
     fulltimeUrl: team?.fulltime_url ?? '',
     fixtureUrl: restricted ? '' : (row.fixture_url ?? ''),
@@ -352,6 +355,8 @@ export interface SideSummary {
   fulltimeUrl: string;
   league: string;
   tableUrl: string;
+  /** Touchline calendar for this side. Absent when the feed has no league slug, or the age is not published. */
+  calendar?: { ics: string; google: string };
   /** U7 to U11. The name is public. The matches are not. */
   fixturesHidden: boolean;
   trainingOnly: boolean;
@@ -419,13 +424,21 @@ export function sectionShowsAges(ages: readonly string[], sideCount: number): bo
   return true;
 }
 
-function publishedLeague(rows: readonly Fixture[]): { league: string; tableUrl: string } {
+function publishedLeague(rows: readonly Fixture[]): { league: string; tableUrl: string; leagueSlug: string } {
   const open = rows.filter((row) => !row.restricted);
   const byRecent = (a: Fixture, b: Fixture) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
   const withTable = open.filter((row) => row.tableUrl).sort(byRecent);
-  if (withTable[0]) return { league: withTable[0].leagueName, tableUrl: withTable[0].tableUrl };
-  const named = open.filter((row) => row.leagueName).sort(byRecent);
-  return { league: named[0]?.leagueName ?? '', tableUrl: '' };
+  if (withTable[0]) return { league: withTable[0].leagueName, tableUrl: withTable[0].tableUrl, leagueSlug: withTable[0].leagueSlug };
+  const named = open.filter((row) => row.leagueName || row.leagueSlug).sort(byRecent);
+  return { league: named[0]?.leagueName ?? '', tableUrl: '', leagueSlug: named[0]?.leagueSlug ?? '' };
+}
+
+/** The same feed Touchline's calendar page uses: `calendars/{league}/{team}.ics`. */
+export function calendarLinks(leagueSlug: string, teamSlug: string): { ics: string; google: string } | undefined {
+  if (!leagueSlug || !teamSlug) return undefined;
+  const ics = `${LINKS.calendarBase}/${encodeURIComponent(leagueSlug)}/${encodeURIComponent(teamSlug)}.ics`;
+  const webcal = ics.replace(/^https:/, 'webcal:');
+  return { ics, google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(webcal)}` };
 }
 
 /** One card per side in a section, from the names the feed uses. */
@@ -435,7 +448,7 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
     .map((team) => {
       const hidden = teamFixturesHidden(team) || isTrainingOnly(team);
       const rows = fixtures.filter((fixture) => fixture.team === team);
-      const league = hidden ? { league: '', tableUrl: '' } : publishedLeague(rows);
+      const league = hidden ? { league: '', tableUrl: '', leagueSlug: '' } : publishedLeague(rows);
       return {
         team,
         sectionId: rows[0]?.sectionId ?? sectionForTeam(team),
@@ -443,6 +456,7 @@ export function sidesFor(fixtures: readonly Fixture[], now: Date): SideSummary[]
         fulltimeUrl: hidden ? '' : (rows.find((row) => row.fulltimeUrl)?.fulltimeUrl ?? ''),
         league: league.league,
         tableUrl: league.tableUrl,
+        calendar: hidden ? undefined : calendarLinks(league.leagueSlug, rows[0]?.slug ?? sideSlug(team)),
         fixturesHidden: hidden,
         trainingOnly: isTrainingOnly(team),
         playingDays: playingDays(rows),

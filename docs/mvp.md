@@ -52,10 +52,12 @@ an explicit reason, not a quiet addition.
   does a fixture or a result link anywhere. A side
   has its own page at `/teams/bantams/{team_slug}`, using `team_slug` from
   the feed. That page links to the side's Full-Time page and league table.
+  When the feed includes `league_slug` and `team_slug`, it also links to that
+  side's Touchline calendar: the `.ics` file and Add to Google Calendar.
   A section with no age list and only one side, such as Ladies, shows that
   side on the section page, and the side address redirects there. U11 and below are
   listed on the section page and do not get a fixture, a table, a Full-Time
-  link, or a page of their own. An age with sides in the feed is a
+  link, a calendar, or a page of their own. An age with sides in the feed is a
   subheading. An age with none is a card, so the list still shows when
   the feed is missing. A secondary nav under the site
   menu switches between the three sections, and only on those pages. They are

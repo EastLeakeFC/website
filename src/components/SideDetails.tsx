@@ -26,6 +26,12 @@ export function SideDetails({ side }: { side: SideSummary }) {
           </div>
         ) : null}
       </dl>
+      {side.calendar ? (
+        <div className="calendar-row">
+          <ExternalLink href={side.calendar.ics}>{COPY.team.calendarIcs}</ExternalLink>
+          <ExternalLink href={side.calendar.google}>{COPY.team.calendarGoogle}</ExternalLink>
+        </div>
+      ) : null}
       <div className="section-head block-follow">
         <h2 className="block-title">{COPY.team.nextTitle}</h2>
         {share ? <ShareButton text={share} label={COPY.share.fixture} /> : null}

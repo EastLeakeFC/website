@@ -1105,6 +1105,32 @@ a.side-card:hover {
   color: var(--ink);
 }
 
+.calendar-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.calendar-row a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-weight: 800;
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.calendar-row a + a {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
 .prose {
   max-width: 40rem;
 }

@@ -63,6 +63,8 @@
     "lastLine": "Last · {where} · {score} against {opponent}",
     "league": "League",
     "fulltime": "Full-Time",
+    "calendarIcs": "Download .ics",
+    "calendarGoogle": "Add to Google Calendar",
     "ground": "Ground",
     "email": "Email",
     "club": "Club",
