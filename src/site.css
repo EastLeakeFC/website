@@ -856,7 +856,6 @@ a.side-card:hover {
   display: flex;
   flex-direction: column;
   gap: 16px;
-  max-width: 36rem;
   margin-top: 28px;
 }
 
@@ -870,6 +869,7 @@ a.side-card:hover {
 .contact-form input,
 .contact-form select,
 .contact-form textarea {
+  width: 100%;
   font: inherit;
   font-weight: 450;
   color: var(--ink);
@@ -915,7 +915,6 @@ a.side-card:hover {
 }
 
 .sent-note {
-  max-width: 36rem;
   margin-top: 28px;
   padding: 22px 22px 16px;
   background: var(--bg-raised);

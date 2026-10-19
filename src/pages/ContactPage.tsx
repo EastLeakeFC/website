@@ -54,10 +54,8 @@ export function ContactPage() {
 
   return (
     <div className="wrap page">
-      <div className="prose">
-        <h1>{COPY.contact.title}</h1>
-        <p>{COPY.contact.lede}</p>
-      </div>
+      <h1>{COPY.contact.title}</h1>
+      <p className="lede">{COPY.contact.lede}</p>
       <form className="contact-form" onSubmit={onSubmit} noValidate>
         <label>
           {COPY.contact.name}
