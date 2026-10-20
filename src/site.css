@@ -1323,30 +1323,59 @@ address {
   }
 }
 
-.miss-head {
+.shell-main:has(.miss) {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px;
+  flex-direction: column;
 }
 
-.miss-head h1 {
-  margin: 0;
+.page.miss {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 48px 0 64px;
+}
+
+.miss-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 34rem) auto;
+  justify-content: start;
+  width: fit-content;
+  max-width: 100%;
+  column-gap: 48px;
+  row-gap: 28px;
+  align-items: center;
+}
+
+.miss-intro {
+  grid-column: 1;
+  grid-row: 1;
+}
+
+.miss-crest {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.miss-rest {
+  grid-column: 1;
+  grid-row: 2;
 }
 
 .miss .crest-bantams,
 .miss .crest-ladies {
-  height: clamp(88px, 18vw, 140px);
+  height: clamp(132px, 16vw, 180px);
 }
 
 .miss .crest-robins {
-  height: clamp(72px, 15vw, 112px);
+  height: clamp(108px, 13vw, 148px);
 }
 
 .miss-card {
-  margin-top: 28px;
-  max-width: 40rem;
-  padding: 20px 20px 22px;
+  padding: 22px 22px 24px;
   background: var(--bg-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius);
@@ -1433,8 +1462,34 @@ button.miss-home {
   font-weight: 700;
 }
 
-@media (max-width: 640px) {
-  .miss-head {
-    align-items: flex-start;
+@media (max-width: 720px) {
+  .page.miss {
+    justify-content: flex-start;
+    padding-top: 32px;
+  }
+
+  .miss-layout {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 16px;
+    row-gap: 20px;
+    align-items: start;
+  }
+
+  .miss-crest {
+    grid-row: 1;
+    align-self: center;
+  }
+
+  .miss-rest {
+    grid-column: 1 / -1;
+  }
+
+  .miss .crest-bantams,
+  .miss .crest-ladies {
+    height: 76px;
+  }
+
+  .miss .crest-robins {
+    height: 64px;
   }
 }
