@@ -8,6 +8,7 @@ import {
   IconFlag,
   IconRectangle,
   IconShield,
+  IconSoccerField,
   IconTargetOff,
 } from '@tabler/icons-react';
 import { Crest } from '../components/Crest';
@@ -20,6 +21,7 @@ const MARKS = {
   flag: IconFlag,
   shield: IconShield,
   wide: IconTargetOff,
+  pitch: IconSoccerField,
   x: IconCircleX,
   whistle: IconAlertTriangle,
   card: IconRectangle,
@@ -71,11 +73,7 @@ export function MissPage({ kind, onRetry }: { kind: 'missing' | 'fault'; onRetry
 
   return (
     <div className="wrap page miss">
-      <div className="miss-layout">
-        <div className="miss-intro">
-          <h1>{copy.title}</h1>
-          <p className="lede">{copy.body}</p>
-        </div>
+      <div className="miss-stack">
         <div className="miss-crest">
           {section?.crest ? (
             <Crest crest={section.crest} variant="hero" />
@@ -83,33 +81,31 @@ export function MissPage({ kind, onRetry }: { kind: 'missing' | 'fault'; onRetry
             <span className="wordmark">{section?.name}</span>
           )}
         </div>
-        <div className="miss-rest">
-          <div className="miss-card">
-            <p className="miss-kicker">
-              <span className="miss-code">{copy.code}</span>
-            </p>
-            <div className="miss-stat-row">
-              {Mark ? (
-                <span className="miss-badge" aria-hidden="true">
-                  <Mark size={26} stroke={1.75} />
-                </span>
-              ) : null}
-              <div>
-                <p className="miss-stat">{call.stat}</p>
-                <p className="miss-line">{call.line}</p>
-              </div>
+        <div className="miss-card">
+          <p className="miss-kicker">
+            <span className="miss-code">{copy.code}</span>
+          </p>
+          <div className="miss-stat-row">
+            {Mark ? (
+              <span className="miss-badge" aria-hidden="true">
+                <Mark size={26} stroke={1.75} />
+              </span>
+            ) : null}
+            <div>
+              <h1 className="miss-stat">{call.stat}</h1>
+              <p className="miss-line">{call.line}</p>
             </div>
           </div>
-          <div className="miss-actions">
-            {kind === 'fault' && onRetry ? (
-              <button type="button" className="miss-home" onClick={onRetry}>
-                {COPY.fault.retry}
-              </button>
-            ) : null}
-            <Link className={kind === 'fault' ? 'miss-text' : 'miss-home'} to={LINKS.routes.home}>
-              {copy.back}
-            </Link>
-          </div>
+        </div>
+        <div className="miss-actions">
+          {kind === 'fault' && onRetry ? (
+            <button type="button" className="miss-home" onClick={onRetry}>
+              {COPY.fault.retry}
+            </button>
+          ) : null}
+          <Link className={kind === 'fault' ? 'miss-text' : 'miss-home'} to={LINKS.routes.home}>
+            {copy.back}
+          </Link>
         </div>
       </div>
     </div>

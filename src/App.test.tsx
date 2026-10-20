@@ -536,10 +536,11 @@ describe('public site', () => {
   it('misses unknown addresses, including a section that does not exist', async () => {
     for (const path of ['/no-such-page', '/teams/under-5s', '/fixtures']) {
       const { unmount } = renderAt(path);
-      expect(await screen.findByRole('heading', { name: 'Pitch not found' })).toBeInTheDocument();
+      expect(await screen.findByRole('link', { name: 'Back home' })).toBeInTheDocument();
       expect(document.title).toBe('Pitch not found — East Leake FC');
       const shown = COPY.notFound.calls.filter((call) => screen.queryByText(call.stat));
       expect(shown).toHaveLength(1);
+      expect(screen.getByRole('heading', { name: shown[0]?.stat ?? '' })).toBeInTheDocument();
       expect(screen.getByText(shown[0]?.line ?? '')).toBeInTheDocument();
       unmount();
     }

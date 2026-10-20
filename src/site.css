@@ -1332,53 +1332,42 @@ address {
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: center;
   padding: 48px 0 64px;
 }
 
-.miss-layout {
-  display: grid;
-  grid-template-columns: minmax(0, 34rem) auto;
-  justify-content: start;
-  width: fit-content;
-  max-width: 100%;
-  column-gap: 48px;
-  row-gap: 28px;
+.miss-stack {
+  display: flex;
+  flex-direction: column;
   align-items: center;
-}
-
-.miss-intro {
-  grid-column: 1;
-  grid-row: 1;
+  width: min(100%, 34rem);
+  margin: auto;
 }
 
 .miss-crest {
-  grid-column: 2;
-  grid-row: 1 / span 2;
   display: flex;
-  align-items: center;
   justify-content: center;
-}
-
-.miss-rest {
-  grid-column: 1;
-  grid-row: 2;
+  margin-bottom: 28px;
 }
 
 .miss .crest-bantams,
 .miss .crest-ladies {
-  height: clamp(132px, 16vw, 180px);
+  height: clamp(120px, 18vw, 168px);
 }
 
 .miss .crest-robins {
-  height: clamp(108px, 13vw, 148px);
+  height: clamp(100px, 15vw, 140px);
 }
 
 .miss-card {
+  width: 100%;
   padding: 22px 22px 24px;
   background: var(--bg-raised);
   border: 1px solid var(--line);
   border-radius: var(--radius);
+}
+
+.miss h1 {
+  font-size: clamp(26px, 4vw, 32px);
 }
 
 .miss-kicker {
@@ -1433,6 +1422,7 @@ address {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
+  justify-content: center;
   gap: 8px 16px;
   margin-top: 22px;
 }
@@ -1464,32 +1454,6 @@ button.miss-home {
 
 @media (max-width: 720px) {
   .page.miss {
-    justify-content: flex-start;
-    padding-top: 32px;
-  }
-
-  .miss-layout {
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 16px;
-    row-gap: 20px;
-    align-items: start;
-  }
-
-  .miss-crest {
-    grid-row: 1;
-    align-self: center;
-  }
-
-  .miss-rest {
-    grid-column: 1 / -1;
-  }
-
-  .miss .crest-bantams,
-  .miss .crest-ladies {
-    height: 76px;
-  }
-
-  .miss .crest-robins {
-    height: 64px;
+    padding-top: 36px;
   }
 }

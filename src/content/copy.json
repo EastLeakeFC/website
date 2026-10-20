@@ -160,6 +160,7 @@
     "back": "Back home",
     "code": "404",
     "calls": [
+      { "mark": "pitch", "stat": "Pitch not found", "line": "No page at that address." },
       { "mark": "ball", "stat": "Striker not found", "line": "Nobody in the box." },
       { "mark": "pass", "stat": "Wrong pass", "line": "That link didn’t connect." },
       { "mark": "flag", "stat": "Offside", "line": "You’ve gone too far." },

@@ -17,7 +17,7 @@ function renderMiss() {
 describe('pickCall', () => {
   it('stays inside the list, including when random is 1', () => {
     const calls = COPY.notFound.calls;
-    expect(pickCall(calls, () => 0)?.stat).toBe('Striker not found');
+    expect(pickCall(calls, () => 0)?.stat).toBe('Pitch not found');
     expect(pickCall(calls, () => 0.999)?.stat).toBe('Shot wide');
     expect(pickCall(calls, () => 1)?.stat).toBe('Shot wide');
     expect(pickCall([], () => 0)).toBeUndefined();
@@ -32,9 +32,9 @@ describe('miss page', () => {
   it('shows the one pun it drew, and none of the others', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0.99);
     renderMiss();
-    expect(screen.getByRole('heading', { name: 'Pitch not found' })).toBeInTheDocument();
-    expect(screen.getByText('Shot wide')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Shot wide' })).toBeInTheDocument();
     expect(screen.getByText('None of them on target.')).toBeInTheDocument();
+    expect(screen.queryByText('Pitch not found')).not.toBeInTheDocument();
     expect(screen.queryByText('Striker not found')).not.toBeInTheDocument();
     expect(screen.queryByText('Wrong pass')).not.toBeInTheDocument();
     expect(screen.queryByText('Offside')).not.toBeInTheDocument();
@@ -44,8 +44,8 @@ describe('miss page', () => {
   it('can draw the first pun', () => {
     vi.spyOn(Math, 'random').mockReturnValue(0);
     renderMiss();
-    expect(screen.getByText('Striker not found')).toBeInTheDocument();
-    expect(screen.getByText('Nobody in the box.')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Pitch not found' })).toBeInTheDocument();
+    expect(screen.getByText('No page at that address.')).toBeInTheDocument();
   });
 });
 
@@ -74,8 +74,7 @@ describe('page boundary', () => {
       );
     }
     render(<Harness />);
-    expect(screen.getByRole('heading', { name: 'Match abandoned' })).toBeInTheDocument();
-    expect(screen.getByText('Goal denied')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'Goal denied' })).toBeInTheDocument();
     expect(screen.queryByText('VAR check')).not.toBeInTheDocument();
     expect(screen.getByText('fault set')).toBeInTheDocument();
     armed = false;
