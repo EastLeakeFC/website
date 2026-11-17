@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { fixturesFromFeed, type ClubFeed, type Fixture } from './fixtures';
-import { LINKS } from './site';
+import type { Fixture } from './fixtures';
+import { fixturesSource, type FixturesSource } from './fixturesSource';
 
 export type FeedStatus = 'loading' | 'ready';
 
@@ -43,7 +43,14 @@ function writeCache(fixtures: readonly Fixture[]) {
   }
 }
 
-export function FixturesProvider({ children }: { children: ReactNode }) {
+export function FixturesProvider({
+  children,
+  source = fixturesSource(),
+}: {
+  children: ReactNode;
+  /** Defaults to `fixturesSource` in links.json. */
+  source?: FixturesSource;
+}) {
   const [state, setState] = useState<FeedState>(EMPTY);
 
   useEffect(() => {
@@ -64,14 +71,10 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
       timer = window.setTimeout(show, wait);
     };
 
-    fetch(LINKS.fixturesApi)
-      .then((response) => {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json() as Promise<ClubFeed>;
-      })
-      .then((feed) => {
+    source
+      .load()
+      .then((fixtures) => {
         if (cancelled) return;
-        const fixtures = fixturesFromFeed(feed);
         writeCache(fixtures);
         reveal(fixtures);
       })
@@ -84,7 +87,7 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
       cancelled = true;
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [source]);
 
   return <FixturesContext.Provider value={state}>{children}</FixturesContext.Provider>;
 }

@@ -48,7 +48,8 @@ npx wrangler pages dev dist
 
 Public copy, slugs and URLs live in `src/content/copy.json`, `sections.json`
 and `links.json`. `src/content/site.ts` only reads those files.
-Fixtures are not stored in the repo. The browser reads `/api/fixtures`, and
+Fixtures are not stored in the repo. The source is chosen by `fixturesSource`
+in `links.json` (see `src/content/fixturesSource.ts`). The browser reads `/api/fixtures`, and
 `functions/api/fixtures.ts` fetches
 `https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json`. `npm run dev`
 proxies that same path. U7 to U11 are listed on their section page. Their
