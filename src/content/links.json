@@ -6,6 +6,7 @@
   "feedUrl": "https://fixtures.touchlinehq.co.uk/feeds/clubs/east-leake.json",
   "calendarBase": "https://fixtures.touchlinehq.co.uk/calendars",
   "fixturesApi": "/api/fixtures",
+  "fixturesSource": "touchline",
   "contactApi": "/api/contact",
   "contactTo": "info@eastleakefc.co.uk",
   "feesUrl": "https://clubs.touchlinehq.co.uk/east-leake-fc/payments",

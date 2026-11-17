@@ -120,6 +120,43 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 - [ ] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop. The menu is portalled onto the page so it sits above the content.
 - [ ] Leave clubsPlatform in place until Team Fee Pay is actually collecting, then stop sending anyone there to pay.
 
+## Fixtures: what is shown, and swapping the source
+
+Stakeholders were open to other ways of showing fixtures (issue #7). This is
+where the display stands, so any change starts from it:
+
+- **Home page**: the next match for the Robins and the Ladies only, and only
+  inside the next 7 days. Every Bantams match would swamp that list, so the
+  Bantams have no next match here. The latest scores from the last 7 days
+  are for every published side, so the Bantams U12 and over do show there.
+- **Section page**: published fixtures in the next 7 days, results from the
+  last 7 days, and a card per side grouped by age.
+- **Side page**: that side's next match and latest score, its league table,
+  its Full-Time page and its Touchline calendar.
+- **The full season** stays on FA Full-Time. The site links out and does not
+  copy it.
+
+The card is loaded through one adapter, `src/content/fixturesSource.ts`, and
+`fixturesSource` in `src/content/links.json` picks it (`touchline` today).
+To move to a new fixtures app, either:
+
+1. Serve the same JSON shape as the Touchline feed and point `feedUrl` at it.
+   This needs no code change. `functions/api/fixtures.ts` passes the body
+   through as it is. The feed must still carry `fulltime_url`, `table_url`,
+   `fixture_url`, `team_slug` and `league_slug`, because side pages build
+   their links from them. Point `calendarBase` at the new app's calendars
+   too, or the calendar links stay on Touchline.
+2. Or add a `FixturesSource` next to `touchlineFeed` that returns `Fixture[]`,
+   register it in `SOURCES`, and set `fixturesSource` to its id. `load(signal)`
+   gets an `AbortSignal` that the provider aborts when the page goes. A bad
+   id loses the fixture card, not the site, and each source keeps its own
+   cached card. If the new app is on another host, add a Pages function for
+   it the same way, because the CSP is `connect-src 'self'`.
+
+Either way, the youth rule still applies. U11 and below get no opponent,
+venue, score or table. `fixturesFromFeed` enforces this today, so a new
+adapter maps through it or does the same.
+
 ## What is already safe to edit
 
 - Copy, section slugs and URLs in `src/content/copy.json`, `sections.json` and `links.json`.
