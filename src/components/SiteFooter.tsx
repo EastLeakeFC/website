@@ -12,6 +12,8 @@ export function SiteFooter() {
           {' · '}
           <Link to={LINKS.routes.contact}>{COPY.chrome.footerContact}</Link>
           {' · '}
+          <Link to={LINKS.routes.welfare}>{COPY.chrome.footerWelfare}</Link>
+          {' · '}
           <Link to={LINKS.routes.privacy}>{COPY.chrome.footerPrivacy}</Link>
           {' · '}
           <ShopLink />

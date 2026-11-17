@@ -247,7 +247,7 @@ describe('public site', () => {
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
-    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/pathways']) {
+    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/welfare', '/pathways']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
       expect(screen.queryByRole('heading', { name: /squad/i })).not.toBeInTheDocument();
@@ -524,6 +524,25 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: /^Full-Time/ })).toHaveAttribute(
       'href',
       'https://fulltime.thefa.com/displayTeam.html?id=822',
+    );
+  });
+
+  it('names the Welfare Officer and the FA guidance on the welfare page', async () => {
+    renderAt('/welfare');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Welfare and safeguarding' })).toBeInTheDocument();
+    expect(document.title).toBe('Welfare and safeguarding — East Leake FC');
+    expect(screen.getByText('Kerrie Grayman Smith')).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'welfare-officer@eastleakefc.co.uk' })).toHaveAttribute(
+      'href',
+      'mailto:welfare-officer@eastleakefc.co.uk',
+    );
+    expect(screen.getByText(/call 999/)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Club policies' })).not.toBeInTheDocument();
+    // Draft wording waits for sign-off.
+    expect(screen.queryByRole('heading', { name: 'What we expect' })).not.toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /Open Respect Codes of Conduct/ })).toHaveAttribute(
+      'href',
+      'https://thefa.com/get-involved/respect/play-your-part',
     );
   });
 

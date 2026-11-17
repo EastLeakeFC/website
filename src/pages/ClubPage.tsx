@@ -92,6 +92,9 @@ export function ClubPage() {
           <Link to={LINKS.routes.contact}>{COPY.club.contact}</Link>
         </li>
         <li>
+          <Link to={LINKS.routes.welfare}>{COPY.club.welfare}</Link>
+        </li>
+        <li>
           <ShopLink>{COPY.club.shop}</ShopLink>
         </li>
         <li>

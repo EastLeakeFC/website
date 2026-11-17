@@ -29,6 +29,7 @@ describe('page meta', () => {
       '/join',
       '/contact',
       '/privacy',
+      '/welfare',
       '/pathways',
     ]);
     expect(metaForPath('/teams/bantams')?.title).toBe('Bantams — East Leake FC');
