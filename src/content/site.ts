@@ -8,6 +8,7 @@ import linksJson from './links.json';
 import sectionsJson from './sections.json';
 import trainingJson from './training.json';
 import subsJson from './subs.json';
+import welfareJson from './welfare.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -133,3 +134,17 @@ export function subsByGroup(levels: readonly SubsLevel[] = SUBS.levels): { title
   for (const level of levels) groups.set(level.group, [...(groups.get(level.group) ?? []), level]);
   return [...groups].map(([title, items]) => ({ title, levels: items }));
 }
+
+export interface WelfareLink {
+  title: string;
+  href: string;
+  note: string;
+}
+
+/** The welfare page. The Welfare Officer is read from `committee` by `officerRole`. */
+export const WELFARE = {
+  ...welfareJson,
+  // `satisfies` checks each entry once there are some; the cast only widens the empty array's type.
+  documents: (welfareJson.documents satisfies readonly WelfareLink[]) as readonly WelfareLink[],
+  guidance: welfareJson.guidance satisfies readonly WelfareLink[],
+};

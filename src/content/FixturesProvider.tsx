@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
-import { fixturesFromFeed, type ClubFeed, type Fixture } from './fixtures';
-import { LINKS } from './site';
+import type { Fixture } from './fixtures';
+import { fixturesSource, type FixturesSource } from './fixturesSource';
 
 export type FeedStatus = 'loading' | 'ready';
 
@@ -23,32 +23,42 @@ export function feedRevealDelay(startedAt: number, now: number, min = MIN_FEED_L
   return Math.max(0, min - (now - startedAt));
 }
 
-function readCache(): readonly Fixture[] | null {
+/** The card is kept with the id of the source it came from, so a switch never shows the old source's card. */
+function readCache(sourceId: string): readonly Fixture[] | null {
   try {
     const raw = localStorage.getItem(FEED_CACHE_KEY);
     if (!raw) return null;
-    const parsed = JSON.parse(raw) as { fixtures?: Fixture[] };
+    const parsed = JSON.parse(raw) as { source?: string; fixtures?: Fixture[] };
     if (!Array.isArray(parsed.fixtures)) return null;
+    // A card saved before the source was recorded came from the only source there was.
+    if ((parsed.source ?? 'touchline') !== sourceId) return null;
     return parsed.fixtures;
   } catch {
     return null;
   }
 }
 
-function writeCache(fixtures: readonly Fixture[]) {
+function writeCache(sourceId: string, fixtures: readonly Fixture[]) {
   try {
-    localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({ fixtures }));
+    localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({ source: sourceId, fixtures }));
   } catch {
     // Private browsing can refuse the write. The page still has this visit's card.
   }
 }
 
-export function FixturesProvider({ children }: { children: ReactNode }) {
+export function FixturesProvider({
+  children,
+  source,
+}: {
+  children: ReactNode;
+  /** Defaults to `fixturesSource` in links.json. */
+  source?: FixturesSource;
+}) {
   const [state, setState] = useState<FeedState>(EMPTY);
 
   useEffect(() => {
     const started = Date.now();
-    const cached = readCache();
+    const controller = new AbortController();
     let cancelled = false;
     let timer = 0;
 
@@ -64,15 +74,22 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
       timer = window.setTimeout(show, wait);
     };
 
-    fetch(LINKS.fixturesApi)
-      .then((response) => {
-        if (!response.ok) throw new Error(String(response.status));
-        return response.json() as Promise<ClubFeed>;
-      })
-      .then((feed) => {
+    // Resolved here, not while rendering: a bad `fixturesSource` id then costs the
+    // fixture card, like any other feed failure, rather than the whole site.
+    let active: FixturesSource | undefined;
+    let sourceId = '';
+    try {
+      active = source ?? fixturesSource();
+      sourceId = active.id;
+    } catch {
+      active = undefined;
+    }
+    const cached = active ? readCache(sourceId) : null;
+
+    (active ? active.load(controller.signal) : Promise.reject(new Error('no fixtures source')))
+      .then((fixtures) => {
         if (cancelled) return;
-        const fixtures = fixturesFromFeed(feed);
-        writeCache(fixtures);
+        writeCache(sourceId, fixtures);
         reveal(fixtures);
       })
       .catch(() => {
@@ -82,9 +99,10 @@ export function FixturesProvider({ children }: { children: ReactNode }) {
 
     return () => {
       cancelled = true;
+      controller.abort();
       window.clearTimeout(timer);
     };
-  }, []);
+  }, [source]);
 
   return <FixturesContext.Provider value={state}>{children}</FixturesContext.Provider>;
 }

@@ -26,6 +26,7 @@
     "footerClub": "Club",
     "footerContact": "Contact",
     "footerPrivacy": "Privacy",
+    "footerWelfare": "Welfare",
     "footerFees": "Fees and registration"
   },
   "fixtures": {
@@ -99,6 +100,7 @@
     "shop": "Shop",
     "whatsapp": "WhatsApp",
     "contact": "Contact the club",
+    "welfare": "Welfare and safeguarding",
     "openDoc": "Open {title}"
   },
   "join": {
