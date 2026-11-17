@@ -430,29 +430,37 @@ export function fixtureGroupKey(tableUrl: string): string {
   return match ? decodeURIComponent(match[1]) : '';
 }
 
-function isCupTable(tableUrl: string): boolean {
-  return fixtureGroupKey(tableUrl).startsWith('2_');
+const byRecent = (a: Fixture, b: Fixture) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
+
+/** YEL's "U12 Sunday" style group: just the age and the day, played alongside the real division all season. */
+const AGE_AND_DAY_GROUP = /^U\s?\d{1,2}'?s?\s+(Saturday|Sunday)$/i;
+
+/** 0 is a named league division, 1 an age-and-day group, 2 a cup (`2_…`, no table). */
+function tableRank(row: Fixture): number {
+  if (fixtureGroupKey(row.tableUrl).startsWith('2_')) return 2;
+  if (AGE_AND_DAY_GROUP.test(row.competition.trim())) return 1;
+  return 0;
 }
 
 /**
- * The table a side's league link opens. A youth side also plays cup ties and
- * the odd friendly group, so the latest row is often a cup with no table. Take
- * the league division the side has played most, then the most recent.
+ * The table a side's league link opens. A youth side's rows mix its division
+ * with cup ties and, in the YEL, a "U12 Sunday" style group that runs all
+ * season, so neither the latest row nor the busiest group is safe on its own.
+ * Take the best-ranked kind of table, then the group played most, then the
+ * most recent.
  */
-export function leagueTable(rows: readonly Fixture[]): Fixture | undefined {
-  const byRecent = (a: Fixture, b: Fixture) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
-  const withTable = rows.filter((row) => !row.restricted && row.tableUrl).sort(byRecent);
-  const league = withTable.filter((row) => !isCupTable(row.tableUrl));
-  const pool = league.length > 0 ? league : withTable;
+function leagueTable(rows: readonly Fixture[]): Fixture | undefined {
+  const withTable = rows.filter((row) => row.tableUrl).sort(byRecent);
+  const bestRank = Math.min(...withTable.map(tableRank));
+  const pool = withTable.filter((row) => tableRank(row) === bestRank);
   const counts = new Map<string, number>();
-  for (const row of pool) {
-    const key = fixtureGroupKey(row.tableUrl) || row.tableUrl;
-    counts.set(key, (counts.get(key) ?? 0) + 1);
-  }
+  const keyed = pool.map((row) => ({ row, key: fixtureGroupKey(row.tableUrl) || row.tableUrl }));
+  for (const { key } of keyed) counts.set(key, (counts.get(key) ?? 0) + 1);
   let best: Fixture | undefined;
   let bestCount = 0;
-  for (const row of pool) {
-    const count = counts.get(fixtureGroupKey(row.tableUrl) || row.tableUrl) ?? 0;
+  // Newest first, and only a strictly larger count replaces it, so a tie goes to the newer group.
+  for (const { row, key } of keyed) {
+    const count = counts.get(key) ?? 0;
     if (count > bestCount) {
       best = row;
       bestCount = count;
@@ -463,7 +471,6 @@ export function leagueTable(rows: readonly Fixture[]): Fixture | undefined {
 
 function publishedLeague(rows: readonly Fixture[]): { league: string; tableUrl: string; leagueSlug: string } {
   const open = rows.filter((row) => !row.restricted);
-  const byRecent = (a: Fixture, b: Fixture) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
   const table = leagueTable(open);
   if (table) return { league: table.leagueName, tableUrl: table.tableUrl, leagueSlug: table.leagueSlug };
   const named = open.filter((row) => row.leagueName || row.leagueSlug).sort(byRecent);
