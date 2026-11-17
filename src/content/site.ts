@@ -8,6 +8,7 @@ import linksJson from './links.json';
 import sectionsJson from './sections.json';
 import trainingJson from './training.json';
 import pathwaysJson from './pathways.json';
+import stagesJson from './stages.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -108,11 +109,31 @@ export function sidePath(sectionId: string, slug: string): string {
   return linksJson.routes.side.replace(':sectionId', sectionId).replace(':sideSlug', slug);
 }
 
-export interface PathwayStep {
-  stage: string;
+/**
+ * A stage from the club's core values. stages.json is the one place its name,
+ * ages and focus line are written, so a rename there reaches every page.
+ */
+export interface Stage {
+  id: string;
+  name: string;
   ages: string;
-  line: string;
+  minAge: number | null;
+  maxAge: number | null;
   focus: string;
+}
+
+export const STAGE_LIST: readonly Stage[] = stagesJson.stages;
+
+export function stageById(id: string): Stage {
+  const stage = STAGE_LIST.find((item) => item.id === id);
+  if (!stage) throw new Error(`Unknown stage "${id}"`);
+  return stage;
+}
+
+export interface PathwayStep {
+  /** An id from stages.json. */
+  stage: string;
+  line: string;
   sectionIds: readonly SectionId[];
 }
 
@@ -122,7 +143,11 @@ export interface PathwayTrack {
   steps: readonly PathwayStep[];
 }
 
-/** Junior to senior routes. Every section id is checked against sections.json in the tests. */
+/**
+ * Junior to senior routes. JSON imports widen ids to plain strings, so this
+ * cast does not check them: pathways.test.ts does, against sections.json and
+ * stages.json.
+ */
 export const PATHWAYS = {
   ...pathwaysJson,
   tracks: pathwaysJson.tracks as readonly PathwayTrack[],

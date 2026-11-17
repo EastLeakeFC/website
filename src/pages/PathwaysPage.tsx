@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
-import { COPY, fill, LINKS, PATHWAYS, sectionById, teamPath, type SectionId } from '../content/site';
+import { COPY, fill, LINKS, PATHWAYS, sectionById, stageById, teamPath } from '../content/site';
 
-/** Junior to senior football, one track for boys and one for girls. The words are in pathways.json. */
+/** Junior to senior football, one track for boys and one for girls. Stage words come from stages.json, the rest from pathways.json. */
 export function PathwaysPage() {
   return (
     <div className="wrap page">
@@ -14,23 +14,26 @@ export function PathwaysPage() {
               {track.name}
             </h2>
             <ol className="pathway-steps">
-              {track.steps.map((step, index) => (
-                <li key={step.stage} className="pathway-step">
-                  <span className="committee-role">
-                    {fill(PATHWAYS.stepLabel, { n: String(index + 1) })} · {step.ages}
-                  </span>
-                  <h3>{step.stage}</h3>
-                  <p>{step.line}</p>
-                  <p className="pathway-focus">{step.focus}</p>
-                  <p className="pathway-links">
-                    {step.sectionIds.map((id) => (
-                      <Link key={id} to={teamPath(id)}>
-                        {fill(PATHWAYS.sectionLink, { name: sectionById(id as SectionId).name })}
-                      </Link>
-                    ))}
-                  </p>
-                </li>
-              ))}
+              {track.steps.map((step, index) => {
+                const stage = stageById(step.stage);
+                return (
+                  <li key={step.stage} className="pathway-step">
+                    <span className="pathway-label">
+                      {fill(PATHWAYS.stepLabel, { n: String(index + 1) })} · {stage.ages}
+                    </span>
+                    <h3>{stage.name}</h3>
+                    <p>{step.line}</p>
+                    <p className="pathway-focus">{stage.focus}</p>
+                    <p className="pathway-links">
+                      {step.sectionIds.map((id) => (
+                        <Link key={id} to={teamPath(id)}>
+                          {fill(PATHWAYS.sectionLink, { name: sectionById(id).name })}
+                        </Link>
+                      ))}
+                    </p>
+                  </li>
+                );
+              })}
             </ol>
           </section>
         ))}

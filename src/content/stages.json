@@ -1,0 +1,28 @@
+{
+  "stages": [
+    {
+      "id": "juniors",
+      "name": "Juniors",
+      "ages": "U6 to U15",
+      "minAge": 6,
+      "maxAge": 15,
+      "focus": "Fun, belonging, learning and confidence."
+    },
+    {
+      "id": "inters",
+      "name": "Inters",
+      "ages": "U16 to U18",
+      "minAge": 16,
+      "maxAge": 18,
+      "focus": "Independence, identity, teamwork and development."
+    },
+    {
+      "id": "seniors",
+      "name": "Seniors",
+      "ages": "Adults",
+      "minAge": null,
+      "maxAge": null,
+      "focus": "Performance, accountability, leadership and community."
+    }
+  ]
+}

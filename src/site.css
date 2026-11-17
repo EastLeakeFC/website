@@ -1499,12 +1499,20 @@ button.miss-home {
 }
 
 .pathway-step + .pathway-step::before {
-  content: "↓";
+  content: "↓" / "";
   position: absolute;
   top: calc(var(--space) * -3);
   left: calc(var(--space) * 2);
   line-height: calc(var(--space) * 3);
   color: var(--muted);
+}
+
+.pathway-label {
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 .pathway-step h3 {

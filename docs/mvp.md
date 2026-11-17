@@ -78,10 +78,12 @@ an explicit reason, not a quiet addition.
   on this MVP.
 - `/pathways` shows the route from junior to senior football, one track for
   boys (Bantams, then Robins U16 and U18, then the Robins) and one for girls
-  (girls' or mixed teams up to U18, then the Ladies). The stages and focus
-  lines come from the club's core values, and the words are in
-  `src/content/pathways.json`. Every section id there is checked against
-  `sections.json`. It links from the home page and the club page.
+  (Bantams girls' or mixed teams, then mixed teams at U16 and U18, then the
+  Ladies). Each step names a stage by id. The stage's name, ages and focus
+  line come from `src/content/stages.json`, the one place they are written,
+  so renaming "Inters" there changes this page too. The step lines are in
+  `src/content/pathways.json`. It links from the home page and the club
+  page.
 
 Teams are filed onto the three doors by the name in the feed: “Bantams” to the
 youth door, “Ladies” to the women’s door, and every other Robins side (first

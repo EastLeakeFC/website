@@ -533,10 +533,13 @@ describe('public site', () => {
     expect(document.title).toBe('Pathways to senior football — East Leake FC');
     const boys = screen.getByRole('region', { name: 'Boys' });
     const girls = screen.getByRole('region', { name: 'Girls' });
-    expect([...boys.querySelectorAll('h3')].map((node) => node.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
-    expect([...girls.querySelectorAll('h3')].map((node) => node.textContent)).toEqual(['Juniors and Inters', 'Seniors']);
-    expect(girls.textContent).toMatch(/mixed teams, all the way up to U18/);
-    expect(girls.querySelector('a[href="/teams/ladies"]')).not.toBeNull();
+    const steps = (track: HTMLElement) => [...track.querySelectorAll('h3')].map((node) => node.textContent);
+    expect(steps(boys)).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(steps(girls)).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(girls.textContent).toMatch(/Mixed teams at U16 and U18/);
+    expect(within(boys).getByRole('link', { name: 'Bantams page' })).toHaveAttribute('href', '/teams/bantams');
+    expect(within(girls).getByRole('link', { name: 'Ladies page' })).toHaveAttribute('href', '/teams/ladies');
+    expect(within(girls).getByText('Step 2 · U16 to U18')).toBeInTheDocument();
   });
 
   it('links the pathways from the home page and the club page', async () => {
