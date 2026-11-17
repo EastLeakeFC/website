@@ -81,10 +81,14 @@ an explicit reason, not a quiet addition.
   U18) and Seniors. These are the stages in the club's core values. Each
   stage is closed until it is clicked, and the side names only render then.
   A U11-and-below side is a name, not a link. A girls' side is listed under
-  Girls and Ladies and also under its own age. The stage names, ages and
-  focus lines are all in `src/content/stages.json`. "Inters" is the core
-  values' word and still needs a better one, and the Ladies may become
-  Robins Ladies. Either is a one-line change there.
+  Girls and Ladies and also under its own age. A side with no age in its
+  name only counts as an adult in a section that has adults, so a Bantams
+  side is never filed under Seniors. The stage names, ages and focus lines
+  are in `src/content/stages.json`, which every page that names a stage
+  reads. "Inters" is the core values' word and still needs a better one.
+  Changing it is one line there. The Girls and Ladies wording, and this
+  block's heading, are in `src/content/teamsByStage.json`. The Ladies may
+  become Robins Ladies, and that is also one line.
 
 Teams are filed onto the three doors by the name in the feed: “Bantams” to the
 youth door, “Ladies” to the women’s door, and every other Robins side (first

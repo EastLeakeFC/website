@@ -156,6 +156,16 @@ describe('public site', () => {
     inters.open = true;
     inters.dispatchEvent(new Event('toggle'));
     expect(await screen.findByRole('link', { name: 'All Robins teams' })).toHaveAttribute('href', '/teams/robins');
+    const juniors = [...document.querySelectorAll<HTMLDetailsElement>('details.stage')][1]!;
+    juniors.open = true;
+    juniors.dispatchEvent(new Event('toggle'));
+    // U11 and below: a name, never a link.
+    const u8 = await within(juniors).findByText('Bantams Black U8');
+    expect(u8.tagName).toBe('SPAN');
+    expect(within(juniors).getByRole('link', { name: 'Bantams White U12' })).toHaveAttribute(
+      'href',
+      '/teams/bantams/east-leake-bantams-white-u12',
+    );
   });
 
   it('keeps the last card when the feed does not answer', async () => {

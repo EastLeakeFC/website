@@ -6,7 +6,7 @@ import { fill, sectionById, sidePath, SECTION_IDS, teamPath } from '../content/s
 import { STAGES_COPY, stageGroups, type StageGroup } from '../content/stages';
 
 function SideChip({ side }: { side: SideSummary }) {
-  if (side.fixturesHidden) return <span className="stage-side">{shortTeam(side.team)}</span>;
+  if (side.fixturesHidden) return <span className="stage-side stage-side-name">{shortTeam(side.team)}</span>;
   return (
     <Link className="stage-side" to={sidePath(side.sectionId, side.slug)}>
       {shortTeam(side.team)}
@@ -29,7 +29,7 @@ export function StageGroups() {
       <p className="lede">{STAGES_COPY.lede}</p>
       <div className="stages">
         {groups.map((group) => (
-          <StagePanel key={group.id} group={group} />
+          <StagePanel key={group.id} group={group} ready={status === 'ready'} />
         ))}
       </div>
     </section>
@@ -37,7 +37,7 @@ export function StageGroups() {
 }
 
 /** The teams are only put on the page once the stage is opened. */
-function StagePanel({ group }: { group: StageGroup }) {
+function StagePanel({ group, ready }: { group: StageGroup; ready: boolean }) {
   const [open, setOpen] = useState(false);
   return (
     <details
@@ -58,9 +58,9 @@ function StagePanel({ group }: { group: StageGroup }) {
                 </li>
               ))}
             </ul>
-          ) : (
+          ) : ready ? (
             <p className="empty">{STAGES_COPY.empty}</p>
-          )}
+          ) : null}
           <p className="stage-sections">
             {group.sectionIds.map((id) => (
               <Link key={id} to={teamPath(id)}>

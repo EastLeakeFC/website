@@ -1,0 +1,13 @@
+{
+  "title": "Teams by stage",
+  "lede": "From a first session to the senior side. Open a stage to see its teams.",
+  "empty": "Teams for this stage are listed on the section page.",
+  "sectionLink": "All {name} teams",
+  "girls": {
+    "id": "girls",
+    "name": "Girls and Ladies",
+    "line": "Girls’ teams in the Bantams, and the Ladies.",
+    "nameMatches": ["girls", "ladies"],
+    "sectionIds": ["ladies"]
+  }
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fixturesFromFeed, sidesFor, fixturesFor, type FeedRow } from './fixtures';
 import { SECTION_IDS } from './site';
-import { inStage, isGirlsSide, STAGES, stageGroups } from './stages';
+import { inStage, isGirlsSide, sideInStage, STAGES, stageGroups } from './stages';
 
 const NOW = new Date(2026, 9, 13, 12, 0, 0);
 
@@ -57,6 +57,16 @@ describe('stages', () => {
 
   it('links Girls and Ladies to every section a girls’ side plays in', () => {
     expect(stageGroups(sides)[0]?.sectionIds).toEqual(['bantams', 'ladies']);
+  });
+
+  it('never files a youth side under Seniors just because its name has no age', () => {
+    const seniors = STAGES.find((stage) => stage.id === 'seniors')!;
+    expect(sideInStage(seniors, { team: 'East Leake Bantams Girls Wildcats', sectionId: 'bantams' })).toBe(false);
+    expect(sideInStage(seniors, { team: 'East Leake Robins Reserves', sectionId: 'robins' })).toBe(true);
+    expect(sideInStage(seniors, { team: 'East Leake FC Ladies', sectionId: 'ladies' })).toBe(true);
+    const inters = STAGES.find((stage) => stage.id === 'inters')!;
+    expect(sideInStage(inters, { team: 'East Leake Robins Purple U18 Sat', sectionId: 'robins' })).toBe(true);
+    expect(sideInStage(seniors, { team: 'East Leake Robins Purple U18 Sat', sectionId: 'robins' })).toBe(false);
   });
 
   it('still points each stage at its section pages when the feed is empty', () => {

@@ -1493,7 +1493,7 @@ button.miss-home {
 }
 
 .stage summary::after {
-  content: "+";
+  content: "+" / "";
   position: absolute;
   right: calc(var(--space) * 2);
   top: calc(var(--space) * 2);
@@ -1506,7 +1506,7 @@ button.miss-home {
 }
 
 .stage[open] summary::after {
-  content: "−";
+  content: "−" / "";
 }
 
 .stage-name {
@@ -1553,4 +1553,11 @@ a.stage-side:focus-visible {
 
 .stage-sections a {
   color: var(--ink);
+}
+
+/* A U11-and-below side is a name, not a link, so it does not look like one. */
+.stage-side-name {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
 }
