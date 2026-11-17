@@ -1,4 +1,12 @@
 {
-  "season": "",
-  "levels": []
+  "season": "2026/27",
+  "levels": [
+    { "group": "Youth football", "label": "Training", "amount": "£96.00", "period": "a season", "note": "Or 8 monthly payments of £12.00." },
+    { "group": "Youth football", "label": "3-a-side", "amount": "£180.00", "period": "a season", "note": "Or 8 monthly payments of £22.50." },
+    { "group": "Youth football", "label": "5-a-side", "amount": "£216.00", "period": "a season", "note": "Or 8 monthly payments of £27.00." },
+    { "group": "Youth football", "label": "7-a-side", "amount": "£230.00", "period": "a season", "note": "Or 8 monthly payments of £28.75." },
+    { "group": "Youth football", "label": "9-a-side", "amount": "£242.00", "period": "a season", "note": "Or 8 monthly payments of £30.25." },
+    { "group": "Youth football", "label": "11-a-side", "amount": "£252.00", "period": "a season", "note": "Includes the Robins U16 and U18. Or 8 monthly payments of £31.50." },
+    { "group": "Senior football", "label": "Sign-on fee", "amount": "£10.00", "period": "a season", "note": "Plus a fee for each match." }
+  ]
 }

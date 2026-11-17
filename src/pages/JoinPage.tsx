@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ExternalLink } from '../components/ExternalLink';
-import { COPY, FEES_URL, fill, LINKS, SECTIONS, SUBS, subsBySection } from '../content/site';
+import { COPY, FEES_URL, fill, LINKS, SECTIONS, SUBS, subsByGroup } from '../content/site';
 
 export function JoinPage() {
   return (
@@ -34,7 +34,7 @@ export function JoinPage() {
 }
 
 function SubsTable() {
-  const groups = subsBySection();
+  const groups = subsByGroup();
   if (groups.length === 0) return null;
   return (
     <section aria-labelledby="subs-title">

@@ -7,8 +7,8 @@ vi.mock('./content/subs.json', () => ({
   default: {
     season: '2026/27',
     levels: [
-      { sectionId: 'bantams', label: 'U7 to U11', amount: '£15', period: 'a month', note: 'Sample' },
-      { sectionId: 'robins', label: 'First team', amount: '£20', period: 'a month' },
+      { group: 'Bantams', label: 'U7 to U11', amount: '£15', period: 'a month', note: 'Sample' },
+      { group: 'Robins', label: 'First team', amount: '£20', period: 'a month' },
     ],
   },
 }));

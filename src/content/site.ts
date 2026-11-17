@@ -109,32 +109,27 @@ export function sidePath(sectionId: string, slug: string): string {
 }
 
 export interface SubsLevel {
-  /** A section id from `sections.json`, or null for a club-wide line. */
-  sectionId: string | null;
-  /** Who pays it, e.g. "U7 to U11" or "First team". */
+  /** The heading the line sits under, as the club writes it, e.g. "Youth football". */
+  group: string;
+  /** Who pays it, e.g. "7-a-side" or "Sign-on fee". */
   label: string;
-  /** As the club writes it, e.g. "£25". */
+  /** As the club writes it, e.g. "£230.00". */
   amount: string;
-  /** e.g. "a month" or "a season". */
+  /** e.g. "a season". */
   period: string;
+  /** e.g. "Or 8 monthly payments of £28.75." */
   note?: string;
 }
 
-/** Current subs. Empty until the club confirms the amounts; Pay fees then goes straight to payments. */
+/** Current subs. While the list is empty, Pay fees goes straight to payments. */
 export const SUBS: { season: string; levels: readonly SubsLevel[] } = {
   season: subsJson.season,
   levels: subsJson.levels as readonly SubsLevel[],
 };
 
-/** Subs grouped in section order, then any club-wide lines. Empty groups are dropped. */
-export function subsBySection(
-  levels: readonly SubsLevel[] = SUBS.levels,
-): { sectionId: string | null; title: string; levels: SubsLevel[] }[] {
-  const groups = [
-    ...SECTIONS.map((section) => ({ sectionId: section.id as string | null, title: section.name })),
-    { sectionId: null, title: copyJson.join.subsClub },
-  ];
-  return groups
-    .map((group) => ({ ...group, levels: levels.filter((level) => level.sectionId === group.sectionId) }))
-    .filter((group) => group.levels.length > 0);
+/** Subs grouped under their heading, in the order the headings first appear in subs.json. */
+export function subsByGroup(levels: readonly SubsLevel[] = SUBS.levels): { title: string; levels: SubsLevel[] }[] {
+  const groups = new Map<string, SubsLevel[]>();
+  for (const level of levels) groups.set(level.group, [...(groups.get(level.group) ?? []), level]);
+  return [...groups].map(([title, items]) => ({ title, levels: items }));
 }
