@@ -1461,7 +1461,8 @@ button.miss-home {
 /* Subs on the fees page. One table per section. */
 .subs-table {
   width: 100%;
-  border-collapse: collapse;
+  border-collapse: separate;
+  border-spacing: 0;
   margin: calc(var(--space) * 2) 0;
   background: var(--bg-raised);
   border: 1px solid var(--line);

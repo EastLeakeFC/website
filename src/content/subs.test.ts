@@ -1,10 +1,19 @@
 import { describe, expect, it } from 'vitest';
-import { SUBS, subsBySection, type SubsLevel } from './site';
+import { SECTION_IDS, SUBS, subsBySection, type SubsLevel } from './site';
 
 describe('subs', () => {
-  it('ships with no amounts until the club confirms them', () => {
-    expect(SUBS.levels).toEqual([]);
-    expect(subsBySection()).toEqual([]);
+  it('only lists complete lines in subs.json, each under a real section or club-wide', () => {
+    for (const level of SUBS.levels) {
+      for (const field of ['label', 'amount', 'period'] as const) {
+        expect(typeof level[field], `${field} in ${JSON.stringify(level)}`).toBe('string');
+        expect(level[field].trim(), `${field} in ${JSON.stringify(level)}`).not.toBe('');
+      }
+      if (level.note !== undefined) expect(typeof level.note).toBe('string');
+      expect(level.sectionId === null || SECTION_IDS.includes(level.sectionId as never), level.label).toBe(true);
+    }
+    expect(typeof SUBS.season).toBe('string');
+    // Nothing in subs.json is dropped by the grouping.
+    expect(subsBySection().flatMap((group) => group.levels)).toHaveLength(SUBS.levels.length);
   });
 
   it('groups subs in section order, club-wide last, and drops empty sections', () => {

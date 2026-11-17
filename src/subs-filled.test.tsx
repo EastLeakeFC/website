@@ -1,0 +1,64 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { render, screen, within } from '@testing-library/react';
+import { MemoryRouter } from 'react-router-dom';
+
+// Stand-in amounts, to test the page once the club fills in subs.json.
+vi.mock('./content/subs.json', () => ({
+  default: {
+    season: '2026/27',
+    levels: [
+      { sectionId: 'bantams', label: 'U7 to U11', amount: '£15', period: 'a month', note: 'Sample' },
+      { sectionId: 'robins', label: 'First team', amount: '£20', period: 'a month' },
+    ],
+  },
+}));
+
+const { App } = await import('./App');
+const { COPY, FEES_URL } = await import('./content/site');
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+describe('fees page with subs listed', () => {
+  beforeEach(() => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: true, json: async () => ({}) })));
+  });
+
+  afterEach(() => {
+    vi.unstubAllGlobals();
+  });
+
+  it('shows each section’s subs above the payments button', async () => {
+    renderAt('/join');
+    expect(await screen.findByRole('heading', { name: 'Current subs, 2026/27' })).toBeInTheDocument();
+    const bantams = screen.getByRole('table', { name: 'Bantams' });
+    expect(within(bantams).getByRole('rowheader', { name: /U7 to U11/ })).toBeInTheDocument();
+    expect(within(bantams).getByText('£15')).toBeInTheDocument();
+    expect(screen.getByRole('table', { name: 'Robins' })).toBeInTheDocument();
+    expect(screen.queryByRole('table', { name: 'Ladies' })).not.toBeInTheDocument();
+    if (FEES_URL) {
+      expect(screen.getByRole('link', { name: new RegExp(COPY.join.continue) })).toHaveAttribute('href', FEES_URL);
+    }
+  });
+
+  it('sends every Pay fees link to the subs first, as an ordinary link', async () => {
+    renderAt('/club');
+    await screen.findByRole('heading', { level: 1, name: COPY.club.title });
+    const fees = [
+      ...screen.getAllByRole('link', { name: COPY.chrome.payFees }),
+      // The footer and the club page both say "Fees and registration".
+      ...screen.getAllByRole('link', { name: COPY.chrome.footerFees }),
+    ];
+    expect(fees.length).toBeGreaterThanOrEqual(3);
+    for (const link of fees) {
+      expect(link).toHaveAttribute('href', '/join');
+      expect(link).not.toHaveAttribute('target');
+      expect(link.querySelector('.external-mark')).toBeNull();
+    }
+  });
+});
