@@ -3,6 +3,7 @@ import {
   ageGroup,
   fixturesFor,
   fixturesFromFeed,
+  fixtureGroupKey,
   formatMatchDate,
   latestResult,
   latestResults,
@@ -513,5 +514,60 @@ describe('feed mapping', () => {
       google: `https://calendar.google.com/calendar/r?cid=${encodeURIComponent(ics.replace(/^https:/, 'webcal:'))}`,
     });
     expect(sides.find((side) => side.team.includes('U8'))?.calendar).toBeUndefined();
+  });
+
+  it('links a youth side to its league table, not a cup tie that comes after it', () => {
+    const table = (key: string) =>
+      `https://fulltime.thefa.com/table.html?selectedSeason=773286682&selectedFixtureGroupKey=${key}`;
+    const row = (id: string, date: string, key: string, division: string) => ({
+      id,
+      date,
+      time: '10:00',
+      team: 'East Leake Bantams Orange U14',
+      home_away: 'home' as const,
+      opponent: 'Keyworth United',
+      division,
+      league: 'YEL East Midlands Saturday 26/27',
+      league_slug: 'yel-east-midlands-saturday-26-27',
+      team_slug: 'east-leake-bantams-orange-u14',
+      table_url: table(key),
+    });
+    const sides = sidesFor(
+      fixturesFromFeed({
+        results: [
+          row('a', '2026-09-05', '1_921569291', 'U14 Saturday'),
+          row('b', '2026-09-12', '1_130141875', 'U14 Sat Winter Div 2 Silver'),
+          row('c', '2026-09-19', '1_130141875', 'U14 Sat Winter Div 2 Silver'),
+          row('d', '2026-10-03', '1_130141875', 'U14 Sat Winter Div 2 Silver'),
+          row('e', '2026-10-10', '1_921569291', 'U14 Saturday'),
+        ],
+        fixtures: [row('f', '2026-10-24', '2_33035902', 'U14 Sat YEL Shield')],
+      }),
+      NOW,
+    );
+    expect(sides[0]?.tableUrl).toBe(table('1_130141875'));
+    expect(fixtureGroupKey(table('2_33035902'))).toBe('2_33035902');
+  });
+
+  it('still links a cup table when a side has nothing else', () => {
+    const tableUrl = 'https://fulltime.thefa.com/table.html?selectedSeason=1&selectedFixtureGroupKey=2_99';
+    const sides = sidesFor(
+      fixturesFromFeed({
+        fixtures: [
+          {
+            id: 'cup',
+            date: '2026-10-24',
+            time: '10:00',
+            team: 'East Leake Bantams Orange U14',
+            home_away: 'home',
+            opponent: 'Keyworth United',
+            league: 'YEL East Midlands Saturday 26/27',
+            table_url: tableUrl,
+          },
+        ],
+      }),
+      NOW,
+    );
+    expect(sides[0]?.tableUrl).toBe(tableUrl);
   });
 });

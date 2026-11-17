@@ -424,11 +424,48 @@ export function sectionShowsAges(ages: readonly string[], sideCount: number): bo
   return true;
 }
 
+/** Full-Time's `selectedFixtureGroupKey`. `1_…` is a league division, `2_…` a cup with no table. */
+export function fixtureGroupKey(tableUrl: string): string {
+  const match = tableUrl.match(/[?&]selectedFixtureGroupKey=([^&#]+)/);
+  return match ? decodeURIComponent(match[1]) : '';
+}
+
+function isCupTable(tableUrl: string): boolean {
+  return fixtureGroupKey(tableUrl).startsWith('2_');
+}
+
+/**
+ * The table a side's league link opens. A youth side also plays cup ties and
+ * the odd friendly group, so the latest row is often a cup with no table. Take
+ * the league division the side has played most, then the most recent.
+ */
+export function leagueTable(rows: readonly Fixture[]): Fixture | undefined {
+  const byRecent = (a: Fixture, b: Fixture) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
+  const withTable = rows.filter((row) => !row.restricted && row.tableUrl).sort(byRecent);
+  const league = withTable.filter((row) => !isCupTable(row.tableUrl));
+  const pool = league.length > 0 ? league : withTable;
+  const counts = new Map<string, number>();
+  for (const row of pool) {
+    const key = fixtureGroupKey(row.tableUrl) || row.tableUrl;
+    counts.set(key, (counts.get(key) ?? 0) + 1);
+  }
+  let best: Fixture | undefined;
+  let bestCount = 0;
+  for (const row of pool) {
+    const count = counts.get(fixtureGroupKey(row.tableUrl) || row.tableUrl) ?? 0;
+    if (count > bestCount) {
+      best = row;
+      bestCount = count;
+    }
+  }
+  return best;
+}
+
 function publishedLeague(rows: readonly Fixture[]): { league: string; tableUrl: string; leagueSlug: string } {
   const open = rows.filter((row) => !row.restricted);
   const byRecent = (a: Fixture, b: Fixture) => b.date.localeCompare(a.date) || b.time.localeCompare(a.time);
-  const withTable = open.filter((row) => row.tableUrl).sort(byRecent);
-  if (withTable[0]) return { league: withTable[0].leagueName, tableUrl: withTable[0].tableUrl, leagueSlug: withTable[0].leagueSlug };
+  const table = leagueTable(open);
+  if (table) return { league: table.leagueName, tableUrl: table.tableUrl, leagueSlug: table.leagueSlug };
   const named = open.filter((row) => row.leagueName || row.leagueSlug).sort(byRecent);
   return { league: named[0]?.leagueName ?? '', tableUrl: '', leagueSlug: named[0]?.leagueSlug ?? '' };
 }
