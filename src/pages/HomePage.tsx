@@ -4,6 +4,7 @@ import { COPY, SECTIONS } from '../content/site';
 import { Crest } from '../components/Crest';
 import { FixtureRows } from '../components/FixtureRows';
 import { SectionDoors } from '../components/SectionDoors';
+import { StageGroups } from '../components/StageGroups';
 
 function FeaturedNext({ fixtures }: { fixtures: readonly Fixture[] }) {
   return (
@@ -57,6 +58,8 @@ export function HomePage() {
       <section className="wrap doors-section">
         <SectionDoors />
       </section>
+
+      <StageGroups />
 
       {featured.length > 0 ? (
         <section className="wrap result-section">

@@ -76,6 +76,15 @@ an explicit reason, not a quiet addition.
 - Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
+- Under the section doors, the home page groups every side by stage: Girls
+  and Ladies (highlighted, first), then Juniors (U6 to U15), Inters (U16 to
+  U18) and Seniors. These are the stages in the club's core values. Each
+  stage is closed until it is clicked, and the side names only render then.
+  A U11-and-below side is a name, not a link. A girls' side is listed under
+  Girls and Ladies and also under its own age. The stage names, ages and
+  focus lines are all in `src/content/stages.json`. "Inters" is the core
+  values' word and still needs a better one, and the Ladies may become
+  Robins Ladies. Either is a one-line change there.
 
 Teams are filed onto the three doors by the name in the feed: “Bantams” to the
 youth door, “Ladies” to the women’s door, and every other Robins side (first

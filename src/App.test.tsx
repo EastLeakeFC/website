@@ -145,6 +145,19 @@ describe('public site', () => {
     vi.unstubAllGlobals();
   });
 
+  it('groups every side by stage on the home page, with Girls and Ladies first', async () => {
+    renderAt('/');
+    expect(await screen.findByRole('heading', { name: 'Teams by stage' })).toBeInTheDocument();
+    const names = [...document.querySelectorAll('.stage .stage-name')].map((node) => node.textContent);
+    expect(names).toEqual(['Girls and Ladies', 'Juniors · U6 to U15', 'Inters · U16 to U18', 'Seniors · Adults']);
+    expect(document.querySelector('.stage-highlight .stage-name')?.textContent).toBe('Girls and Ladies');
+    expect(screen.queryByRole('link', { name: 'All Robins teams' })).not.toBeInTheDocument();
+    const inters = [...document.querySelectorAll<HTMLDetailsElement>('details.stage')][2]!;
+    inters.open = true;
+    inters.dispatchEvent(new Event('toggle'));
+    expect(await screen.findByRole('link', { name: 'All Robins teams' })).toHaveAttribute('href', '/teams/robins');
+  });
+
   it('keeps the last card when the feed does not answer', async () => {
     localStorage.setItem(
       FEED_CACHE_KEY,
