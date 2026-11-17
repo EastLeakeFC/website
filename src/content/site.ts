@@ -117,6 +117,7 @@ export interface WelfareLink {
 /** The welfare page. The Welfare Officer is read from `committee` by `officerRole`. */
 export const WELFARE = {
   ...welfareJson,
-  documents: welfareJson.documents as readonly WelfareLink[],
+  // `satisfies` checks each entry once there are some; the cast only widens the empty array's type.
+  documents: (welfareJson.documents satisfies readonly WelfareLink[]) as readonly WelfareLink[],
   guidance: welfareJson.guidance satisfies readonly WelfareLink[],
 };

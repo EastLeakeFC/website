@@ -102,7 +102,7 @@ Nothing below is guessed in the UI.
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
 | 9 | Committee @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Role mailboxes are on the page. Managers’ reps, playing fields and football development have none. `admin@` and the Purelymail address are not published |
-| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | Club-wide files: `documents` in `src/content/links.json`. Safeguarding policy and codes: `documents` in `src/content/welfare.json`, which shows a "Club policies" block on `/welfare` once it has an entry | Whoever uploads the file. Do not link a path that 404s. `/welfare` wording is from the draft core values (Play Safe) and needs the Welfare Officer and chair to sign it off |
+| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | Club-wide files: `documents` in `src/content/links.json`. Safeguarding policy and codes: `documents` in `src/content/welfare.json`, which shows a "Club policies" block on `/welfare` once it has an entry | Whoever uploads the file. Do not link a path that 404s. The Play Safe list on `/welfare` is from the draft core values and stays hidden until the Welfare Officer and chair sign it off. Then set `signedOff` to `true` in `welfare.json` |
 
 **Pay fees** opens the current payments page on clubs.touchlinehq.co.uk. It is
 not a form on this site. Replace `feesUrl` with the Team Fee Pay link when

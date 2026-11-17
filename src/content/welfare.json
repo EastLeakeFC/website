@@ -5,6 +5,7 @@
   "officerTitle": "Club Welfare Officer",
   "officerLine": "If something feels wrong, speak to the Club Welfare Officer or another adult you trust at the club.",
   "emergency": "If someone is in immediate danger, call 999.",
+  "signedOff": false,
   "expectTitle": "What we expect",
   "expect": [
     "We follow club safeguarding procedures, FA requirements and relevant Codes of Conduct.",
@@ -19,7 +20,7 @@
     {
       "title": "The Grassroots Code",
       "href": "https://www.englandfootball.com/participate/behaviour/the-grassroots-code",
-      "note": "The five standards the club’s values follow: Enjoy the Game, Give Respect, Be Inclusive, Work Together and Play Safe."
+      "note": "The FA’s five standards for grassroots football: Enjoy the Game, Give Respect, Be Inclusive, Work Together and Play Safe."
     },
     {
       "title": "Respect Codes of Conduct",

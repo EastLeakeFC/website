@@ -27,7 +27,7 @@ export function WelfarePage() {
       {officer ? (
         <>
           <h2 className="block-title block-follow">{WELFARE.officerTitle}</h2>
-          <ul className="committee">
+          <ul className="committee welfare-officer">
             <li>
               <span className="committee-name">{officer.name}</span>
               {emails.map((email) => (
@@ -37,21 +37,26 @@ export function WelfarePage() {
               ))}
             </li>
           </ul>
+          <p className="lede">{WELFARE.officerLine}</p>
         </>
       ) : null}
-      <p className="lede">{WELFARE.officerLine}</p>
       <p className="lede">
         <strong>{WELFARE.emergency}</strong>
       </p>
 
-      <h2 className="block-title block-follow">{WELFARE.expectTitle}</h2>
-      <div className="prose">
-        <ul>
-          {WELFARE.expect.map((line) => (
-            <li key={line}>{line}</li>
-          ))}
-        </ul>
-      </div>
+      {/* Draft wording from the core values. It stays off the page until the Welfare Officer and chair sign it off. */}
+      {WELFARE.signedOff ? (
+        <>
+          <h2 className="block-title block-follow">{WELFARE.expectTitle}</h2>
+          <div className="prose">
+            <ul>
+              {WELFARE.expect.map((line) => (
+                <li key={line}>{line}</li>
+              ))}
+            </ul>
+          </div>
+        </>
+      ) : null}
 
       {WELFARE.documents.length > 0 ? (
         <>
@@ -63,7 +68,7 @@ export function WelfarePage() {
       <h2 className="block-title block-follow">{WELFARE.guidanceTitle}</h2>
       <DocumentCards docs={WELFARE.guidance} />
 
-      <p className="empty">{WELFARE.records}</p>
+      <p className="welfare-records">{WELFARE.records}</p>
     </div>
   );
 }

@@ -538,6 +538,8 @@ describe('public site', () => {
     );
     expect(screen.getByText(/call 999/)).toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Club policies' })).not.toBeInTheDocument();
+    // Draft wording waits for sign-off.
+    expect(screen.queryByRole('heading', { name: 'What we expect' })).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: /Open Respect Codes of Conduct/ })).toHaveAttribute(
       'href',
       'https://thefa.com/get-involved/respect/play-your-part',
