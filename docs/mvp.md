@@ -69,13 +69,6 @@ an explicit reason, not a quiet addition.
   canonical URL. The share image is `public/images/og.png`. Unknown addresses
   return 404. `robots.txt` allows crawling and points at the sitemap. It does
   not disallow `pages.dev`; those hostnames stay `noindex`.
-- No club-wide contact form that stores messages. `/contact` emails
-  `info@eastleakefc.co.uk` and does not keep a copy. The sender’s own
-  address is the reply-to. Children’s names and medical details stay out
-  of it.
-- Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
-- External pitch hire, if the club does it, is a later tool. It is not a page
-  on this MVP.
 - `/pathways` shows the route from junior to senior football, one track for
   boys (Bantams, then Robins U16 and U18, then the Robins) and one for girls
   (Bantams girls' or mixed teams, then mixed teams at U16 and U18, then the
@@ -84,6 +77,13 @@ an explicit reason, not a quiet addition.
   so renaming "Inters" there changes this page too. The step lines are in
   `src/content/pathways.json`. It links from the home page and the club
   page.
+- No club-wide contact form that stores messages. `/contact` emails
+  `info@eastleakefc.co.uk` and does not keep a copy. The sender’s own
+  address is the reply-to. Children’s names and medical details stay out
+  of it.
+- Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
+- External pitch hire, if the club does it, is a later tool. It is not a page
+  on this MVP.
 
 Teams are filed onto the three doors by the name in the feed: “Bantams” to the
 youth door, “Ladies” to the women’s door, and every other Robins side (first

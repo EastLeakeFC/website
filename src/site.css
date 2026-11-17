@@ -1313,6 +1313,81 @@ address {
   }
 }
 
+/* Pathways to senior football: one column per track, a numbered step per stage. */
+.doors-more {
+  margin-top: calc(var(--space) * 2);
+  text-align: center;
+}
+
+.doors-more a,
+.pathway-links a {
+  color: var(--ink);
+}
+
+.pathways {
+  display: grid;
+  gap: calc(var(--space) * 3);
+  margin: calc(var(--space) * 3) 0;
+}
+
+@media (min-width: 800px) {
+  .pathways {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.pathway-steps {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--space) * 2) 0 0;
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.pathway-step {
+  position: relative;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 2);
+}
+
+.pathway-step + .pathway-step::before {
+  content: "↓" / "";
+  position: absolute;
+  top: calc(var(--space) * -3);
+  left: calc(var(--space) * 2);
+  line-height: calc(var(--space) * 3);
+  color: var(--muted);
+}
+
+.pathway-label {
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.pathway-step h3 {
+  margin: 4px 0;
+}
+
+.pathway-step p {
+  margin: 4px 0;
+}
+
+.pathway-focus {
+  color: var(--muted);
+}
+
+.pathway-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -1456,79 +1531,4 @@ button.miss-home {
   .page.miss {
     padding-top: 36px;
   }
-}
-
-/* Pathways to senior football: one column per track, a numbered step per stage. */
-.doors-more {
-  margin-top: calc(var(--space) * 2);
-  text-align: center;
-}
-
-.doors-more a,
-.pathway-links a {
-  color: var(--ink);
-}
-
-.pathways {
-  display: grid;
-  gap: calc(var(--space) * 3);
-  margin: calc(var(--space) * 3) 0;
-}
-
-@media (min-width: 800px) {
-  .pathways {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-.pathway-steps {
-  list-style: none;
-  padding: 0;
-  margin: calc(var(--space) * 2) 0 0;
-  display: grid;
-  gap: calc(var(--space) * 3);
-}
-
-.pathway-step {
-  position: relative;
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
-  border-left: 4px solid var(--accent);
-  border-radius: var(--radius);
-  padding: calc(var(--space) * 2);
-}
-
-.pathway-step + .pathway-step::before {
-  content: "↓" / "";
-  position: absolute;
-  top: calc(var(--space) * -3);
-  left: calc(var(--space) * 2);
-  line-height: calc(var(--space) * 3);
-  color: var(--muted);
-}
-
-.pathway-label {
-  color: var(--faint);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.pathway-step h3 {
-  margin: 4px 0;
-}
-
-.pathway-step p {
-  margin: 4px 0;
-}
-
-.pathway-focus {
-  color: var(--muted);
-}
-
-.pathway-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: calc(var(--space) * 2);
 }
