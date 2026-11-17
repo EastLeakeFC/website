@@ -13,14 +13,15 @@ import { LINKS } from './site';
  */
 export interface FixturesSource {
   id: string;
-  load(fetchImpl?: typeof fetch): Promise<Fixture[]>;
+  /** The signal is aborted when the page no longer needs the card. */
+  load(signal?: AbortSignal): Promise<Fixture[]>;
 }
 
 /** Today's source: the Full-Time scrape at fixtures.touchlinehq.co.uk, via `/api/fixtures`. */
 export const touchlineFeed: FixturesSource = {
   id: 'touchline',
-  async load(fetchImpl = fetch) {
-    const response = await fetchImpl(LINKS.fixturesApi);
+  async load(signal) {
+    const response = await fetch(LINKS.fixturesApi, { signal });
     if (!response.ok) throw new Error(`fixtures ${response.status}`);
     return fixturesFromFeed((await response.json()) as ClubFeed);
   },
