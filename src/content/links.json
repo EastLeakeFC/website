@@ -27,7 +27,8 @@
     "club": "/club",
     "join": "/join",
     "contact": "/contact",
-    "privacy": "/privacy"
+    "privacy": "/privacy",
+    "pathways": "/pathways"
   },
   "nav": [
     { "to": "/", "label": "Home", "end": true },

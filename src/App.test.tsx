@@ -247,7 +247,7 @@ describe('public site', () => {
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
-    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy']) {
+    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/pathways']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
       expect(screen.queryByRole('heading', { name: /squad/i })).not.toBeInTheDocument();
@@ -525,6 +525,26 @@ describe('public site', () => {
       'href',
       'https://fulltime.thefa.com/displayTeam.html?id=822',
     );
+  });
+
+  it('shows a pathway to senior football for boys and for girls', async () => {
+    renderAt('/pathways');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Pathways to senior football' })).toBeInTheDocument();
+    expect(document.title).toBe('Pathways to senior football — East Leake FC');
+    const boys = screen.getByRole('region', { name: 'Boys' });
+    const girls = screen.getByRole('region', { name: 'Girls' });
+    expect([...boys.querySelectorAll('h3')].map((node) => node.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect([...girls.querySelectorAll('h3')].map((node) => node.textContent)).toEqual(['Juniors and Inters', 'Seniors']);
+    expect(girls.textContent).toMatch(/mixed teams, all the way up to U18/);
+    expect(girls.querySelector('a[href="/teams/ladies"]')).not.toBeNull();
+  });
+
+  it('links the pathways from the home page and the club page', async () => {
+    for (const path of ['/', '/club']) {
+      const { unmount } = renderAt(path);
+      expect(await screen.findByRole('link', { name: 'Pathways to senior football' })).toHaveAttribute('href', '/pathways');
+      unmount();
+    }
   });
 
   it('says plainly that registration does not happen on this site', async () => {

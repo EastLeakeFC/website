@@ -7,6 +7,7 @@ import copyJson from './copy.json';
 import linksJson from './links.json';
 import sectionsJson from './sections.json';
 import trainingJson from './training.json';
+import pathwaysJson from './pathways.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -106,3 +107,23 @@ export function teamPath(id: string): string {
 export function sidePath(sectionId: string, slug: string): string {
   return linksJson.routes.side.replace(':sectionId', sectionId).replace(':sideSlug', slug);
 }
+
+export interface PathwayStep {
+  stage: string;
+  ages: string;
+  line: string;
+  focus: string;
+  sectionIds: readonly SectionId[];
+}
+
+export interface PathwayTrack {
+  id: string;
+  name: string;
+  steps: readonly PathwayStep[];
+}
+
+/** Junior to senior routes. Every section id is checked against sections.json in the tests. */
+export const PATHWAYS = {
+  ...pathwaysJson,
+  tracks: pathwaysJson.tracks as readonly PathwayTrack[],
+};

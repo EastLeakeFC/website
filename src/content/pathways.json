@@ -1,0 +1,56 @@
+{
+  "title": "Pathways to senior football",
+  "lede": "One club with a place for everyone. Boys and girls have a route from their first session to the senior side.",
+  "equal": "The club’s values apply equally to boys’ and girls’ football.",
+  "stepLabel": "Step {n}",
+  "sectionLink": "{name} teams",
+  "tracks": [
+    {
+      "id": "boys",
+      "name": "Boys",
+      "steps": [
+        {
+          "stage": "Juniors",
+          "ages": "U6 to U15",
+          "line": "The Bantams, from a first session at U6.",
+          "focus": "Fun, belonging, learning and confidence.",
+          "sectionIds": ["bantams"]
+        },
+        {
+          "stage": "Inters",
+          "ages": "U16 to U18",
+          "line": "The Robins U16 and U18 sides.",
+          "focus": "Independence, identity, teamwork and development.",
+          "sectionIds": ["robins"]
+        },
+        {
+          "stage": "Seniors",
+          "ages": "Adults",
+          "line": "The Robins first team, reserves and vets.",
+          "focus": "Performance, accountability, leadership and community.",
+          "sectionIds": ["robins"]
+        }
+      ]
+    },
+    {
+      "id": "girls",
+      "name": "Girls",
+      "steps": [
+        {
+          "stage": "Juniors and Inters",
+          "ages": "U6 to U18",
+          "line": "Girls’ teams in the Bantams, or mixed teams, all the way up to U18.",
+          "focus": "Fun, belonging and confidence, then independence, teamwork and development.",
+          "sectionIds": ["bantams", "robins"]
+        },
+        {
+          "stage": "Seniors",
+          "ages": "Adults",
+          "line": "East Leake Ladies.",
+          "focus": "Performance, accountability, leadership and community.",
+          "sectionIds": ["ladies"]
+        }
+      ]
+    }
+  ]
+}

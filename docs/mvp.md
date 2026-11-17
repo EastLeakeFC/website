@@ -76,6 +76,12 @@ an explicit reason, not a quiet addition.
 - Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
+- `/pathways` shows the route from junior to senior football, one track for
+  boys (Bantams, then Robins U16 and U18, then the Robins) and one for girls
+  (girls' or mixed teams up to U18, then the Ladies). The stages and focus
+  lines come from the club's core values, and the words are in
+  `src/content/pathways.json`. Every section id there is checked against
+  `sections.json`. It links from the home page and the club page.
 
 Teams are filed onto the three doors by the name in the feed: “Bantams” to the
 youth door, “Ladies” to the women’s door, and every other Robins side (first

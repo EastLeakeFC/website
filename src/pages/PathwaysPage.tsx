@@ -1,0 +1,44 @@
+import { Link } from 'react-router-dom';
+import { COPY, fill, LINKS, PATHWAYS, sectionById, teamPath, type SectionId } from '../content/site';
+
+/** Junior to senior football, one track for boys and one for girls. The words are in pathways.json. */
+export function PathwaysPage() {
+  return (
+    <div className="wrap page">
+      <h1>{PATHWAYS.title}</h1>
+      <p className="lede">{PATHWAYS.lede}</p>
+      <div className="pathways">
+        {PATHWAYS.tracks.map((track) => (
+          <section key={track.id} className="pathway" aria-labelledby={`pathway-${track.id}`}>
+            <h2 id={`pathway-${track.id}`} className="block-title">
+              {track.name}
+            </h2>
+            <ol className="pathway-steps">
+              {track.steps.map((step, index) => (
+                <li key={step.stage} className="pathway-step">
+                  <span className="committee-role">
+                    {fill(PATHWAYS.stepLabel, { n: String(index + 1) })} · {step.ages}
+                  </span>
+                  <h3>{step.stage}</h3>
+                  <p>{step.line}</p>
+                  <p className="pathway-focus">{step.focus}</p>
+                  <p className="pathway-links">
+                    {step.sectionIds.map((id) => (
+                      <Link key={id} to={teamPath(id)}>
+                        {fill(PATHWAYS.sectionLink, { name: sectionById(id as SectionId).name })}
+                      </Link>
+                    ))}
+                  </p>
+                </li>
+              ))}
+            </ol>
+          </section>
+        ))}
+      </div>
+      <p className="lede">{PATHWAYS.equal}</p>
+      <p className="pathway-links">
+        <Link to={LINKS.routes.contact}>{COPY.club.contact}</Link>
+      </p>
+    </div>
+  );
+}

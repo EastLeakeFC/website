@@ -6,6 +6,7 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { JoinPage } from './pages/JoinPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { PathwaysPage } from './pages/PathwaysPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TeamPage } from './pages/TeamPage';
 import { SidePage } from './pages/SidePage';
@@ -26,6 +27,7 @@ export function App() {
           <Route path={LINKS.routes.join} element={<JoinPage />} />
           <Route path={LINKS.routes.contact} element={<ContactPage />} />
           <Route path={LINKS.routes.privacy} element={<PrivacyPage />} />
+          <Route path={LINKS.routes.pathways} element={<PathwaysPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
