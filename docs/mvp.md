@@ -89,6 +89,10 @@ an explicit reason, not a quiet addition.
   Changing it is one line there. The Girls and Ladies wording, and this
   block's heading, are in `src/content/teamsByStage.json`. The Ladies may
   become Robins Ladies, and that is also one line.
+- `/welfare` is public information only: the Welfare Officer (read from
+  `committee` by role), the Play Safe expectations, the FA guidance and, once
+  uploaded, the club's own policies. Safeguarding records, DBS checks and
+  reporting stay off this site. Its words are all in `src/content/welfare.json`.
 
 Teams are filed onto the three doors by the name in the feed: “Bantams” to the
 youth door, “Ladies” to the women’s door, and every other Robins side (first
@@ -111,7 +115,7 @@ Nothing below is guessed in the UI.
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
 | 9 | Committee @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Role mailboxes are on the page. Managers’ reps, playing fields and football development have none. `admin@` and the Purelymail address are not published |
-| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | `documents` in `src/content/links.json` | Whoever uploads the file. Do not link a path that 404s |
+| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | Club-wide files: `documents` in `src/content/links.json`. Safeguarding policy and codes: `documents` in `src/content/welfare.json`, which shows a "Club policies" block on `/welfare` once it has an entry | Whoever uploads the file. Do not link a path that 404s. The Play Safe list on `/welfare` is from the draft core values and stays hidden until the Welfare Officer and chair sign it off. Then set `signedOff` to `true` in `welfare.json` |
 
 **Pay fees** opens the current payments page on clubs.touchlinehq.co.uk. It is
 not a form on this site. Replace `feesUrl` with the Team Fee Pay link when
@@ -128,6 +132,43 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 - [ ] Read the privacy page once before this is the live site. It now says the contact form emails `info@` and keeps nothing.
 - [ ] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop. The menu is portalled onto the page so it sits above the content.
 - [ ] Leave clubsPlatform in place until Team Fee Pay is actually collecting, then stop sending anyone there to pay.
+
+## Fixtures: what is shown, and swapping the source
+
+Stakeholders were open to other ways of showing fixtures (issue #7). This is
+where the display stands, so any change starts from it:
+
+- **Home page**: the next match for the Robins and the Ladies only, and only
+  inside the next 7 days. Every Bantams match would swamp that list, so the
+  Bantams have no next match here. The latest scores from the last 7 days
+  are for every published side, so the Bantams U12 and over do show there.
+- **Section page**: published fixtures in the next 7 days, results from the
+  last 7 days, and a card per side grouped by age.
+- **Side page**: that side's next match and latest score, its league table,
+  its Full-Time page and its Touchline calendar.
+- **The full season** stays on FA Full-Time. The site links out and does not
+  copy it.
+
+The card is loaded through one adapter, `src/content/fixturesSource.ts`, and
+`fixturesSource` in `src/content/links.json` picks it (`touchline` today).
+To move to a new fixtures app, either:
+
+1. Serve the same JSON shape as the Touchline feed and point `feedUrl` at it.
+   This needs no code change. `functions/api/fixtures.ts` passes the body
+   through as it is. The feed must still carry `fulltime_url`, `table_url`,
+   `fixture_url`, `team_slug` and `league_slug`, because side pages build
+   their links from them. Point `calendarBase` at the new app's calendars
+   too, or the calendar links stay on Touchline.
+2. Or add a `FixturesSource` next to `touchlineFeed` that returns `Fixture[]`,
+   register it in `SOURCES`, and set `fixturesSource` to its id. `load(signal)`
+   gets an `AbortSignal` that the provider aborts when the page goes. A bad
+   id loses the fixture card, not the site, and each source keeps its own
+   cached card. If the new app is on another host, add a Pages function for
+   it the same way, because the CSP is `connect-src 'self'`.
+
+Either way, the youth rule still applies. U11 and below get no opponent,
+venue, score or table. `fixturesFromFeed` enforces this today, so a new
+adapter maps through it or does the same.
 
 ## What is already safe to edit
 

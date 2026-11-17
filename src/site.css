@@ -1561,3 +1561,14 @@ a.stage-side:focus-visible {
   background: transparent;
   color: var(--muted);
 }
+
+/* Welfare page: one officer, so the card takes the full row, and the records line is plain muted text. */
+.welfare-officer {
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 36rem;
+}
+
+.welfare-records {
+  color: var(--muted);
+  margin-top: calc(var(--space) * 3);
+}
