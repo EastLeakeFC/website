@@ -108,6 +108,7 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 
 - [ ] Answer the open decisions above before this replaces the holding page on `main`.
 - [ ] Replace `feesUrl` with the club’s Team Fee Pay link when that is collecting. Until then it stays on the current payments page.
+- [ ] Add the current subs to `levels` in `src/content/subs.json` (`sectionId`, `label`, `amount`, `period`, optional `note`) and set `season`. They show on `/join` above the payments button, and every Pay fees link then opens `/join` first. While the list is empty, Pay fees goes straight to payments.
 - [ ] Add a mailbox for any committee role that still has none, if the club wants one published. Do not add phone numbers, `admin@`, or the Purelymail address.
 - [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `documents`. The Bantams matchday sheet is already linked.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.

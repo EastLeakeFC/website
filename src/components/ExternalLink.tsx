@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { IconExternalLink } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
-import { COPY, FEES_URL, LINKS } from '../content/site';
+import { COPY, FEES_URL, LINKS, SUBS } from '../content/site';
 
 export function ExternalLink({
   href,
@@ -65,7 +65,8 @@ export function FeesLink({
   onClick?: () => void;
 }) {
   const label = children ?? COPY.chrome.payFees;
-  if (FEES_URL) {
+  // With subs listed, Pay fees shows them first on the fees page, which links on to payments.
+  if (FEES_URL && SUBS.levels.length === 0) {
     return (
       <ExternalLink className={className} href={FEES_URL} onClick={onClick}>
         {label}

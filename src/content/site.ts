@@ -7,6 +7,7 @@ import copyJson from './copy.json';
 import linksJson from './links.json';
 import sectionsJson from './sections.json';
 import trainingJson from './training.json';
+import subsJson from './subs.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -105,4 +106,35 @@ export function teamPath(id: string): string {
 
 export function sidePath(sectionId: string, slug: string): string {
   return linksJson.routes.side.replace(':sectionId', sectionId).replace(':sideSlug', slug);
+}
+
+export interface SubsLevel {
+  /** A section id from `sections.json`, or null for a club-wide line. */
+  sectionId: string | null;
+  /** Who pays it, e.g. "U7 to U11" or "First team". */
+  label: string;
+  /** As the club writes it, e.g. "£25". */
+  amount: string;
+  /** e.g. "a month" or "a season". */
+  period: string;
+  note?: string;
+}
+
+/** Current subs. Empty until the club confirms the amounts; Pay fees then goes straight to payments. */
+export const SUBS: { season: string; levels: readonly SubsLevel[] } = {
+  season: subsJson.season,
+  levels: subsJson.levels as readonly SubsLevel[],
+};
+
+/** Subs grouped in section order, then any club-wide lines. Empty groups are dropped. */
+export function subsBySection(
+  levels: readonly SubsLevel[] = SUBS.levels,
+): { sectionId: string | null; title: string; levels: SubsLevel[] }[] {
+  const groups = [
+    ...SECTIONS.map((section) => ({ sectionId: section.id as string | null, title: section.name })),
+    { sectionId: null, title: copyJson.join.subsClub },
+  ];
+  return groups
+    .map((group) => ({ ...group, levels: levels.filter((level) => level.sectionId === group.sectionId) }))
+    .filter((group) => group.levels.length > 0);
 }
