@@ -1,0 +1,36 @@
+{
+  "title": "Welfare and safeguarding",
+  "lede": "The wellbeing of players comes first. Everyone has a part to play in keeping football safe.",
+  "officerRole": "Welfare Officer",
+  "officerTitle": "Club Welfare Officer",
+  "officerLine": "If something feels wrong, speak to the Club Welfare Officer or another adult you trust at the club.",
+  "emergency": "If someone is in immediate danger, call 999.",
+  "expectTitle": "What we expect",
+  "expect": [
+    "We follow club safeguarding procedures, FA requirements and relevant Codes of Conduct.",
+    "We speak to the Club Welfare Officer or an appropriate trusted person if something feels wrong.",
+    "We use appropriate boundaries and communication, including online, and report concerns promptly.",
+    "We promote safe, fair play and never put winning ahead of a person’s welfare."
+  ],
+  "documentsTitle": "Club policies",
+  "documents": [],
+  "guidanceTitle": "FA guidance",
+  "guidance": [
+    {
+      "title": "The Grassroots Code",
+      "href": "https://www.englandfootball.com/participate/behaviour/the-grassroots-code",
+      "note": "The five standards the club’s values follow: Enjoy the Game, Give Respect, Be Inclusive, Work Together and Play Safe."
+    },
+    {
+      "title": "Respect Codes of Conduct",
+      "href": "https://thefa.com/get-involved/respect/play-your-part",
+      "note": "Codes for young players, adult players, coaches, parents and carers, and match officials."
+    },
+    {
+      "title": "FA safeguarding framework",
+      "href": "https://www.thefa.com/football-rules-governance/safeguarding/section-1-footballs-safeguarding-framework",
+      "note": "How football keeps children and adults at risk safe."
+    }
+  ],
+  "records": "Safeguarding records, DBS checks and player details are not kept on this website."
+}

@@ -1,6 +1,7 @@
 import copy from './copy.json';
 import links from './links.json';
 import sections from './sections.json';
+import welfare from './welfare.json';
 
 export const OG_IMAGE_PATH = '/images/og.png';
 export const OG_IMAGE_WIDTH = '1200';
@@ -59,6 +60,12 @@ export function publicPages(): readonly PageMeta[] {
       path: links.routes.privacy,
       title: documentTitle(copy.privacy.title),
       description: copy.privacy.intro,
+      index: true,
+    },
+    {
+      path: links.routes.welfare,
+      title: documentTitle(welfare.title),
+      description: welfare.lede,
       index: true,
     },
   ];

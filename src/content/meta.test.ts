@@ -29,6 +29,7 @@ describe('page meta', () => {
       '/join',
       '/contact',
       '/privacy',
+      '/welfare',
     ]);
     expect(metaForPath('/teams/bantams')?.title).toBe('Bantams — East Leake FC');
     expect(canonicalUrl('/teams/bantams/')).toBe('https://eastleakefc.co.uk/teams/bantams');

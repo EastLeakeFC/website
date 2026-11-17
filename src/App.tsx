@@ -10,6 +10,7 @@ import { PrivacyPage } from './pages/PrivacyPage';
 import { TeamPage } from './pages/TeamPage';
 import { SidePage } from './pages/SidePage';
 import { VisitPage } from './pages/VisitPage';
+import { WelfarePage } from './pages/WelfarePage';
 import { LINKS } from './content/site';
 
 export function App() {
@@ -26,6 +27,7 @@ export function App() {
           <Route path={LINKS.routes.join} element={<JoinPage />} />
           <Route path={LINKS.routes.contact} element={<ContactPage />} />
           <Route path={LINKS.routes.privacy} element={<PrivacyPage />} />
+          <Route path={LINKS.routes.welfare} element={<WelfarePage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

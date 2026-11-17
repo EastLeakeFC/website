@@ -7,6 +7,7 @@ import copyJson from './copy.json';
 import linksJson from './links.json';
 import sectionsJson from './sections.json';
 import trainingJson from './training.json';
+import welfareJson from './welfare.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -106,3 +107,16 @@ export function teamPath(id: string): string {
 export function sidePath(sectionId: string, slug: string): string {
   return linksJson.routes.side.replace(':sectionId', sectionId).replace(':sideSlug', slug);
 }
+
+export interface WelfareLink {
+  title: string;
+  href: string;
+  note: string;
+}
+
+/** The welfare page. The Welfare Officer is read from `committee` by `officerRole`. */
+export const WELFARE = {
+  ...welfareJson,
+  documents: welfareJson.documents as readonly WelfareLink[],
+  guidance: welfareJson.guidance satisfies readonly WelfareLink[],
+};
