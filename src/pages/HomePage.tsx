@@ -87,6 +87,10 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="wrap doors-section">
+        <SectionDoors />
+      </section>
+
       {featured.length > 0 ? (
         <section className="wrap result-section" aria-labelledby="featured-title">
           <h2 className="block-title" id="featured-title">
@@ -96,10 +100,6 @@ export function HomePage() {
           <FeaturedTeams teams={featured} />
         </section>
       ) : null}
-
-      <section className="wrap doors-section">
-        <SectionDoors />
-      </section>
 
       <section className="wrap find-band-section" aria-labelledby="find-band-title">
         <div className="find-band">

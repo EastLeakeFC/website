@@ -260,11 +260,11 @@ describe('public site', () => {
     // Neutral about who plays: no Ladies, no leagues.
     expect(screen.getByText('U16 to U18 and seniors.')).toBeInTheDocument();
     expect(screen.getByText('Youth & Inters')).toBeInTheDocument();
-    // Hero, featured teams, section doors, the Find a team band, then the last 7 days.
+    // Hero, section doors, featured teams, the Find a team band, then the last 7 days.
     const order = [
       screen.getByRole('heading', { level: 1, name: 'East Leake FC' }),
-      screen.getByRole('heading', { level: 2, name: 'Featured teams' }),
       screen.getByRole('link', { name: 'Bantams' }),
+      screen.getByRole('heading', { level: 2, name: 'Featured teams' }),
       screen.getByRole('heading', { level: 2, name: 'Looking for a team?' }),
       screen.getByRole('heading', { level: 2, name: 'Last 7 days' }),
     ];

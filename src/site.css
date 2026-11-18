@@ -503,6 +503,29 @@ a.fixture-row .external-mark {
   text-decoration: underline;
 }
 
+/* Side by side, the two cards share rows: name, last result, next game, link. */
+@media (min-width: 800px) {
+  .featured-teams {
+    row-gap: 0;
+  }
+
+  .featured-teams > li,
+  .featured-teams .featured-card {
+    display: grid;
+    grid-row: span 4;
+    grid-template-rows: subgrid;
+    align-items: start;
+  }
+
+  .featured-teams .featured-card {
+    padding-bottom: 0;
+  }
+
+  .featured-teams .featured-more {
+    justify-self: start;
+  }
+}
+
 .fixture-rows {
   list-style: none;
   margin: 4px 0 0;
