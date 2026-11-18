@@ -74,7 +74,7 @@ export function HomePage() {
               <li key={stage.id}>
                 <Link className="stage-card" to={`${LINKS.routes.findTeam}?stage=${stage.id}`}>
                   <span className="stage-card-kicker">
-                    {sectionById(stage.sectionId).name} · {stage.ages}
+                    {stage.sectionIds.map((id) => sectionById(id).name).join(' & ')} · {stage.ages}
                   </span>
                   <span className="stage-card-name">{stage.name}</span>
                   <span className="stage-card-focus">{stage.teamsLine}</span>

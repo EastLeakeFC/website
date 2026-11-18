@@ -102,7 +102,8 @@ an explicit reason, not a quiet addition.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
 - Under the hero, a "Looking for a team?" band has a Find a team button and
-  three stage cards (Juniors · Bantams, Inters · Robins, Seniors · Robins).
+  three stage cards (Juniors · Bantams, Inters · Bantams & Robins, Seniors ·
+  Robins).
   Each card opens `/find-a-team?stage=…`. It lists no teams. Below it are
   two section cards, Bantams and Robins (the Robins card names the Ladies),
   and their words are in `home.sectionCards` in `copy.json`. The Ladies page

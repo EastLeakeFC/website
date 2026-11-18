@@ -151,8 +151,8 @@ describe('public site', () => {
     expect(within(band).getByRole('link', { name: /Find a team/ })).toHaveAttribute('href', '/find-a-team');
     const cards = within(band).getAllByRole('link').filter((link) => link.classList.contains('stage-card'));
     expect(cards.map((card) => [card.textContent, card.getAttribute('href')])).toEqual([
-      ['Bantams · U6 to U15JuniorsGirls’ and mixed teams', '/find-a-team?stage=juniors'],
-      ['Robins · U16 to U18IntersMixed teams', '/find-a-team?stage=inters'],
+      ['Bantams · U6 to U12JuniorsGirls’ and mixed teams', '/find-a-team?stage=juniors'],
+      ['Bantams & Robins · U13 to U18IntersMixed 11-a-side teams', '/find-a-team?stage=inters'],
       ['Robins · AdultsSeniorsMen’s teams and the Ladies', '/find-a-team?stage=seniors'],
     ]);
     // No team names on the home page; they live on Find a team.
