@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fixturesFor, fixturesFromFeed, sidesFor, type FeedRow } from './fixtures';
-import { FIND_A_TEAM, SECTION_IDS, STAGE_LIST } from './site';
-import { findTeams, finderAges, stageForAge, tagTeam } from './teams';
+import { SECTION_IDS, STAGE_LIST } from './site';
+import { buildPathway, finderAges, stageForAge, stageSections, tagTeam, type Who } from './teams';
 
 const NOW = new Date(2026, 9, 13, 12, 0, 0);
 
@@ -18,6 +18,7 @@ const NAMES = [
   'East Leake FC U10 Bantams Girls Red',
   'East Leake Bantams Blue U12',
   'East Leake Bantams Orange U14',
+  'East Leake Bantams Black U15 Sun',
   'East Leake Robins Black U16 Sat',
   'East Leake Robins Blue U18 Sun',
   'East Leake Robins Purple U18 Sat',
@@ -31,37 +32,40 @@ const fixtures = fixturesFromFeed({ fixtures: NAMES.map(row) });
 const teams = SECTION_IDS.flatMap((id) => sidesFor(fixturesFor(fixtures, id), NOW)).map(tagTeam);
 const names = (list: readonly { name: string }[]) => list.map((team) => team.name);
 
-describe('find a team: data', () => {
-  it('only names stages from stages.json and sections from sections.json', () => {
-    const stageIds = STAGE_LIST.map((stage) => stage.id);
-    for (const stage of STAGE_LIST) expect(SECTION_IDS).toContain(stage.sectionId);
-    for (const track of FIND_A_TEAM.tracks) {
-      for (const step of track.steps) {
-        expect(stageIds).toContain(step.stage);
-        for (const id of step.sectionIds) expect(SECTION_IDS).toContain(id);
-      }
-    }
+/** Each pathway stage as [stage, current, [[group label, team names, hint?]]]. */
+function shape(age: string, who: Who | null) {
+  return buildPathway(teams, age, who).stages.map(({ stage, current, groups }) => [
+    stage.id,
+    current,
+    groups.map((group) => (group.hint ? [group.label, names(group.teams), group.hint] : [group.label, names(group.teams)])),
+  ]);
+}
+
+const INTERS_MIXED = [
+  'East Leake Bantams Orange U14',
+  'East Leake Bantams Black U15 Sun',
+  'East Leake Robins Black U16 Sat',
+  'East Leake Robins Blue U18 Sun',
+  'East Leake Robins Purple U18 Sat',
+];
+const MEN = ['East Leake Robins', 'East Leake Robins Reserves', 'East Leake FC Robins Vets'];
+const NO_GIRLS_STAGE = 'No girls-only teams at this stage yet. Girls play in the mixed teams.';
+
+describe('find a team: stages', () => {
+  it('reads every stage from stages.json, with real sections', () => {
+    for (const stage of STAGE_LIST) for (const id of stage.sectionIds) expect(SECTION_IDS).toContain(id);
+    expect(STAGE_LIST.map((stage) => stage.id)).toEqual(['juniors', 'inters', 'seniors']);
   });
 
-  it('runs each route through the stages in order, once each, ending at Seniors', () => {
-    const order = STAGE_LIST.map((stage) => stage.id);
-    expect(FIND_A_TEAM.tracks.map((track) => track.id)).toEqual(['boys', 'girls']);
-    for (const track of FIND_A_TEAM.tracks) {
-      const stages = track.steps.map((step) => step.stage);
-      expect(new Set(stages).size).toBe(stages.length);
-      expect([...stages].sort((a, b) => order.indexOf(a) - order.indexOf(b))).toEqual(stages);
-      expect(stages.at(-1)).toBe('seniors');
-    }
-  });
-
-  it('offers U6 to U18 and Adult, from the stage config', () => {
+  it('makes Inters every 11-a-side team at U18 and below: U13 to U18, Bantams and Robins', () => {
     expect(finderAges()).toEqual([
       'U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15', 'U16', 'U17', 'U18', 'Adult',
     ]);
-    expect(stageForAge(15).id).toBe('juniors');
-    expect(stageForAge(16).id).toBe('inters');
+    expect(stageForAge(12).id).toBe('juniors');
+    expect(stageForAge(13).id).toBe('inters');
     expect(stageForAge(18).id).toBe('inters');
     expect(stageForAge(null).id).toBe('seniors');
+    expect(stageForAge(15).sectionIds).toEqual(['bantams', 'robins']);
   });
 });
 
@@ -73,6 +77,7 @@ describe('find a team: tagging', () => {
     };
     expect(tag('East Leake FC U10 Bantams Girls Red')).toEqual(['juniors', 'bantams', 'girls', 'U10']);
     expect(tag('East Leake Bantams Orange U10')).toEqual(['juniors', 'bantams', 'mixed', 'U10']);
+    expect(tag('East Leake Bantams Orange U14')).toEqual(['inters', 'bantams', 'mixed', 'U14']);
     expect(tag('East Leake Robins Blue U18 Sun')).toEqual(['inters', 'robins', 'mixed', 'U18']);
     expect(tag('East Leake Robins Reserves')).toEqual(['seniors', 'robins', 'men', undefined]);
     // The Ladies are a Robins senior women's team.
@@ -80,69 +85,83 @@ describe('find a team: tagging', () => {
   });
 });
 
-describe('find a team: the finder', () => {
-  it('shows a girl her girls’ teams and the mixed teams at her age, then the next step', () => {
-    const result = findTeams(teams, 'U10', 'girl');
-    expect(result.stage.name).toBe('Juniors');
-    expect(result.stage.sectionId).toBe('bantams');
-    expect(result.groups.map((group) => [group.label, names(group.teams)])).toEqual([
-      ['Girls’ teams', ['East Leake FC U10 Bantams Girls Orange', 'East Leake FC U10 Bantams Girls Red']],
-      ['Mixed teams', ['East Leake Bantams Orange U10']],
+describe('find a team: the pathway follows who and age', () => {
+  it('a boy at U6: only mixed teams, from Juniors to the senior men', () => {
+    expect(shape('U6', 'boy')).toEqual([
+      ['juniors', true, [['Mixed teams', [], 'U6 is training only, with no matches. Ask the club about sessions.']]],
+      ['inters', false, [['Mixed teams', INTERS_MIXED]]],
+      ['seniors', false, [['Men’s teams', MEN]]],
     ]);
-    expect(result.next).toBe('Inters at U16, with the Robins (mixed teams).');
   });
 
-  it('tells a girl when there is no girls-only team at her age, and still shows mixed teams', () => {
-    const result = findTeams(teams, 'U12', 'girl');
-    const [girls, mixed] = result.groups;
-    expect(girls!.teams).toEqual([]);
-    expect(girls!.hint).toBe('No girls-only team at U12 yet. Girls are welcome in every mixed team.');
-    expect(names(mixed!.teams)).toEqual(['East Leake Bantams Blue U12']);
-  });
-
-  it('shows a boy the mixed teams, with no girls’ group', () => {
-    const result = findTeams(teams, 'U10', 'boy');
-    expect(result.groups.map((group) => group.label)).toEqual(['Mixed teams']);
-  });
-
-  it('puts inters in the Robins mixed teams, and says the Ladies come next for a girl', () => {
-    const girl = findTeams(teams, 'U18', 'girl');
-    expect(girl.stage.name).toBe('Inters');
-    expect(girl.stage.sectionId).toBe('robins');
-    const mixed = girl.groups.find((group) => group.format === 'mixed')!;
-    expect(names(mixed.teams)).toEqual(['East Leake Robins Blue U18 Sun', 'East Leake Robins Purple U18 Sat']);
-    expect(girl.next).toBe('Seniors: the Ladies.');
-    expect(findTeams(teams, 'U16', 'boy').next).toBe('Seniors: the Robins first team, reserves or vets.');
-  });
-
-  it('says so when an age has no team, and that U6 is training only', () => {
-    expect(findTeams(teams, 'U17', 'boy').groups[0]!.hint).toMatch(/No team at U17/);
-    expect(findTeams(teams, 'U6', 'boy').groups[0]!.hint).toBe(
-      'U6 is training only, with no matches. Ask the club about sessions.',
-    );
-  });
-
-  it('shows adults the women’s or men’s teams, and only the Ladies as women’s', () => {
-    const woman = findTeams(teams, 'Adult', 'girl');
-    expect(woman.groups.map((group) => [group.label, names(group.teams)])).toEqual([
-      ['Women’s team', ['East Leake FC Ladies']],
+  it('a boy at U15: his U15 mixed teams in Inters, then the senior men', () => {
+    expect(shape('U15', 'boy')).toEqual([
+      ['inters', true, [['Mixed teams', ['East Leake Bantams Black U15 Sun']]]],
+      ['seniors', false, [['Men’s teams', MEN]]],
     ]);
-    expect(woman.allTeamsSection).toBe('ladies');
-    const man = findTeams(teams, 'Adult', 'boy');
-    expect(man.groups.map((group) => [group.label, names(group.teams)])).toEqual([
-      ['Men’s teams', ['East Leake Robins', 'East Leake Robins Reserves', 'East Leake FC Robins Vets']],
-    ]);
-    expect(man.allTeamsSection).toBe('robins');
   });
 
-  it('gives a stage, section and next step for every age, with and without who', () => {
+  it('a girl at U10: girls’ and mixed teams from Juniors, up to the Ladies', () => {
+    expect(shape('U10', 'girl')).toEqual([
+      [
+        'juniors',
+        true,
+        [
+          ['Girls’ teams', ['East Leake FC U10 Bantams Girls Orange', 'East Leake FC U10 Bantams Girls Red']],
+          ['Mixed teams', ['East Leake Bantams Orange U10']],
+        ],
+      ],
+      ['inters', false, [['Girls’ teams', [], NO_GIRLS_STAGE], ['Mixed teams', INTERS_MIXED]]],
+      ['seniors', false, [['Women’s team', ['East Leake FC Ladies']]]],
+    ]);
+  });
+
+  it('a girl at U15: girls’ and mixed teams in Inters, then the Ladies', () => {
+    expect(shape('U15', 'girl')).toEqual([
+      [
+        'inters',
+        true,
+        [
+          ['Girls’ teams', [], 'No girls-only team at U15 yet. Girls are welcome in every mixed team.'],
+          ['Mixed teams', ['East Leake Bantams Black U15 Sun']],
+        ],
+      ],
+      ['seniors', false, [['Women’s team', ['East Leake FC Ladies']]]],
+    ]);
+  });
+
+  it('an adult: only the senior sides for them', () => {
+    expect(shape('Adult', 'boy')).toEqual([['seniors', true, [['Men’s teams', MEN]]]]);
+    expect(shape('Adult', 'girl')).toEqual([['seniors', true, [['Women’s team', ['East Leake FC Ladies']]]]]);
+    expect(shape('Adult', null)).toEqual([
+      ['seniors', true, [['Women’s team', ['East Leake FC Ladies']], ['Men’s teams', MEN]]],
+    ]);
+  });
+
+  it('with nothing chosen, the whole pathway with every team', () => {
+    const all = buildPathway(teams, '', null).stages;
+    expect(all.map((stage) => [stage.stage.id, stage.current])).toEqual([
+      ['juniors', false],
+      ['inters', false],
+      ['seniors', false],
+    ]);
+    expect(all.flatMap((stage) => stage.groups.flatMap((group) => group.teams))).toHaveLength(NAMES.length);
+  });
+
+  it('gives every age and who at least one group at each stage', () => {
     for (const age of finderAges()) {
       for (const who of ['girl', 'boy', null] as const) {
-        const result = findTeams(teams, age, who);
-        expect(result.stage, `${age} ${who}`).toBeTruthy();
-        expect(result.next.length, `${age} ${who}`).toBeGreaterThan(0);
-        expect(result.groups.length, `${age} ${who}`).toBeGreaterThan(0);
+        for (const stage of buildPathway(teams, age, who).stages) {
+          expect(stage.groups.length, `${age} ${who} ${stage.stage.id}`).toBeGreaterThan(0);
+        }
       }
     }
+  });
+
+  it('links a woman’s senior stage to the Ladies page', () => {
+    const seniors = STAGE_LIST.at(-1)!;
+    expect(stageSections(seniors, 'girl')).toEqual(['ladies']);
+    expect(stageSections(seniors, 'boy')).toEqual(['robins']);
+    expect(stageSections(STAGE_LIST[1]!, null)).toEqual(['bantams', 'robins']);
   });
 });

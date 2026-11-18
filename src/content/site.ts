@@ -137,9 +137,11 @@ export interface Stage {
   minAge: number | null;
   maxAge: number | null;
   focus: string;
-  /** The section that runs this stage: Bantams for juniors, Robins after that. */
-  sectionId: SectionId;
-  /** Short format tags for the stage card, e.g. "Girls", "Mixed". */
+  /** How the stage plays, e.g. "11-a-side." */
+  playing: string;
+  /** The sections whose teams make up this stage, youngest first. */
+  sectionIds: readonly SectionId[];
+  /** Short format tags for a stage card, e.g. "Girls", "Mixed". */
   formats: readonly string[];
   /** One line on who plays, e.g. "Girls’ and mixed teams". */
   teamsLine: string;
@@ -153,25 +155,5 @@ export function stageById(id: string): Stage {
   return stage;
 }
 
-export interface PathwayStep {
-  /** An id from stages.json. */
-  stage: string;
-  line: string;
-  sectionIds: readonly SectionId[];
-}
-
-export interface PathwayTrack {
-  id: string;
-  name: string;
-  steps: readonly PathwayStep[];
-}
-
-/**
- * The Find a team page's words and its boys' and girls' routes. JSON imports
- * widen ids to plain strings, so these casts check nothing: findATeam.test.ts
- * checks every id against sections.json and stages.json.
- */
-export const FIND_A_TEAM = {
-  ...findATeamJson,
-  tracks: findATeamJson.tracks as readonly PathwayTrack[],
-};
+/** The Find a team page's words. */
+export const FIND_A_TEAM = findATeamJson;

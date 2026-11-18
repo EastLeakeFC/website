@@ -70,24 +70,30 @@ an explicit reason, not a quiet addition.
   canonical URL. The share image is `public/images/og.png`. Unknown addresses
   return 404. `robots.txt` allows crawling and points at the sitemap. It does
   not disallow `pages.dev`; those hostnames stay `noindex`.
-- `/find-a-team` is the one page that places a player. A finder takes who's
-  playing (girl or boy) and their age group this season (U6 to U18, or
-  Adult). It answers with the stage and section (e.g. Juniors · Bantams), the
-  matching teams grouped by format (girls', boys', mixed, women's, men's),
-  and the next step up. `?who=girl|boy` and `?age=U10` preselect it, and
-  `?stage=juniors|inters|seniors` highlights that stage's card. Below it sit
-  the three stage cards, under Bantams and Robins brackets, and the boys' and
-  girls' routes up through the club. `/pathways` redirects here.
+- `/find-a-team` is the one page that places a player. Choose who's playing
+  (girl or boy) and their age group this season (U6 to U18, or Adult), and
+  the pathway below follows. It starts at the stage they're in now, marked
+  "You are here" with that age's teams, then shows every stage above it with
+  the teams they could play in. A boy sees mixed (and any boys') teams, then
+  the men's sides. A girl sees girls' and mixed teams, then the Ladies. With
+  nothing chosen, it shows the whole pathway with every team. `?who=girl|boy`
+  and `?age=U10` preselect it, and `?stage=juniors|inters|seniors` on its own
+  highlights that stage. `/pathways` redirects here.
+- The stages: **Juniors** U6 to U12 (small-sided, Bantams), **Inters** U13
+  to U18 (every 11-a-side team at U18 and below: the Bantams U13 to U15 and
+  the Robins U16 and U18), **Seniors** (the Robins men's sides and the
+  Ladies). The 11-a-side line is FA youth format, from U13. If the club's
+  sides change format at another age, move `minAge` in `stages.json`.
 - Teams are never listed by hand. `src/content/teams.ts` tags each side the
-  feed sends with its stage (from its age), section (from the stage) and
-  format (from its name: "Girls", "Boys", the Ladies as women, and adult
-  sides as men; everything else is mixed). A girl always sees the mixed
-  teams too, and an age with no girls-only team says so. The Ladies only
-  appear as the Robins' senior women's team.
+  feed sends with its stage (from its age), section and format (from its
+  name: "Girls", "Boys", the Ladies as women, and adult sides as men;
+  everything else is mixed). A girl always sees the mixed teams too, and a
+  stage or age with no girls-only team says so. The Ladies only appear as
+  the Robins' senior women's team.
 - `src/content/stages.json` is the one place a stage's name, ages, focus
-  line, section and formats are written. Every page that names a stage reads
-  it, so renaming "Inters" is one line there. The finder's words and the
-  routes up are in `src/content/findATeam.json`.
+  line, sections and formats are written. Every page that names a stage
+  reads it, so renaming "Inters" is one line there. The page's words are in
+  `src/content/findATeam.json`.
 - No club-wide contact form that stores messages. `/contact` emails
   `info@eastleakefc.co.uk` and does not keep a copy. The sender’s own
   address is the reply-to. Children’s names and medical details stay out
