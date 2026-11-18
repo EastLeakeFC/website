@@ -1648,7 +1648,8 @@ a.team-chip:focus-visible {
   font-weight: 600;
 }
 
-#pathway {
+#pathway,
+.pathway-step {
   scroll-margin-top: calc(var(--header-h) + var(--space) * 2);
 }
 

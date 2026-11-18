@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
 import { ageGroup, fixturesFor, shortTeam, sidesFor } from '../content/fixtures';
@@ -7,6 +7,11 @@ import { TrainingGroups } from '../components/TrainingGroups';
 import { buildPathway, finderAges, stageForAge, stageSections, tagTeam, type Team, type Who } from '../content/teams';
 
 const AGES = finderAges();
+
+/** The id of a stage in the pathway, e.g. `stage-inters`. */
+function stageAnchor(id: string): string {
+  return `stage-${id}`;
+}
 
 function isWho(value: string | null): value is Who {
   return value === 'girl' || value === 'boy';
@@ -41,7 +46,6 @@ export function FindATeamPage() {
   const showTeams = teamsParam === 'on' ? true : teamsParam === 'off' ? false : Boolean(age);
   const stageParam = params.get('stage');
   const highlighted = !age ? (STAGE_LIST.find((stage) => stage.id === stageParam)?.id ?? null) : null;
-  const pathwayRef = useRef<HTMLElement>(null);
 
   const teams = useMemo(() => {
     if (status !== 'ready') return [];
@@ -50,8 +54,17 @@ export function FindATeamPage() {
   }, [status, fixtures]);
 
   useEffect(() => {
-    // `?stage=` on its own points at that stage in the pathway.
-    if (highlighted) pathwayRef.current?.scrollIntoView?.({ block: 'start' });
+    // `?stage=` on its own scrolls to that stage. Wait a frame: the shell
+    // scrolls a new page to the top after this effect has run.
+    if (!highlighted) return;
+    const frame = requestAnimationFrame(() => {
+      const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      document.getElementById(stageAnchor(highlighted))?.scrollIntoView?.({
+        block: 'start',
+        behavior: reduce ? 'auto' : 'smooth',
+      });
+    });
+    return () => cancelAnimationFrame(frame);
   }, [highlighted]);
 
   function update(key: 'who' | 'age' | 'teams', value: string) {
@@ -125,7 +138,7 @@ export function FindATeamPage() {
         </div>
       </section>
 
-      <section id="pathway" ref={pathwayRef} className="pathway-section" aria-labelledby="pathway-title">
+      <section id="pathway" className="pathway-section" aria-labelledby="pathway-title">
         <h2 id="pathway-title" className="block-title">
           {FIND_A_TEAM.pathwayTitle}
         </h2>
@@ -139,6 +152,7 @@ export function FindATeamPage() {
             return (
               <li
                 key={stage.id}
+                id={stageAnchor(stage.id)}
                 className={active ? 'pathway-step pathway-step-active' : 'pathway-step'}
                 aria-current={current ? 'step' : undefined}
               >

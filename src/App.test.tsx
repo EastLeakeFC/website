@@ -651,6 +651,21 @@ describe('public site', () => {
     expect(steps[1]).toHaveTextContent('U14 to U18 · Bantams & Robins');
   });
 
+  it('scrolls to the stage from ?stage=, not the top of the pathway', async () => {
+    const scrolled: Element[] = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this);
+    };
+    try {
+      renderAt('/club/find-a-team?stage=seniors');
+      await waitFor(() => expect(scrolled.map((element) => element.id)).toEqual(['stage-seniors']));
+      expect(scrolled[0]).toHaveClass('pathway-step-active');
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
+  });
+
   it('keeps Find a team and the club pages under /club, with a club sub-nav on each', async () => {
     const pages: [string, string][] = [
       ['/club', 'The club'],
