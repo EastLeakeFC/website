@@ -49,7 +49,16 @@
       { "sectionId": "bantams", "kicker": "Youth & Inters", "line": "U6 to U15." },
       { "sectionId": "robins", "kicker": "Inters & Seniors", "line": "U16 to U18 and seniors." }
     ],
-    "latest": "Last 7 days"
+    "latest": "Last 7 days",
+    "featured": {
+      "title": "Featured teams",
+      "lede": "Our senior sides at a glance: the Robins first team and the Ladies.",
+      "next": "Next game",
+      "last": "Last result",
+      "none": "No game listed.",
+      "noResult": "No result yet.",
+      "more": "{team} page"
+    }
   },
   "teams": {
     "title": "Teams",
