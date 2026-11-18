@@ -145,6 +145,22 @@ describe('public site', () => {
     vi.unstubAllGlobals();
   });
 
+  it('sends people looking for a team into Find a team by stage, without listing teams', async () => {
+    renderAt('/');
+    const band = await screen.findByRole('region', { name: 'Looking for a team?' });
+    expect(within(band).getByRole('link', { name: /Find a team/ })).toHaveAttribute('href', '/find-a-team');
+    const cards = within(band).getAllByRole('link').filter((link) => link.classList.contains('stage-card'));
+    expect(cards.map((card) => [card.textContent, card.getAttribute('href')])).toEqual([
+      ['Bantams · U6 to U13JuniorsGirls’ and mixed teams', '/find-a-team?stage=juniors'],
+      ['Bantams & Robins · U14 to U18IntersMixed 11-a-side teams', '/find-a-team?stage=inters'],
+      ['Robins · AdultsSeniorsMen’s teams and the Ladies', '/find-a-team?stage=seniors'],
+    ]);
+    // No team names on the home page; they live on Find a team.
+    expect(within(band).queryByText(/Bantams White U12/)).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Teams by stage' })).not.toBeInTheDocument();
+    expect(screen.getByRole('navigation', { name: 'Primary' })).toHaveTextContent('Find a team');
+  });
+
   it('keeps the last card when the feed does not answer', async () => {
     localStorage.setItem(
       FEED_CACHE_KEY,
@@ -222,11 +238,11 @@ describe('public site', () => {
     }
   });
 
-  it('opens on the next named fixture and gives the three sections equal doors', async () => {
+  it('opens on the next named fixture and gives the Bantams and Robins a door each', async () => {
     renderAt('/');
 
     expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
-    expect(screen.getByRole('heading', { level: 2, name: 'Bantams, Ladies, Robins.' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 2, name: 'Bantams & Robins.' })).toBeInTheDocument();
     expect(screen.getAllByText('We are')).toHaveLength(1);
     expect(screen.getByText('Ashland Rovers')).toBeInTheDocument();
     expect(screen.getByText('Ravenshead Reds')).toBeInTheDocument();
@@ -236,12 +252,19 @@ describe('public site', () => {
     expect(screen.queryByText('Keyworth United')).not.toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.getByRole('link', { name: 'Bantams' })).toHaveAttribute('href', '/teams/bantams');
-    expect(screen.getByRole('link', { name: 'Ladies' })).toHaveAttribute('href', '/teams/ladies');
     expect(screen.getByRole('link', { name: 'Robins' })).toHaveAttribute('href', '/teams/robins');
+    // The Ladies are part of the Robins: no door, crest or nav item of their own on the home page.
+    expect(screen.queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
+    expect(screen.queryByAltText('East Leake Ladies crest')).not.toBeInTheDocument();
+    expect(screen.getByText('U16 to U18, first team, reserves, vets and Ladies.')).toBeInTheDocument();
+    expect(screen.getByText('Youth & Inters')).toBeInTheDocument();
+    // The section doors come straight after the hero, then the Find a team band.
+    const doors = screen.getByRole('link', { name: 'Bantams' });
+    const band = screen.getByRole('heading', { level: 2, name: 'Looking for a team?' });
+    expect(doors.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     expect(screen.queryByRole('link', { name: 'Fixtures' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Teams' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'All fixtures' })).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Ladies' }).querySelector('img')).toHaveAttribute('src', '/images/ladies.png');
     expect(screen.getByAltText('East Leake Bantams F.C. crest')).toBeInTheDocument();
     expect(screen.getByAltText('East Leake Robins Football Club crest')).toBeInTheDocument();
   });
@@ -289,14 +312,12 @@ describe('public site', () => {
 
   it('cycles the section themes and leaves the theme alone when you move', async () => {
     renderAt('/');
-    fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Ladies.' }));
-    expect(document.documentElement).toHaveAttribute('data-theme', 'ladies');
-    expect(localStorage.getItem('eastleake-theme')).toBe('ladies');
-    fireEvent.click(screen.getByRole('button', { name: 'Ladies theme. Switch to Robins.' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Robins.' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
+    expect(localStorage.getItem('eastleake-theme')).toBe('robins');
     fireEvent.click(screen.getByRole('button', { name: 'Robins theme. Switch to Bantams.' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
-    fireEvent.click(await screen.findByRole('link', { name: 'Ladies' }));
+    fireEvent.click(await screen.findByRole('link', { name: 'Robins' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
   });
 
@@ -315,22 +336,28 @@ describe('public site', () => {
   });
 
   it('ignores a theme it does not know and writes the real one back', () => {
-    localStorage.setItem('eastleake-theme', 'ladies');
+    localStorage.setItem('eastleake-theme', 'robins');
     renderAt('/?theme=purple&ref=fb');
-    expect(document.documentElement).toHaveAttribute('data-theme', 'ladies');
-    expect(address()).toBe('/?theme=ladies&ref=fb');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
+    expect(address()).toBe('/?theme=robins&ref=fb');
+  });
+
+  it('opens an old Ladies theme link as Robins and rewrites the address', () => {
+    renderAt('/teams/ladies?theme=ladies');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
+    expect(address()).toBe('/teams/ladies?theme=robins');
   });
 
   it('puts the theme in the address, follows switches, and keeps it as you move', async () => {
     renderAt('/');
     expect(address()).toBe('/?theme=bantams');
-    fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Ladies.' }));
-    expect(address()).toBe('/?theme=ladies');
-    fireEvent.click(screen.getByRole('button', { name: 'Ladies theme. Switch to Robins.' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Bantams theme. Switch to Robins.' }));
     expect(address()).toBe('/?theme=robins');
-    fireEvent.click(await screen.findByRole('link', { name: 'Ladies' }));
-    expect(address()).toBe('/teams/ladies?theme=robins');
-    expect(document.documentElement).toHaveAttribute('data-theme', 'robins');
+    fireEvent.click(screen.getByRole('button', { name: 'Robins theme. Switch to Bantams.' }));
+    expect(address()).toBe('/?theme=bantams');
+    fireEvent.click(await screen.findByRole('link', { name: 'Robins' }));
+    expect(address()).toBe('/teams/robins?theme=bantams');
+    expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
   });
 
   it('sends Pay fees to the current payments page', () => {

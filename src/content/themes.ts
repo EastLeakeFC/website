@@ -1,23 +1,31 @@
-/** Section themes. The ids are the section slugs. */
+/**
+ * Section themes. The ids are the section slugs. The Ladies are part of the
+ * Robins, so their page, and an old `ladies` theme, use the Robins theme.
+ */
 
-export const THEMES = ['bantams', 'ladies', 'robins'] as const;
+export const THEMES = ['bantams', 'robins'] as const;
 
 export type ThemeId = (typeof THEMES)[number];
 
 export const THEME_KEY = 'eastleake-theme';
 
-/** The query parameter that carries a theme in a shared link, e.g. `?theme=ladies`. */
+/** The query parameter that carries a theme in a shared link, e.g. `?theme=robins`. */
 export const THEME_PARAM = 'theme';
 
 /** Browser chrome colour. Matches the page ground of each theme. */
 export const THEME_COLOR: Record<ThemeId, string> = {
   bantams: '#0d0d0d',
-  ladies: '#1c1016',
   robins: '#f5f5f5',
 };
 
 export function isThemeId(value: string | null | undefined): value is ThemeId {
-  return value === 'bantams' || value === 'ladies' || value === 'robins';
+  return value === 'bantams' || value === 'robins';
+}
+
+/** A theme from a link, the saved choice or a section slug. The retired Ladies theme is Robins now. */
+function toTheme(value: string | null | undefined): ThemeId | null {
+  if (value === 'ladies') return 'robins';
+  return isThemeId(value) ? value : null;
 }
 
 export function nextTheme(theme: ThemeId): ThemeId {
@@ -31,7 +39,7 @@ export function nextTheme(theme: ThemeId): ThemeId {
  */
 export function themeFromSearch(search: string): ThemeId | null {
   const value = new URLSearchParams(search).get(THEME_PARAM)?.trim().toLowerCase();
-  return isThemeId(value) ? value : null;
+  return toTheme(value);
 }
 
 /** `search` with `?theme=` set to `theme`, keeping any other parameters. */
@@ -50,8 +58,8 @@ export function themeForLanding(pathname: string, stored: string | null, search 
   const linked = themeFromSearch(search);
   if (linked) return linked;
   const match = pathname.match(/^\/teams\/(bantams|ladies|robins)(?:\/|$)/);
-  if (match && isThemeId(match[1])) return match[1];
+  const section = toTheme(match?.[1]);
+  if (section) return section;
   if (stored === 'light') return 'robins';
-  if (isThemeId(stored)) return stored;
-  return 'bantams';
+  return toTheme(stored) ?? 'bantams';
 }

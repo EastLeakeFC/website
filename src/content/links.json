@@ -35,6 +35,7 @@
   },
   "nav": [
     { "to": "/", "label": "Home", "end": true },
+    { "to": "/find-a-team", "label": "Find a team", "end": false },
     { "to": "/visit", "label": "Find us", "end": false },
     { "to": "/club", "label": "Club", "end": false },
     { "to": "/contact", "label": "Contact", "end": false }
