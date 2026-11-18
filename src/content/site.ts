@@ -8,6 +8,8 @@ import linksJson from './links.json';
 import sectionsJson from './sections.json';
 import trainingJson from './training.json';
 import welfareJson from './welfare.json';
+import findATeamJson from './findATeam.json';
+import stagesJson from './stages.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -120,4 +122,56 @@ export const WELFARE = {
   // `satisfies` checks each entry once there are some; the cast only widens the empty array's type.
   documents: (welfareJson.documents satisfies readonly WelfareLink[]) as readonly WelfareLink[],
   guidance: welfareJson.guidance satisfies readonly WelfareLink[],
+};
+
+/**
+ * A stage from the club's core values. stages.json is the one place its name,
+ * ages, focus line, section and team formats are written, so a rename there
+ * (a better word than "Inters", say) reaches every page that names a stage.
+ */
+export interface Stage {
+  id: string;
+  name: string;
+  ages: string;
+  /** Null on both ends means the adults: sides with no age in their name. */
+  minAge: number | null;
+  maxAge: number | null;
+  focus: string;
+  /** The section that runs this stage: Bantams for juniors, Robins after that. */
+  sectionId: SectionId;
+  /** Short format tags for the stage card, e.g. "Girls", "Mixed". */
+  formats: readonly string[];
+  /** One line on who plays, e.g. "Girls’ and mixed teams". */
+  teamsLine: string;
+}
+
+export const STAGE_LIST: readonly Stage[] = stagesJson.stages as readonly Stage[];
+
+export function stageById(id: string): Stage {
+  const stage = STAGE_LIST.find((item) => item.id === id);
+  if (!stage) throw new Error(`Unknown stage "${id}"`);
+  return stage;
+}
+
+export interface PathwayStep {
+  /** An id from stages.json. */
+  stage: string;
+  line: string;
+  sectionIds: readonly SectionId[];
+}
+
+export interface PathwayTrack {
+  id: string;
+  name: string;
+  steps: readonly PathwayStep[];
+}
+
+/**
+ * The Find a team page's words and its boys' and girls' routes. JSON imports
+ * widen ids to plain strings, so these casts check nothing: findATeam.test.ts
+ * checks every id against sections.json and stages.json.
+ */
+export const FIND_A_TEAM = {
+  ...findATeamJson,
+  tracks: findATeamJson.tracks as readonly PathwayTrack[],
 };

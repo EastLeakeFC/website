@@ -6,7 +6,10 @@
       "ages": "U6 to U15",
       "minAge": 6,
       "maxAge": 15,
-      "focus": "Fun, belonging, learning and confidence."
+      "focus": "Fun, belonging, learning and confidence.",
+      "sectionId": "bantams",
+      "formats": ["Girls", "Mixed"],
+      "teamsLine": "Girls’ and mixed teams"
     },
     {
       "id": "inters",
@@ -14,7 +17,10 @@
       "ages": "U16 to U18",
       "minAge": 16,
       "maxAge": 18,
-      "focus": "Independence, identity, teamwork and development."
+      "focus": "Independence, identity, teamwork and development.",
+      "sectionId": "robins",
+      "formats": ["Mixed"],
+      "teamsLine": "Mixed teams"
     },
     {
       "id": "seniors",
@@ -22,7 +28,10 @@
       "ages": "Adults",
       "minAge": null,
       "maxAge": null,
-      "focus": "Performance, accountability, leadership and community."
+      "focus": "Performance, accountability, leadership and community.",
+      "sectionId": "robins",
+      "formats": ["Men", "Women"],
+      "teamsLine": "Men’s teams and the Ladies"
     }
   ]
 }

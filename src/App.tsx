@@ -1,4 +1,4 @@
-import { Navigate, Route, Routes } from 'react-router-dom';
+import { Navigate, Route, Routes, useLocation } from 'react-router-dom';
 import { Shell } from './components/Shell';
 import { FixturesProvider } from './content/FixturesProvider';
 import { ClubPage } from './pages/ClubPage';
@@ -6,6 +6,7 @@ import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
 import { JoinPage } from './pages/JoinPage';
 import { NotFoundPage } from './pages/NotFoundPage';
+import { FindATeamPage } from './pages/FindATeamPage';
 import { PrivacyPage } from './pages/PrivacyPage';
 import { TeamPage } from './pages/TeamPage';
 import { SidePage } from './pages/SidePage';
@@ -28,9 +29,17 @@ export function App() {
           <Route path={LINKS.routes.contact} element={<ContactPage />} />
           <Route path={LINKS.routes.privacy} element={<PrivacyPage />} />
           <Route path={LINKS.routes.welfare} element={<WelfarePage />} />
+          <Route path={LINKS.routes.findTeam} element={<FindATeamPage />} />
+          <Route path={LINKS.routes.pathways} element={<PathwaysRedirect />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>
     </FixturesProvider>
   );
+}
+
+/** The old pathways page is part of Find a team now. Keep the query, so `?theme=` survives. */
+function PathwaysRedirect() {
+  const { search } = useLocation();
+  return <Navigate to={{ pathname: LINKS.routes.findTeam, search }} replace />;
 }

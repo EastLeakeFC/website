@@ -1,6 +1,7 @@
 import { useFixtures } from '../content/FixturesProvider';
 import { featuredFixtures, formatMatchDate, inLastDays, inNextDays, latestResults, shortTeam, tie, type Fixture } from '../content/fixtures';
-import { COPY, SECTIONS } from '../content/site';
+import { Link } from 'react-router-dom';
+import { COPY, LINKS, SECTIONS } from '../content/site';
 import { Crest } from '../components/Crest';
 import { FixtureRows } from '../components/FixtureRows';
 import { SectionDoors } from '../components/SectionDoors';
@@ -57,6 +58,9 @@ export function HomePage() {
 
       <section className="wrap doors-section">
         <SectionDoors />
+        <p className="doors-more">
+          <Link to={LINKS.routes.findTeam}>{COPY.club.findTeam}</Link>
+        </p>
       </section>
 
       <StageGroups />
