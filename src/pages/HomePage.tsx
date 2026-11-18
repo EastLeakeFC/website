@@ -58,7 +58,7 @@ export function HomePage() {
       <section className="wrap doors-section">
         <SectionDoors />
         <p className="doors-more">
-          <Link to={LINKS.routes.pathways}>{COPY.club.pathways}</Link>
+          <Link to={LINKS.routes.findTeam}>{COPY.club.findTeam}</Link>
         </p>
       </section>
 

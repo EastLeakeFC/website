@@ -247,7 +247,7 @@ describe('public site', () => {
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
-    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/welfare', '/pathways']) {
+    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/welfare', '/find-a-team']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
       expect(screen.queryByRole('heading', { name: /squad/i })).not.toBeInTheDocument();
@@ -546,25 +546,62 @@ describe('public site', () => {
     );
   });
 
-  it('shows a pathway to senior football for boys and for girls', async () => {
-    renderAt('/pathways');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Pathways to senior football' })).toBeInTheDocument();
-    expect(document.title).toBe('Pathways to senior football — East Leake FC');
-    const boys = screen.getByRole('region', { name: 'Boys' });
-    const girls = screen.getByRole('region', { name: 'Girls' });
-    const steps = (track: HTMLElement) => [...track.querySelectorAll('h3')].map((node) => node.textContent);
-    expect(steps(boys)).toEqual(['Juniors', 'Inters', 'Seniors']);
-    expect(steps(girls)).toEqual(['Juniors', 'Inters', 'Seniors']);
-    expect(girls.textContent).toMatch(/Mixed teams at U16 and U18/);
-    expect(within(boys).getByRole('link', { name: 'Bantams page' })).toHaveAttribute('href', '/teams/bantams');
-    expect(within(girls).getByRole('link', { name: 'Ladies page' })).toHaveAttribute('href', '/teams/ladies');
-    expect(within(girls).getByText('Step 2 · U16 to U18')).toBeInTheDocument();
+  it('finds a team from who is playing and their age group, and keeps the answer in the address', async () => {
+    renderAt('/find-a-team');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Find a team' })).toBeInTheDocument();
+    expect(document.title).toBe('Find a team — East Leake FC');
+    const result = document.querySelector('[aria-live="polite"]') as HTMLElement;
+    expect(result).toHaveTextContent('Choose an age group to see the teams.');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Girl' }));
+    expect(screen.getByRole('button', { name: 'Girl' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.change(screen.getByLabelText('Age group this season'), { target: { value: 'U12' } });
+
+    expect(await within(result).findByText('Juniors')).toBeInTheDocument();
+    expect(result).toHaveTextContent('Juniors · Bantams');
+    expect(within(result).getByText('No girls-only team at U12 yet. Girls are welcome in every mixed team.')).toBeInTheDocument();
+    expect(within(result).getByRole('link', { name: 'Bantams White U12' })).toHaveAttribute(
+      'href',
+      '/teams/bantams/east-leake-bantams-white-u12',
+    );
+    expect(result).toHaveTextContent('Next: Inters at U16, with the Robins (mixed teams).');
+    expect(address()).toMatch(/who=girl/);
+    expect(address()).toMatch(/age=U12/);
   });
 
-  it('links the pathways from the home page and the club page', async () => {
+  it('opens on an answer from a shared link, and lists the Ladies only as a Robins women’s team', async () => {
+    renderAt('/find-a-team?who=girl&age=Adult');
+    await screen.findByRole('heading', { level: 1, name: 'Find a team' });
+    const result = document.querySelector('[aria-live="polite"]') as HTMLElement;
+    expect(await within(result).findByText('Women’s team')).toBeInTheDocument();
+    expect(result).toHaveTextContent('Seniors · Robins');
+    expect(within(result).getByRole('link', { name: 'Ladies' })).toBeInTheDocument();
+    expect(within(result).queryByText('Men’s teams')).not.toBeInTheDocument();
+  });
+
+  it('points at one stage from ?stage=, and shows the three stages with the routes up', async () => {
+    renderAt('/find-a-team?stage=inters');
+    const stages = await screen.findByRole('region', { name: 'Three stages, one club' });
+    const cards = within(stages).getAllByRole('link', { name: /See .* teams/ });
+    expect(cards.map((card) => card.querySelector('.stage-card-name')?.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(cards[1]).toHaveAttribute('aria-current', 'true');
+    expect(cards[0]).toHaveAttribute('href', '/teams/bantams');
+    expect(cards[2]).toHaveAttribute('href', '/teams/robins');
+    const girls = screen.getByRole('region', { name: 'Girls' });
+    expect([...girls.querySelectorAll('h4')].map((node) => node.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(girls).toHaveTextContent('Mixed teams at U16 and U18');
+  });
+
+  it('sends the old pathways address to Find a team', async () => {
+    renderAt('/pathways');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Find a team' })).toBeInTheDocument();
+    expect(address()).toMatch(/^\/find-a-team/);
+  });
+
+  it('links Find a team from the home page and the club page', async () => {
     for (const path of ['/', '/club']) {
       const { unmount } = renderAt(path);
-      expect(await screen.findByRole('link', { name: 'Pathways to senior football' })).toHaveAttribute('href', '/pathways');
+      expect(await screen.findByRole('link', { name: 'Find a team' })).toHaveAttribute('href', '/find-a-team');
       unmount();
     }
   });

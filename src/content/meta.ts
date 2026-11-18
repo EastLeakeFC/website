@@ -2,7 +2,7 @@ import copy from './copy.json';
 import links from './links.json';
 import sections from './sections.json';
 import welfare from './welfare.json';
-import pathways from './pathways.json';
+import findATeam from './findATeam.json';
 
 export const OG_IMAGE_PATH = '/images/og.png';
 export const OG_IMAGE_WIDTH = '1200';
@@ -70,9 +70,9 @@ export function publicPages(): readonly PageMeta[] {
       index: true,
     },
     {
-      path: links.routes.pathways,
-      title: documentTitle(pathways.title),
-      description: pathways.lede,
+      path: links.routes.findTeam,
+      title: documentTitle(findATeam.title),
+      description: findATeam.lede,
       index: true,
     },
   ];
@@ -120,9 +120,14 @@ export function ogImageUrl(): string {
   return `${links.canonicalOrigin}${OG_IMAGE_PATH}`;
 }
 
-/** `/teams` has no page of its own. Send it home, on whatever host served it. */
+/**
+ * Addresses with no page of their own, on whatever host served them: `/teams`
+ * goes home, and the old `/pathways` page is now part of Find a team.
+ */
 export function redirectTarget(pathname: string, origin: string): string | null {
-  if (normalisePath(pathname) === links.routes.teams) return `${origin}/`;
+  const path = normalisePath(pathname);
+  if (path === links.routes.teams) return `${origin}/`;
+  if (path === links.routes.pathways) return `${origin}${links.routes.findTeam}`;
   return null;
 }
 

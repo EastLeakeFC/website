@@ -69,14 +69,24 @@ an explicit reason, not a quiet addition.
   canonical URL. The share image is `public/images/og.png`. Unknown addresses
   return 404. `robots.txt` allows crawling and points at the sitemap. It does
   not disallow `pages.dev`; those hostnames stay `noindex`.
-- `/pathways` shows the route from junior to senior football, one track for
-  boys (Bantams, then Robins U16 and U18, then the Robins) and one for girls
-  (Bantams girls' or mixed teams, then mixed teams at U16 and U18, then the
-  Ladies). Each step names a stage by id. The stage's name, ages and focus
-  line come from `src/content/stages.json`, the one place they are written,
-  so renaming "Inters" there changes this page too. The step lines are in
-  `src/content/pathways.json`. It links from the home page and the club
-  page.
+- `/find-a-team` is the one page that places a player. A finder takes who's
+  playing (girl or boy) and their age group this season (U6 to U18, or
+  Adult). It answers with the stage and section (e.g. Juniors · Bantams), the
+  matching teams grouped by format (girls', boys', mixed, women's, men's),
+  and the next step up. `?who=girl|boy` and `?age=U10` preselect it, and
+  `?stage=juniors|inters|seniors` highlights that stage's card. Below it sit
+  the three stage cards, under Bantams and Robins brackets, and the boys' and
+  girls' routes up through the club. `/pathways` redirects here.
+- Teams are never listed by hand. `src/content/teams.ts` tags each side the
+  feed sends with its stage (from its age), section (from the stage) and
+  format (from its name: "Girls", "Boys", the Ladies as women, and adult
+  sides as men; everything else is mixed). A girl always sees the mixed
+  teams too, and an age with no girls-only team says so. The Ladies only
+  appear as the Robins' senior women's team.
+- `src/content/stages.json` is the one place a stage's name, ages, focus
+  line, section and formats are written. Every page that names a stage reads
+  it, so renaming "Inters" is one line there. The finder's words and the
+  routes up are in `src/content/findATeam.json`.
 - No club-wide contact form that stores messages. `/contact` emails
   `info@eastleakefc.co.uk` and does not keep a copy. The sender’s own
   address is the reply-to. Children’s names and medical details stay out
