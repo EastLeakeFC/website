@@ -26,19 +26,27 @@
     "side": "/teams/:sectionId/:sideSlug",
     "visit": "/visit",
     "club": "/club",
-    "join": "/join",
+    "join": "/club/fees",
     "contact": "/contact",
-    "privacy": "/privacy",
-    "welfare": "/welfare",
-    "findTeam": "/find-a-team",
-    "pathways": "/pathways"
+    "privacy": "/club/privacy",
+    "welfare": "/club/welfare",
+    "findTeam": "/club/find-a-team",
+    "committee": "/club/committee",
+    "documents": "/club/documents"
   },
   "nav": [
     { "to": "/", "label": "Home", "end": true },
-    { "to": "/find-a-team", "label": "Find a team", "end": false },
     { "to": "/visit", "label": "Find us", "end": false },
     { "to": "/club", "label": "Club", "end": false },
     { "to": "/contact", "label": "Contact", "end": false }
+  ],
+  "clubNav": [
+    { "to": "/club", "label": "Overview", "end": true },
+    { "to": "/club/find-a-team", "label": "Find a team", "end": false },
+    { "to": "/club/committee", "label": "Committee", "end": false },
+    { "to": "/club/documents", "label": "Documents", "end": false },
+    { "to": "/club/welfare", "label": "Welfare", "end": false },
+    { "to": "/club/fees", "label": "Fees", "end": false }
   ],
   "ground": {
     "name": "East Leake Playing Fields",
@@ -54,7 +62,7 @@
     },
     {
       "title": "Privacy",
-      "href": "/privacy",
+      "href": "/club/privacy",
       "note": "Privacy notice for this website.",
       "image": false
     }

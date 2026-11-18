@@ -34,7 +34,7 @@ describe('fees page with subs listed', () => {
   });
 
   it('shows each section’s subs above the payments button', async () => {
-    renderAt('/join');
+    renderAt('/club/fees');
     expect(await screen.findByRole('heading', { name: 'Current subs, 2026/27' })).toBeInTheDocument();
     const bantams = screen.getByRole('table', { name: 'Bantams' });
     expect(within(bantams).getByRole('rowheader', { name: /U7 to U11/ })).toBeInTheDocument();
@@ -51,12 +51,12 @@ describe('fees page with subs listed', () => {
     await screen.findByRole('heading', { level: 1, name: COPY.club.title });
     const fees = [
       ...screen.getAllByRole('link', { name: COPY.chrome.payFees }),
-      // The footer and the club page both say "Fees and registration".
-      ...screen.getAllByRole('link', { name: COPY.chrome.footerFees }),
+      // The footer link and the club overview card both start "Fees and registration".
+      ...screen.getAllByRole('link', { name: new RegExp(`^${COPY.chrome.footerFees}`) }),
     ];
     expect(fees.length).toBeGreaterThanOrEqual(3);
     for (const link of fees) {
-      expect(link).toHaveAttribute('href', '/join');
+      expect(link).toHaveAttribute('href', '/club/fees');
       expect(link).not.toHaveAttribute('target');
       expect(link.querySelector('.external-mark')).toBeNull();
     }

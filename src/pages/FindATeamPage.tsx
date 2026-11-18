@@ -2,7 +2,8 @@ import { useEffect, useMemo, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useFixtures } from '../content/FixturesProvider';
 import { ageGroup, fixturesFor, shortTeam, sidesFor } from '../content/fixtures';
-import { COPY, FIND_A_TEAM, fill, LINKS, sectionById, SECTION_IDS, sidePath, STAGE_LIST, teamPath } from '../content/site';
+import { COPY, FIND_A_TEAM, fill, LINKS, sectionById, SECTION_IDS, sidePath, STAGE_LIST, teamPath, TRAINING } from '../content/site';
+import { TrainingGroups } from '../components/TrainingGroups';
 import { buildPathway, finderAges, stageForAge, stageSections, tagTeam, type Team, type Who } from '../content/teams';
 
 const AGES = finderAges();
@@ -189,6 +190,16 @@ export function FindATeamPage() {
           })}
         </ol>
       </section>
+
+      {TRAINING.length > 0 ? (
+        <section aria-labelledby="training-title">
+          <h2 id="training-title" className="block-title block-follow">
+            {COPY.teams.trainingTitle}
+          </h2>
+          <p className="lede">{COPY.teams.trainingLede}</p>
+          <TrainingGroups groups={TRAINING} />
+        </section>
+      ) : null}
 
       <p className="lede">{FIND_A_TEAM.equal}</p>
       <p className="pathway-links">

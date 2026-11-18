@@ -25,13 +25,16 @@ describe('page meta', () => {
       '/teams/ladies',
       '/teams/robins',
       '/visit',
-      '/club',
-      '/join',
       '/contact',
-      '/privacy',
-      '/welfare',
-      '/find-a-team',
+      '/club',
+      '/club/find-a-team',
+      '/club/committee',
+      '/club/documents',
+      '/club/welfare',
+      '/club/fees',
+      '/club/privacy',
     ]);
+    expect(metaForPath('/club/committee')?.title).toBe('Committee — East Leake FC');
     expect(metaForPath('/teams/bantams')?.title).toBe('Bantams — East Leake FC');
     expect(canonicalUrl('/teams/bantams/')).toBe('https://eastleakefc.co.uk/teams/bantams');
     expect(ogImageUrl()).toBe('https://eastleakefc.co.uk/images/og.png');
@@ -58,7 +61,7 @@ describe('page meta', () => {
 
   it('sends /teams home on the host that was asked', () => {
     expect(redirectTarget('/teams', 'https://mvp.eastleakefc.pages.dev')).toBe('https://mvp.eastleakefc.pages.dev/');
-    expect(redirectTarget('/pathways', 'https://eastleakefc.co.uk')).toBe('https://eastleakefc.co.uk/find-a-team');
+    expect(redirectTarget('/pathways', 'https://eastleakefc.co.uk')).toBeNull();
     expect(redirectTarget('/visit', 'https://eastleakefc.co.uk')).toBeNull();
   });
 

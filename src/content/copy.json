@@ -96,18 +96,21 @@
   },
   "club": {
     "title": "The club",
-    "lede": "Bantams, Ladies and Robins.",
+    "lede": "Bantams & Robins. Everything about the club, from finding a team to who runs it.",
+    "subNav": "Club",
     "sectionsTitle": "Sections",
+    "contact": "Contact the club",
+    "cards": [
+      { "to": "findTeam", "title": "Find a team", "line": "Pick an age and see the teams, from U6 to the senior sides." },
+      { "to": "committee", "title": "Committee", "line": "Who runs the club, and how to reach them." },
+      { "to": "documents", "title": "Documents", "line": "The matchday sheet, privacy notice and other club papers." },
+      { "to": "welfare", "title": "Welfare and safeguarding", "line": "The Welfare Officer, and how the club keeps players safe." },
+      { "to": "join", "title": "Fees and registration", "line": "This season’s subs, and where to pay." }
+    ],
     "committeeTitle": "Committee",
     "committeeEmpty": "Names aren’t on this page yet.",
     "documentsTitle": "Documents",
-    "findUs": "Find us",
-    "fees": "Fees and registration",
-    "shop": "Shop",
-    "whatsapp": "WhatsApp",
-    "contact": "Contact the club",
-    "welfare": "Welfare and safeguarding",
-    "findTeam": "Find a team",
+    "documentsLede": "Club papers to read or download.",
     "openDoc": "Open {title}"
   },
   "join": {

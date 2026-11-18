@@ -33,7 +33,7 @@ describe('welfare page once filled in', () => {
 
   it('shows the signed-off expectations and the club’s own policies', async () => {
     render(
-      <MemoryRouter initialEntries={['/welfare']}>
+      <MemoryRouter initialEntries={['/club/welfare']}>
         <App />
       </MemoryRouter>,
     );
