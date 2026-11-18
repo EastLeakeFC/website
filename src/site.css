@@ -48,6 +48,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Always keep room for the scrollbar, so a short page (or the open menu
+     locking scroll) doesn't shift everything sideways. */
+  scrollbar-gutter: stable;
 }
 
 body {
@@ -202,6 +205,45 @@ button {
   font-size: 14px;
   letter-spacing: 0.01em;
   text-decoration: none;
+}
+
+.fees-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  margin: calc(var(--space) * 3) 0;
+}
+
+.fees-actions p {
+  margin: 0;
+}
+
+.prose .contact-button,
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.contact-button:hover {
+  border-color: var(--accent);
+}
+
+.prose .fees-link {
+  /* Not the prose link ink: the label sits on the accent, so it takes the accent's own ink. */
+  color: var(--accent-ink);
 }
 
 .fees-link:hover {
@@ -770,6 +812,7 @@ a.side-card:hover {
 
 .side-card h3,
 .side-card h4,
+.doc-card h2,
 .doc-card h3,
 .committee-name {
   margin: 0;
@@ -1028,6 +1071,18 @@ a.side-card:hover {
   border-radius: var(--radius);
 }
 
+.club-cards {
+  grid-auto-rows: 1fr;
+}
+
+.club-cards > li {
+  display: flex;
+}
+
+.club-cards .club-section {
+  flex: 1;
+}
+
 .club-section-line {
   color: var(--muted);
   font-size: 14px;
@@ -1183,14 +1238,6 @@ a.side-card:hover {
   font-family: var(--font-heading);
   font-size: 22px;
   letter-spacing: -0.02em;
-}
-
-.link-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 12px;
 }
 
 .team-hero {
@@ -1398,6 +1445,35 @@ address {
 
 .pathway-focus {
   color: var(--muted);
+}
+
+.pathway-step .pathway-crests {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  margin: var(--space) 0 0;
+}
+
+.pathway-crests a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pathway-crests img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+.pathway-crests a:hover img {
+  transform: scale(1.06);
 }
 
 .pathway-links {
@@ -1647,7 +1723,8 @@ a.team-chip:focus-visible {
   font-weight: 600;
 }
 
-#pathway {
+#pathway,
+.pathway-step {
   scroll-margin-top: calc(var(--header-h) + var(--space) * 2);
 }
 

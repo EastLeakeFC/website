@@ -34,7 +34,7 @@ describe('fees page with subs listed', () => {
   });
 
   it('shows each section’s subs above the payments button', async () => {
-    renderAt('/join');
+    renderAt('/club/fees');
     expect(await screen.findByRole('heading', { name: 'Current subs, 2026/27' })).toBeInTheDocument();
     const bantams = screen.getByRole('table', { name: 'Bantams' });
     expect(within(bantams).getByRole('rowheader', { name: /U7 to U11/ })).toBeInTheDocument();
@@ -44,6 +44,10 @@ describe('fees page with subs listed', () => {
     if (FEES_URL) {
       expect(screen.getByRole('link', { name: new RegExp(COPY.join.continue) })).toHaveAttribute('href', FEES_URL);
     }
+    // Contact sits beside Open payments; the Facebook block is gone.
+    const actions = document.querySelector('.fees-actions')!;
+    expect(within(actions as HTMLElement).getByRole('link', { name: COPY.contact.link })).toHaveAttribute('href', '/contact');
+    expect(screen.queryByText('Sections on Facebook')).not.toBeInTheDocument();
   });
 
   it('sends every Pay fees link to the subs first, as an ordinary link', async () => {
@@ -51,12 +55,12 @@ describe('fees page with subs listed', () => {
     await screen.findByRole('heading', { level: 1, name: COPY.club.title });
     const fees = [
       ...screen.getAllByRole('link', { name: COPY.chrome.payFees }),
-      // The footer and the club page both say "Fees and registration".
-      ...screen.getAllByRole('link', { name: COPY.chrome.footerFees }),
+      // The footer link and the club overview card both start "Fees and registration".
+      ...screen.getAllByRole('link', { name: new RegExp(`^${COPY.chrome.footerFees}`) }),
     ];
     expect(fees.length).toBeGreaterThanOrEqual(3);
     for (const link of fees) {
-      expect(link).toHaveAttribute('href', '/join');
+      expect(link).toHaveAttribute('href', '/club/fees');
       expect(link).not.toHaveAttribute('target');
       expect(link.querySelector('.external-mark')).toBeNull();
     }

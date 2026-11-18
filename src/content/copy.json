@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "East Leake FC",
-    "description": "East Leake FC — Bantams, Ladies and Robins. Teams and how to find the club.",
-    "socialDescription": "Bantams, Ladies and Robins. Teams and how to find the club."
+    "description": "East Leake FC — Bantams & Robins. Teams and how to find the club.",
+    "socialDescription": "Bantams & Robins. Teams and how to find the club."
   },
   "chrome": {
     "brand": "East Leake FC",
@@ -47,7 +47,7 @@
     "findButton": "Find a team",
     "sectionCards": [
       { "sectionId": "bantams", "kicker": "Youth & Inters", "line": "U6 to U15." },
-      { "sectionId": "robins", "kicker": "Inters & Seniors", "line": "U16 to U18, first team, reserves, vets and Ladies." }
+      { "sectionId": "robins", "kicker": "Inters & Seniors", "line": "U16 to U18 and seniors." }
     ],
     "latest": "Last 7 days"
   },
@@ -96,18 +96,21 @@
   },
   "club": {
     "title": "The club",
-    "lede": "Bantams, Ladies and Robins.",
+    "lede": "Bantams & Robins. Everything about the club, from finding a team to who runs it.",
+    "subNav": "Club",
     "sectionsTitle": "Sections",
+    "contact": "Contact the club",
+    "cards": [
+      { "to": "findTeam", "title": "Find a team", "line": "Pick an age and see the teams, from U6 to the senior sides." },
+      { "to": "committee", "title": "Committee", "line": "Who runs the club, and how to reach them." },
+      { "to": "documents", "title": "Documents", "line": "The matchday sheet, privacy notice and other club papers." },
+      { "to": "welfare", "title": "Welfare and safeguarding", "line": "The Welfare Officer, and how the club keeps players safe." },
+      { "to": "join", "title": "Fees and registration", "line": "This season’s subs, and where to pay." }
+    ],
     "committeeTitle": "Committee",
     "committeeEmpty": "Names aren’t on this page yet.",
     "documentsTitle": "Documents",
-    "findUs": "Find us",
-    "fees": "Fees and registration",
-    "shop": "Shop",
-    "whatsapp": "WhatsApp",
-    "contact": "Contact the club",
-    "welfare": "Welfare and safeguarding",
-    "findTeam": "Find a team",
+    "documentsLede": "Club papers to read or download.",
     "openDoc": "Open {title}"
   },
   "join": {
@@ -115,9 +118,6 @@
     "intro": "Fees and player registration aren’t taken on this website. Payment is on the club’s payments page.",
     "continue": "Open payments",
     "notConnected": "Payments aren’t linked from here yet.",
-    "reach": "Sections on Facebook",
-    "question": "A question that isn’t a payment goes to the club.",
-    "until": "Until then, the Facebook pages are the way to get in touch.",
     "subsTitle": "Current subs",
     "subsSeason": "Current subs, {season}",
     "subsLede": "What each team pays. Payment itself is on the payments page."

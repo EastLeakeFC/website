@@ -148,17 +148,18 @@ describe('public site', () => {
   it('sends people looking for a team into Find a team by stage, without listing teams', async () => {
     renderAt('/');
     const band = await screen.findByRole('region', { name: 'Looking for a team?' });
-    expect(within(band).getByRole('link', { name: /Find a team/ })).toHaveAttribute('href', '/find-a-team');
+    expect(within(band).getByRole('link', { name: /Find a team/ })).toHaveAttribute('href', '/club/find-a-team');
     const cards = within(band).getAllByRole('link').filter((link) => link.classList.contains('stage-card'));
     expect(cards.map((card) => [card.textContent, card.getAttribute('href')])).toEqual([
-      ['Bantams · U6 to U13JuniorsGirls’ and mixed teams', '/find-a-team?stage=juniors'],
-      ['Bantams & Robins · U14 to U18IntersMixed 11-a-side teams', '/find-a-team?stage=inters'],
-      ['Robins · AdultsSeniorsMen’s teams and the Ladies', '/find-a-team?stage=seniors'],
+      ['Bantams · U6 to U13JuniorsGirls’ and mixed teams', '/club/find-a-team?stage=juniors'],
+      ['Bantams & Robins · U14 to U18IntersMixed 11-a-side teams', '/club/find-a-team?stage=inters'],
+      ['Robins · AdultsSeniorsMen’s teams and the Ladies', '/club/find-a-team?stage=seniors'],
     ]);
     // No team names on the home page; they live on Find a team.
     expect(within(band).queryByText(/Bantams White U12/)).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: 'Teams by stage' })).not.toBeInTheDocument();
-    expect(screen.getByRole('navigation', { name: 'Primary' })).toHaveTextContent('Find a team');
+    // Find a team is signposted from here, so it isn't in the main nav.
+    expect(screen.getByRole('navigation', { name: 'Primary' })).not.toHaveTextContent('Find a team');
   });
 
   it('keeps the last card when the feed does not answer', async () => {
@@ -256,7 +257,8 @@ describe('public site', () => {
     // The Ladies are part of the Robins: no door, crest or nav item of their own on the home page.
     expect(screen.queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
     expect(screen.queryByAltText('East Leake Ladies crest')).not.toBeInTheDocument();
-    expect(screen.getByText('U16 to U18, first team, reserves, vets and Ladies.')).toBeInTheDocument();
+    // Neutral about who plays: no Ladies, no leagues.
+    expect(screen.getByText('U16 to U18 and seniors.')).toBeInTheDocument();
     expect(screen.getByText('Youth & Inters')).toBeInTheDocument();
     // The section doors come straight after the hero, then the Find a team band.
     const doors = screen.getByRole('link', { name: 'Bantams' });
@@ -270,7 +272,7 @@ describe('public site', () => {
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
-    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/welfare', '/find-a-team']) {
+    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/club/fees', '/club/privacy', '/club/welfare', '/club/find-a-team']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
       expect(screen.queryByRole('heading', { name: /squad/i })).not.toBeInTheDocument();
@@ -365,12 +367,12 @@ describe('public site', () => {
     const fees = screen.getByRole('link', { name: /^Pay fees/ });
     if (FEES_URL && SUBS.levels.length > 0) {
       // With subs listed, Pay fees shows them on /join first. subs-filled.test.tsx covers this path.
-      expect(fees).toHaveAttribute('href', '/join');
+      expect(fees).toHaveAttribute('href', '/club/fees');
     } else if (FEES_URL) {
       expect(fees).toHaveAttribute('href', FEES_URL);
       expect(fees).toHaveAttribute('target', '_blank');
     } else {
-      expect(fees).toHaveAttribute('href', '/join');
+      expect(fees).toHaveAttribute('href', '/club/fees');
     }
   });
 
@@ -522,8 +524,8 @@ describe('public site', () => {
     expect(screen.getByRole('button', { name: 'Share matchday info' })).toBeInTheDocument();
     visit.unmount();
 
-    renderAt('/club');
-    expect(await screen.findByRole('heading', { name: 'The club' })).toBeInTheDocument();
+    renderAt('/club/committee');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Committee' })).toBeInTheDocument();
     expect(screen.queryByRole('img', { name: /pitches, parking and the pavilion/i })).not.toBeInTheDocument();
     if (COMMITTEE.length === 0) {
       expect(await screen.findByText(/not published on this page yet/)).toBeInTheDocument();
@@ -535,7 +537,6 @@ describe('public site', () => {
       }
     }
     expect(screen.queryByText('Example Officer')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Contact the club' })).toHaveAttribute('href', '/contact');
     expect(document.body.textContent).not.toMatch(/07\d{3}\s?\d{6}/);
   });
 
@@ -558,7 +559,7 @@ describe('public site', () => {
   });
 
   it('names the Welfare Officer and the FA guidance on the welfare page', async () => {
-    renderAt('/welfare');
+    renderAt('/club/welfare');
     expect(await screen.findByRole('heading', { level: 1, name: 'Welfare and safeguarding' })).toBeInTheDocument();
     expect(document.title).toBe('Welfare and safeguarding — East Leake FC');
     expect(screen.getByText('Kerrie Grayman Smith')).toBeInTheDocument();
@@ -577,7 +578,7 @@ describe('public site', () => {
   });
 
   it('builds the pathway from who is playing and their age, and keeps the answer in the address', async () => {
-    renderAt('/find-a-team');
+    renderAt('/club/find-a-team');
     expect(await screen.findByRole('heading', { level: 1, name: 'Find a team' })).toBeInTheDocument();
     expect(document.title).toBe('Find a team — East Leake FC');
     const pathway = screen.getByRole('region', { name: 'The pathway' });
@@ -606,12 +607,15 @@ describe('public site', () => {
     expect(within(seniors!).queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
     expect(within(seniors!).queryByText('Men’s teams')).not.toBeInTheDocument();
     expect(within(seniors!).getByRole('link', { name: 'Ladies page' })).toHaveAttribute('href', '/teams/ladies');
+    // The section links are crests, not words.
+    expect(within(seniors!).getByRole('link', { name: 'Ladies page' }).querySelector('img')).toHaveAttribute('src', expect.stringMatching(/ladies/));
+    expect(seniors).not.toHaveTextContent('Ladies page');
     expect(address()).toMatch(/who=girl/);
     expect(address()).toMatch(/age=U15/);
   });
 
   it('keeps team names behind the Show teams switch until an age is chosen', async () => {
-    renderAt('/find-a-team');
+    renderAt('/club/find-a-team');
     const pathway = await screen.findByRole('region', { name: 'The pathway' });
     const toggle = screen.getByRole('switch', { name: 'Show teams' });
     expect(toggle).not.toBeChecked();
@@ -634,7 +638,7 @@ describe('public site', () => {
   });
 
   it('opens on an answer from a shared link: an adult sees only the senior sides', async () => {
-    renderAt('/find-a-team?who=boy&age=Adult');
+    renderAt('/club/find-a-team?who=boy&age=Adult');
     const pathway = await screen.findByRole('region', { name: 'The pathway' });
     expect([...pathway.querySelectorAll('.pathway-step h3')].map((node) => node.textContent)).toEqual(['Seniors']);
     expect(within(pathway).getByText('Men’s teams')).toBeInTheDocument();
@@ -643,7 +647,7 @@ describe('public site', () => {
   });
 
   it('highlights one stage from ?stage= on the whole pathway', async () => {
-    renderAt('/find-a-team?stage=inters');
+    renderAt('/club/find-a-team?stage=inters');
     const pathway = await screen.findByRole('region', { name: 'The pathway' });
     const steps = [...pathway.querySelectorAll<HTMLElement>('.pathway-step')];
     expect(steps.map((step) => step.querySelector('h3')?.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
@@ -651,22 +655,93 @@ describe('public site', () => {
     expect(steps[1]).toHaveTextContent('U14 to U18 · Bantams & Robins');
   });
 
-  it('sends the old pathways address to Find a team', async () => {
-    renderAt('/pathways');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Find a team' })).toBeInTheDocument();
-    expect(address()).toMatch(/^\/find-a-team/);
+  it('scrolls to the stage from ?stage=, not the top of the pathway', async () => {
+    const scrolled: Element[] = [];
+    const original = Element.prototype.scrollIntoView;
+    Element.prototype.scrollIntoView = function (this: Element) {
+      scrolled.push(this);
+    };
+    try {
+      renderAt('/club/find-a-team?stage=seniors');
+      await waitFor(() => expect(scrolled.map((element) => element.id)).toEqual(['stage-seniors']));
+      expect(scrolled[0]).toHaveClass('pathway-step-active');
+    } finally {
+      Element.prototype.scrollIntoView = original;
+    }
   });
 
-  it('links Find a team from the home page and the club page', async () => {
-    for (const path of ['/', '/club']) {
+  it('keeps Find a team and the club pages under /club, with a club sub-nav on each', async () => {
+    const pages: [string, string][] = [
+      ['/club', 'The club'],
+      ['/club/find-a-team', 'Find a team'],
+      ['/club/committee', 'Committee'],
+      ['/club/documents', 'Documents'],
+      ['/club/welfare', 'Welfare and safeguarding'],
+      ['/club/fees', 'Fees and registration'],
+      ['/club/privacy', 'Privacy'],
+    ];
+    for (const [path, title] of pages) {
       const { unmount } = renderAt(path);
-      expect(await screen.findByRole('link', { name: 'Find a team' })).toHaveAttribute('href', '/find-a-team');
+      expect(await screen.findByRole('heading', { level: 1, name: title })).toBeInTheDocument();
+      const sub = screen.getByRole('navigation', { name: 'Club' });
+      expect(within(sub).getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
+        '/club',
+        '/club/find-a-team',
+        '/club/committee',
+        '/club/documents',
+        '/club/welfare',
+        '/club/fees',
+      ]);
+      const current = within(sub).queryByRole('link', { current: 'page' });
+      expect(current?.getAttribute('href') ?? null, path).toBe(path === '/club/privacy' ? null : path);
+      // Club stays lit in the main nav on every page under it.
+      expect(within(screen.getByRole('navigation', { name: 'Primary' })).getByRole('link', { name: 'Club' })).toHaveClass('active');
       unmount();
     }
   });
 
+  it('has no old addresses: Find a team, welfare, fees and privacy live under /club only', async () => {
+    for (const path of ['/find-a-team', '/pathways', '/welfare', '/join', '/privacy']) {
+      const { unmount } = renderAt(path);
+      expect(await screen.findByRole('link', { name: 'Back home' })).toBeInTheDocument();
+      expect(screen.queryByRole('navigation', { name: 'Club' }), path).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('links every club page from the overview, and Find a team from the home page', async () => {
+    const club = renderAt('/club');
+    await screen.findByRole('heading', { level: 1, name: 'The club' });
+    const cards = screen.getAllByRole('link').filter((link) => link.classList.contains('club-section'));
+    expect(cards.map((card) => card.getAttribute('href'))).toEqual([
+      '/club/find-a-team',
+      '/club/committee',
+      '/club/documents',
+      '/club/welfare',
+      '/club/fees',
+    ]);
+    club.unmount();
+    renderAt('/');
+    expect(await screen.findByRole('link', { name: /^Find a team/ })).toHaveAttribute('href', '/club/find-a-team');
+  });
+
+  it('names no league on a section page with several sides', async () => {
+    for (const path of ['/teams/robins', '/teams/bantams']) {
+      const { unmount } = renderAt(path);
+      expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+      expect(within(screen.getByRole('main')).queryByText(/league|division/i), path).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it('lists the club documents on their own page', async () => {
+    renderAt('/club/documents');
+    expect(await screen.findByRole('heading', { level: 2, name: 'Bantams matchday' })).toBeInTheDocument();
+    expect(within(screen.getByRole('main')).getByRole('link', { name: 'Privacy' })).toHaveAttribute('href', '/club/privacy');
+  });
+
   it('says plainly that registration does not happen on this site', async () => {
-    renderAt('/privacy');
+    renderAt('/club/privacy');
     expect(await screen.findByText(/don’t need an account/)).toBeInTheDocument();
     expect(screen.getByText(/no registration form/)).toBeInTheDocument();
   });
@@ -684,28 +759,44 @@ describe('public site', () => {
     }
   });
 
-  it('opens the menu above the page, with the whole Home label', () => {
+  it('orders the nav Club, Find us, Contact, Shop, Pay fees, with no Home link (the club name goes home)', () => {
+    renderAt('/');
+    const primary = screen.getByRole('navigation', { name: 'Primary' });
+    expect(within(primary).getAllByRole('link').map((link) => link.textContent?.replace(/opens in a new tab/, '').trim())).toEqual([
+      'Club',
+      'Find us',
+      'Contact',
+      'Shop',
+      'Pay fees',
+    ]);
+    expect(screen.getByRole('link', { name: 'East Leake FC, home' })).toHaveAttribute('href', '/');
+  });
+
+  it('opens the menu above the page, with the whole Club label', () => {
     renderAt('/');
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const menu = screen.getByRole('navigation', { name: 'Menu' });
     expect(menu.parentElement).toBe(document.body);
-    expect(within(menu).getByRole('link', { name: 'Home' })).toBeVisible();
+    expect(within(menu).getByRole('link', { name: 'Club' })).toBeVisible();
+    expect(within(menu).queryByRole('link', { name: 'Home' })).not.toBeInTheDocument();
   });
 
-  it('closes the menu when the page you are already on is chosen', () => {
-    renderAt('/');
+  it('closes the menu when the page you are already on is chosen', async () => {
+    renderAt('/club');
+    await screen.findByRole('heading', { level: 1, name: 'The club' });
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const menu = screen.getByRole('navigation', { name: 'Menu' });
-    fireEvent.click(within(menu).getByRole('link', { name: 'Home' }));
+    fireEvent.click(within(menu).getByRole('link', { name: 'Club' }));
     expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
   });
 
-  it('closes the menu on the touch that selects the current page', () => {
-    renderAt('/');
+  it('closes the menu on the touch that selects the current page', async () => {
+    renderAt('/club');
+    await screen.findByRole('heading', { level: 1, name: 'The club' });
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
-    const home = within(screen.getByRole('navigation', { name: 'Menu' })).getByRole('link', { name: 'Home' });
-    fireEvent.touchEnd(home);
+    const club = within(screen.getByRole('navigation', { name: 'Menu' })).getByRole('link', { name: 'Club' });
+    fireEvent.touchEnd(club);
     expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument();
   });
 });

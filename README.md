@@ -66,7 +66,10 @@ latest result on the home page. The season stays on Full-Time. If the feed
 does not answer, the browser shows the last card it loaded. It does not put
 an outage message on the page.
 
-`/club` lists the other public files and the 2026/27 committee. Phone numbers
+`/club` is the club overview. Under it are Find a team (`/club/find-a-team`),
+the 2026/27 committee (`/club/committee`), the public files
+(`/club/documents`), welfare (`/club/welfare`), fees (`/club/fees`) and the
+privacy notice (`/club/privacy`), with a club sub-nav on each. Phone numbers
 are not published. A committee email has to be `@eastleakefc.co.uk`.
 `admin@` and the Purelymail address are not on the page. Managers’ reps,
 playing fields and football development have no mailbox yet.

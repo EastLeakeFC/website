@@ -40,27 +40,33 @@ export function publicPages(): readonly PageMeta[] {
       index: true,
     },
     {
-      path: links.routes.club,
-      title: documentTitle(copy.club.title),
-      description: copy.club.lede,
-      index: true,
-    },
-    {
-      path: links.routes.join,
-      title: documentTitle(copy.join.title),
-      description: copy.join.intro,
-      index: true,
-    },
-    {
       path: links.routes.contact,
       title: documentTitle(copy.contact.title),
       description: copy.contact.lede,
       index: true,
     },
     {
-      path: links.routes.privacy,
-      title: documentTitle(copy.privacy.title),
-      description: copy.privacy.intro,
+      path: links.routes.club,
+      title: documentTitle(copy.club.title),
+      description: copy.club.lede,
+      index: true,
+    },
+    {
+      path: links.routes.findTeam,
+      title: documentTitle(findATeam.title),
+      description: findATeam.lede,
+      index: true,
+    },
+    {
+      path: links.routes.committee,
+      title: documentTitle(copy.club.committeeTitle),
+      description: copy.club.cards.find((card) => card.to === 'committee')!.line,
+      index: true,
+    },
+    {
+      path: links.routes.documents,
+      title: documentTitle(copy.club.documentsTitle),
+      description: copy.club.documentsLede,
       index: true,
     },
     {
@@ -70,9 +76,15 @@ export function publicPages(): readonly PageMeta[] {
       index: true,
     },
     {
-      path: links.routes.findTeam,
-      title: documentTitle(findATeam.title),
-      description: findATeam.lede,
+      path: links.routes.join,
+      title: documentTitle(copy.join.title),
+      description: copy.join.intro,
+      index: true,
+    },
+    {
+      path: links.routes.privacy,
+      title: documentTitle(copy.privacy.title),
+      description: copy.privacy.intro,
       index: true,
     },
   ];
@@ -120,14 +132,10 @@ export function ogImageUrl(): string {
   return `${links.canonicalOrigin}${OG_IMAGE_PATH}`;
 }
 
-/**
- * Addresses with no page of their own, on whatever host served them: `/teams`
- * goes home, and the old `/pathways` page is now part of Find a team.
- */
+/** Addresses with no page of their own, on whatever host served them: `/teams` goes home. */
 export function redirectTarget(pathname: string, origin: string): string | null {
   const path = normalisePath(pathname);
   if (path === links.routes.teams) return `${origin}/`;
-  if (path === links.routes.pathways) return `${origin}${links.routes.findTeam}`;
   return null;
 }
 

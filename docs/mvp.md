@@ -62,7 +62,11 @@ an explicit reason, not a quiet addition.
   subheading. An age with none is a card, so the list still shows when
   the feed is missing. A secondary nav under the site
   menu switches between the three sections, and only on those pages. They are
-  not items in the site nav. The header crest cycles Bantams, Ladies and Robins.
+  not items in the site nav. The header crest switches Bantams and Robins.
+  A section page with several sides (Bantams, Robins) names no league: the
+  sides play in different leagues and those change. A side's own page still
+  shows its league from the feed. The site nav is Club, Find us, Contact,
+  Shop and Pay fees; the club name in the header is the way home.
   A section theme is set only when that page is opened, not when you click
   through to it. Every address carries `?theme=`, so a shared link opens in
   the sharer's theme; that parameter beats the section page. `/teams` redirects home. The season stays on Full-Time.
@@ -70,7 +74,14 @@ an explicit reason, not a quiet addition.
   canonical URL. The share image is `public/images/og.png`. Unknown addresses
   return 404. `robots.txt` allows crawling and points at the sitemap. It does
   not disallow `pages.dev`; those hostnames stay `noindex`.
-- `/find-a-team` is the one page that places a player. Choose who's playing
+- Club pages live under `/club`: an overview (one card per page), then
+  `/club/find-a-team`, `/club/committee`, `/club/documents`,
+  `/club/welfare`, `/club/fees` and `/club/privacy`. Each has the club
+  sub-nav (the same bar as the `/teams` section switch, `src/components/SubNav.tsx`),
+  and Club stays lit in the main nav. The main nav is Home, Find us, Club and
+  Contact. Find a team is signposted from the homepage band, not the nav.
+  There are no redirects from the old root addresses; nothing was live.
+- `/club/find-a-team` is the one page that places a player. Choose who's playing
   (girl or boy) and their age group this season (U6 to U18, or Adult), and
   the pathway below follows. It starts at the stage they're in now, marked
   "You are here" with that age's teams, then shows every stage above it with
@@ -82,7 +93,8 @@ an explicit reason, not a quiet addition.
   wall of names), on as soon as one is, and either way it can be flipped.
   It's kept in the address as `?teams=on|off`. `?who=girl|boy`
   and `?age=U10` preselect it, and `?stage=juniors|inters|seniors` on its own
-  highlights that stage. `/pathways` redirects here.
+  highlights that stage. Any training-only groups (`training.json`) are
+  listed below the pathway.
 - The stages: **Juniors** U6 to U13 (small-sided, Bantams), **Inters** U14
   to U18 (every 11-a-side team at U18 and below: the Bantams U14 and U15 and
   the Robins U16 and U18), **Seniors** (the Robins men's sides and the
@@ -109,15 +121,16 @@ an explicit reason, not a quiet addition.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
 - Under the hero come two section cards, Bantams (Youth & Inters) and Robins
-  (Inters & Seniors, naming the Ladies). Their words are in
+  (Inters & Seniors). Both stay neutral: "U6 to U15." and "U16 to U18 and
+  seniors.", with no Ladies or league named. Their words are in
   `home.sectionCards` in `copy.json`. Below them, a "Looking for a team?" band
   has a Find a team button and three stage cards (Juniors · Bantams,
   Inters · Bantams & Robins, Seniors · Robins). Each card opens
-  `/find-a-team?stage=…`. It lists no teams. The Ladies page
+  `/club/find-a-team?stage=…`. It lists no teams. The Ladies page
   stays, reached through the Robins, Seniors and Find a team. The stage
   names, ages and "who plays" lines come from `src/content/stages.json`,
   the same file Find a team reads. Find a team is in the main nav.
-- `/welfare` is public information only: the Welfare Officer (read from
+- `/club/welfare` is public information only: the Welfare Officer (read from
   `committee` by role), the Play Safe expectations, the FA guidance and, once
   uploaded, the club's own policies. Safeguarding records, DBS checks and
   reporting stay off this site. Its words are all in `src/content/welfare.json`.
@@ -143,7 +156,7 @@ Nothing below is guessed in the UI.
 | 7 | Whether U16/U18 Robins, reserves and vets should stay on the Robins door | `sectionForTeam` in `src/content/fixtures.ts` | Section leads, if the name-based split is wrong |
 | 8 | Whether the Robins’ published Gmail is the right address to show | Robins team page only | Robins. It is not used as the club inbox |
 | 9 | Committee @eastleakefc.co.uk addresses | `committee` in `src/content/links.json` | Role mailboxes are on the page. Managers’ reps, playing fields and football development have none. `admin@` and the Purelymail address are not published |
-| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | Club-wide files: `documents` in `src/content/links.json`. Safeguarding policy and codes: `documents` in `src/content/welfare.json`, which shows a "Club policies" block on `/welfare` once it has an entry | Whoever uploads the file. Do not link a path that 404s. The Play Safe list on `/welfare` is from the draft core values and stays hidden until the Welfare Officer and chair sign it off. Then set `signedOff` to `true` in `welfare.json` |
+| 10 | Welfare and any other public file, once it is actually on `public.eastleakefc.co.uk` | Club-wide files: `documents` in `src/content/links.json`. Safeguarding policy and codes: `documents` in `src/content/welfare.json`, which shows a "Club policies" block on `/club/welfare` once it has an entry | Whoever uploads the file. Do not link a path that 404s. The Play Safe list on `/club/welfare` is from the draft core values and stays hidden until the Welfare Officer and chair sign it off. Then set `signedOff` to `true` in `welfare.json` |
 
 **Pay fees** opens the current payments page on clubs.touchlinehq.co.uk. It is
 not a form on this site. Replace `feesUrl` with the Team Fee Pay link when
@@ -153,7 +166,7 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 
 - [ ] Answer the open decisions above before this replaces the holding page on `main`.
 - [ ] Replace `feesUrl` with the club’s Team Fee Pay link when that is collecting. Until then it stays on the current payments page.
-- [x] Add the current subs to `src/content/subs.json`. Each line has a `group` heading (e.g. "Youth football"), `label`, `amount`, `period` and an optional `note`, and `season` names the year. They show on `/join` above the payments button, and every Pay fees link opens `/join` first. Update them each season. If the list is ever emptied, Pay fees goes straight to payments again.
+- [x] Add the current subs to `src/content/subs.json`. Each line has a `group` heading (e.g. "Youth football"), `label`, `amount`, `period` and an optional `note`, and `season` names the year. They show on `/club/fees` above the payments button, and every Pay fees link opens `/club/fees` first. Update them each season. If the list is ever emptied, Pay fees goes straight to payments again.
 - [ ] Add a mailbox for any committee role that still has none, if the club wants one published. Do not add phone numbers, `admin@`, or the Purelymail address.
 - [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `documents`. The Bantams matchday sheet is already linked.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.
