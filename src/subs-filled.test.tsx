@@ -44,6 +44,10 @@ describe('fees page with subs listed', () => {
     if (FEES_URL) {
       expect(screen.getByRole('link', { name: new RegExp(COPY.join.continue) })).toHaveAttribute('href', FEES_URL);
     }
+    // Contact sits beside Open payments; the Facebook block is gone.
+    const actions = document.querySelector('.fees-actions')!;
+    expect(within(actions as HTMLElement).getByRole('link', { name: COPY.contact.link })).toHaveAttribute('href', '/contact');
+    expect(screen.queryByText('Sections on Facebook')).not.toBeInTheDocument();
   });
 
   it('sends every Pay fees link to the subs first, as an ordinary link', async () => {

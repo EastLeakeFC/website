@@ -207,6 +207,40 @@ button {
   text-decoration: none;
 }
 
+.fees-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  margin: calc(var(--space) * 3) 0;
+}
+
+.fees-actions p {
+  margin: 0;
+}
+
+.prose .contact-button,
+.contact-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg-raised);
+  color: var(--ink);
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.contact-button:hover {
+  border-color: var(--accent);
+}
+
 .prose .fees-link {
   /* Not the prose link ink: the label sits on the accent, so it takes the accent's own ink. */
   color: var(--accent-ink);
@@ -1204,14 +1238,6 @@ a.side-card:hover {
   font-family: var(--font-heading);
   font-size: 22px;
   letter-spacing: -0.02em;
-}
-
-.link-row {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 8px;
-  margin-top: 12px;
 }
 
 .team-hero {
