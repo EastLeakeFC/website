@@ -260,10 +260,17 @@ describe('public site', () => {
     // Neutral about who plays: no Ladies, no leagues.
     expect(screen.getByText('U16 to U18 and seniors.')).toBeInTheDocument();
     expect(screen.getByText('Youth & Inters')).toBeInTheDocument();
-    // The section doors come straight after the hero, then the Find a team band.
-    const doors = screen.getByRole('link', { name: 'Bantams' });
-    const band = screen.getByRole('heading', { level: 2, name: 'Looking for a team?' });
-    expect(doors.compareDocumentPosition(band) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // Hero, featured teams, section doors, the Find a team band, then the last 7 days.
+    const order = [
+      screen.getByRole('heading', { level: 1, name: 'East Leake FC' }),
+      screen.getByRole('heading', { level: 2, name: 'Featured teams' }),
+      screen.getByRole('link', { name: 'Bantams' }),
+      screen.getByRole('heading', { level: 2, name: 'Looking for a team?' }),
+      screen.getByRole('heading', { level: 2, name: 'Last 7 days' }),
+    ];
+    for (let i = 1; i < order.length; i += 1) {
+      expect(order[i - 1].compareDocumentPosition(order[i]) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    }
     expect(screen.queryByRole('link', { name: 'Fixtures' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'Teams' })).not.toBeInTheDocument();
     expect(screen.queryByRole('link', { name: 'All fixtures' })).not.toBeInTheDocument();
@@ -286,9 +293,6 @@ describe('public site', () => {
     expect(ladies).toHaveTextContent('0–3');
     expect(ladies).toHaveTextContent('Ravenshead Reds');
     expect(within(ladies).getByRole('link', { name: /Ladies page/ })).toHaveAttribute('href', '/teams/ladies/east-leake-fc-ladies');
-    // Before the everyone list.
-    const latest = screen.getByRole('heading', { name: 'Last 7 days' });
-    expect(block.compareDocumentPosition(latest) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
