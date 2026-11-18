@@ -170,11 +170,13 @@ export function FindATeamPage() {
                 {status !== 'ready' ? (
                   <p className="empty">{FIND_A_TEAM.loading}</p>
                 ) : !listsTeams ? (
-                  <ul className="stage-card-formats" aria-label={FIND_A_TEAM.formatsLabel}>
-                    {groups.map((group) => (
-                      <li key={group.format}>{group.label}</li>
-                    ))}
-                  </ul>
+                  groups.length === 0 ? null : (
+                    <ul className="stage-card-formats" aria-label={FIND_A_TEAM.formatsLabel}>
+                      {groups.map((group) => (
+                        <li key={group.format}>{group.label}</li>
+                      ))}
+                    </ul>
+                  )
                 ) : (
                   groups.map((group) => (
                     <div key={group.format} className="pathway-group">
@@ -192,12 +194,17 @@ export function FindATeamPage() {
                     </div>
                   ))
                 )}
-                <p className="pathway-links">
-                  {stageSections(stage, who).map((id) => (
-                    <Link key={id} to={teamPath(id)}>
-                      {fill(FIND_A_TEAM.sectionLink, { name: sectionById(id).name })}
-                    </Link>
-                  ))}
+                <p className="pathway-crests">
+                  {stageSections(stage, who).map((id) => {
+                    const section = sectionById(id);
+                    const label = fill(FIND_A_TEAM.sectionLink, { name: section.name });
+                    // Each section's crest is the link to its page; the name is its label.
+                    return (
+                      <Link key={id} to={teamPath(id)} aria-label={label} title={label}>
+                        {section.crest ? <img src={section.crest.src} alt="" /> : section.name}
+                      </Link>
+                    );
+                  })}
                 </p>
               </li>
             );

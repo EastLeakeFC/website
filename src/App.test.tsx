@@ -606,6 +606,9 @@ describe('public site', () => {
     expect(within(seniors!).queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
     expect(within(seniors!).queryByText('Men’s teams')).not.toBeInTheDocument();
     expect(within(seniors!).getByRole('link', { name: 'Ladies page' })).toHaveAttribute('href', '/teams/ladies');
+    // The section links are crests, not words.
+    expect(within(seniors!).getByRole('link', { name: 'Ladies page' }).querySelector('img')).toHaveAttribute('src', expect.stringMatching(/ladies/));
+    expect(seniors).not.toHaveTextContent('Ladies page');
     expect(address()).toMatch(/who=girl/);
     expect(address()).toMatch(/age=U15/);
   });

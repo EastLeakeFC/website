@@ -204,6 +204,11 @@ button {
   text-decoration: none;
 }
 
+.prose .fees-link {
+  /* Not the prose link ink: the label sits on the accent, so it takes the accent's own ink. */
+  color: var(--accent-ink);
+}
+
 .fees-link:hover {
   filter: brightness(1.08);
 }
@@ -1029,6 +1034,18 @@ a.side-card:hover {
   border-radius: var(--radius);
 }
 
+.club-cards {
+  grid-auto-rows: 1fr;
+}
+
+.club-cards > li {
+  display: flex;
+}
+
+.club-cards .club-section {
+  flex: 1;
+}
+
 .club-section-line {
   color: var(--muted);
   font-size: 14px;
@@ -1399,6 +1416,35 @@ address {
 
 .pathway-focus {
   color: var(--muted);
+}
+
+.pathway-step .pathway-crests {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: calc(var(--space) * 1.5);
+  margin: var(--space) 0 0;
+}
+
+.pathway-crests a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 8px;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+.pathway-crests img {
+  display: block;
+  height: 48px;
+  width: auto;
+}
+
+.pathway-crests a:hover img {
+  transform: scale(1.06);
 }
 
 .pathway-links {
