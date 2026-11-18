@@ -37,10 +37,11 @@ an explicit reason, not a quiet addition.
   a coach or a squad.
 - Training groups that never appear in the feed can still be listed from
   `src/content/training.json`. That list is empty. Do not invent a group.
-- There is no fixtures page, and no separate teams index. The home page
-  shows the club name, then a handwritten "We are", then "Bantams, Ladies,
-  Robins.". The crests sit on the right. On a small screen they sit
-  between those lines. The Robins and Ladies next match shows only when
+- There is no fixtures page. Teams are found through Find a team, not a
+  teams index. The home page shows the club name, then a handwritten "We
+  are", then "Bantams & Robins.", with only those two crests: the Ladies are
+  part of the Robins. The crests sit on the right. On a small screen they
+  sit between those lines. The Robins and Ladies next match shows only when
   it is in the next 7 days, as type rather than a button. Nothing in that
   list is a link. Latest scores on the home
   page and a section page are the last 7 days, home side on the left. A
@@ -94,19 +95,14 @@ an explicit reason, not a quiet addition.
 - Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
-- Under the section doors, the home page groups every side by stage: Girls
-  and Ladies (highlighted, first), then Juniors (U6 to U15), Inters (U16 to
-  U18) and Seniors. These are the stages in the club's core values. Each
-  stage is closed until it is clicked, and the side names only render then.
-  A U11-and-below side is a name, not a link. A girls' side is listed under
-  Girls and Ladies and also under its own age. A side with no age in its
-  name only counts as an adult in a section that has adults, so a Bantams
-  side is never filed under Seniors. The stage names, ages and focus lines
-  are in `src/content/stages.json`, which every page that names a stage
-  reads. "Inters" is the core values' word and still needs a better one.
-  Changing it is one line there. The Girls and Ladies wording, and this
-  block's heading, are in `src/content/teamsByStage.json`. The Ladies may
-  become Robins Ladies, and that is also one line.
+- Under the hero, a "Looking for a team?" band has a Find a team button and
+  three stage cards (Juniors · Bantams, Inters · Robins, Seniors · Robins).
+  Each card opens `/find-a-team?stage=…`. It lists no teams. Below it are
+  two section cards, Bantams and Robins (the Robins card names the Ladies),
+  and their words are in `home.sectionCards` in `copy.json`. The Ladies page
+  stays, reached through the Robins, Seniors and Find a team. The stage
+  names, ages and "who plays" lines come from `src/content/stages.json`,
+  the same file Find a team reads. Find a team is in the main nav.
 - `/welfare` is public information only: the Welfare Officer (read from
   `committee` by role), the Play Safe expectations, the FA guidance and, once
   uploaded, the club's own policies. Safeguarding records, DBS checks and
