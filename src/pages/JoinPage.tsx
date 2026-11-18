@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import { ExternalLink } from '../components/ExternalLink';
-import { COPY, FEES_URL, LINKS, SECTIONS } from '../content/site';
+import { COPY, FEES_URL, fill, LINKS, SECTIONS, SUBS, subsByGroup } from '../content/site';
 
 export function JoinPage() {
   return (
     <div className="wrap page prose">
       <h1>{COPY.join.title}</h1>
       <p>{COPY.join.intro}</p>
+      <SubsTable />
       {FEES_URL ? (
         <p>
           <ExternalLink className="fees-link" href={FEES_URL}>
@@ -29,5 +30,34 @@ export function JoinPage() {
         ))}
       </div>
     </div>
+  );
+}
+
+function SubsTable() {
+  const groups = subsByGroup();
+  if (groups.length === 0) return null;
+  return (
+    <section aria-labelledby="subs-title">
+      <h2 id="subs-title">{SUBS.season ? fill(COPY.join.subsSeason, { season: SUBS.season }) : COPY.join.subsTitle}</h2>
+      <p>{COPY.join.subsLede}</p>
+      {groups.map((group) => (
+        <table key={group.title} className="subs-table">
+          <caption>{group.title}</caption>
+          <tbody>
+            {group.levels.map((level) => (
+              <tr key={`${level.label}-${level.period}`}>
+                <th scope="row">
+                  {level.label}
+                  {level.note ? <span className="subs-note">{level.note}</span> : null}
+                </th>
+                <td>
+                  {level.amount} <span className="subs-period">{level.period}</span>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      ))}
+    </section>
   );
 }

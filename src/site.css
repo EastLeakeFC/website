@@ -1131,6 +1131,59 @@ a.side-card:hover {
   border: 1px solid var(--line);
 }
 
+/* Subs on the fees page. One table per heading. */
+.subs-table {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  margin: calc(var(--space) * 2) 0;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.subs-table caption {
+  text-align: left;
+  font-family: var(--font-heading);
+  font-weight: 700;
+  padding-bottom: var(--space);
+}
+
+.subs-table th,
+.subs-table td {
+  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
+  border-top: 1px solid var(--line);
+  vertical-align: top;
+}
+
+.subs-table tr:first-child th,
+.subs-table tr:first-child td {
+  border-top: 0;
+}
+
+.subs-table th {
+  text-align: left;
+  font-weight: 600;
+}
+
+.subs-table td {
+  text-align: right;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.subs-period,
+.subs-note {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.subs-note {
+  display: block;
+  font-size: 0.9em;
+}
+
 .prose {
   max-width: 40rem;
 }

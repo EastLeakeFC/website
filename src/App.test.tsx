@@ -4,7 +4,7 @@ import { MemoryRouter, useLocation } from 'react-router-dom';
 import { App } from './App';
 import { fixturesFromFeed } from './content/fixtures';
 import { FEED_CACHE_KEY } from './content/FixturesProvider';
-import { COMMITTEE, COPY, FEES_URL, LINKS, memberEmails, SECTIONS } from './content/site';
+import { COMMITTEE, COPY, FEES_URL, LINKS, memberEmails, SECTIONS, SUBS } from './content/site';
 import type { ClubFeed } from './content/fixtures';
 
 const FEED: ClubFeed = {
@@ -356,7 +356,10 @@ describe('public site', () => {
   it('sends Pay fees to the current payments page', () => {
     renderAt('/');
     const fees = screen.getByRole('link', { name: /^Pay fees/ });
-    if (FEES_URL) {
+    if (FEES_URL && SUBS.levels.length > 0) {
+      // With subs listed, Pay fees shows them on /join first. subs-filled.test.tsx covers this path.
+      expect(fees).toHaveAttribute('href', '/join');
+    } else if (FEES_URL) {
       expect(fees).toHaveAttribute('href', FEES_URL);
       expect(fees).toHaveAttribute('target', '_blank');
     } else {

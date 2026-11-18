@@ -7,6 +7,7 @@ import copyJson from './copy.json';
 import linksJson from './links.json';
 import sectionsJson from './sections.json';
 import trainingJson from './training.json';
+import subsJson from './subs.json';
 import welfareJson from './welfare.json';
 import findATeamJson from './findATeam.json';
 import stagesJson from './stages.json';
@@ -108,6 +109,32 @@ export function teamPath(id: string): string {
 
 export function sidePath(sectionId: string, slug: string): string {
   return linksJson.routes.side.replace(':sectionId', sectionId).replace(':sideSlug', slug);
+}
+
+export interface SubsLevel {
+  /** The heading the line sits under, as the club writes it, e.g. "Youth football". */
+  group: string;
+  /** Who pays it, e.g. "7-a-side" or "Sign-on fee". */
+  label: string;
+  /** As the club writes it, e.g. "£230.00". */
+  amount: string;
+  /** e.g. "a season". */
+  period: string;
+  /** e.g. "Or 8 monthly payments of £28.75." */
+  note?: string;
+}
+
+/** Current subs. While the list is empty, Pay fees goes straight to payments. */
+export const SUBS: { season: string; levels: readonly SubsLevel[] } = {
+  season: subsJson.season,
+  levels: subsJson.levels as readonly SubsLevel[],
+};
+
+/** Subs grouped under their heading, in the order the headings first appear in subs.json. */
+export function subsByGroup(levels: readonly SubsLevel[] = SUBS.levels): { title: string; levels: SubsLevel[] }[] {
+  const groups = new Map<string, SubsLevel[]>();
+  for (const level of levels) groups.set(level.group, [...(groups.get(level.group) ?? []), level]);
+  return [...groups].map(([title, items]) => ({ title, levels: items }));
 }
 
 export interface WelfareLink {
