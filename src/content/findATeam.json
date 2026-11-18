@@ -5,6 +5,7 @@
   "who": { "label": "Who’s playing", "girl": "Girl", "boy": "Boy" },
   "ageLabel": "Age group this season",
   "agePlaceholder": "Any age",
+  "showTeams": "Show teams",
   "adult": "Adult",
   "pathwayTitle": "The pathway",
   "summaryAll": "Every stage, for everyone. Choose who’s playing and an age to see their own route.",

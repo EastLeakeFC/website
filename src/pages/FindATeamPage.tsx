@@ -35,6 +35,9 @@ export function FindATeamPage() {
   const who = isWho(whoParam) ? whoParam : null;
   const ageParam = params.get('age');
   const age = AGES.find((item) => item.toLowerCase() === ageParam?.toLowerCase()) ?? '';
+  const teamsParam = params.get('teams');
+  // Off until an age is chosen, then on; either way the switch can override it.
+  const showTeams = teamsParam === 'on' ? true : teamsParam === 'off' ? false : Boolean(age);
   const stageParam = params.get('stage');
   const highlighted = !age ? (STAGE_LIST.find((stage) => stage.id === stageParam)?.id ?? null) : null;
   const pathwayRef = useRef<HTMLElement>(null);
@@ -50,19 +53,21 @@ export function FindATeamPage() {
     if (highlighted) pathwayRef.current?.scrollIntoView?.({ block: 'start' });
   }, [highlighted]);
 
-  function update(key: 'who' | 'age', value: string) {
+  function update(key: 'who' | 'age' | 'teams', value: string) {
     setParams(
       (previous) => {
         const next = new URLSearchParams(previous);
         if (value) next.set(key, value);
         else next.delete(key);
+        // A new age group sets the teams switch afresh: on with an age, off without.
+        if (key === 'age') next.delete('teams');
         return next;
       },
       { replace: true },
     );
   }
 
-  const pathway = buildPathway(teams, age, who);
+  const pathway = buildPathway(teams, age, who, showTeams);
   const startName = age ? stageForAge(ageGroup(age)).name : '';
   const whoWord = who ? FIND_A_TEAM.whoWords[who] : '';
   const summary =
@@ -106,6 +111,15 @@ export function FindATeamPage() {
                 </option>
               ))}
             </select>
+          </label>
+          <label className="finder-switch">
+            <input
+              type="checkbox"
+              role="switch"
+              checked={showTeams}
+              onChange={(event) => update('teams', event.target.checked ? 'on' : 'off')}
+            />
+            <span>{FIND_A_TEAM.showTeams}</span>
           </label>
         </div>
       </section>

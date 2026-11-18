@@ -580,6 +580,29 @@ describe('public site', () => {
     expect(address()).toMatch(/age=U15/);
   });
 
+  it('keeps team names behind the Show teams switch until an age is chosen', async () => {
+    renderAt('/find-a-team');
+    const pathway = await screen.findByRole('region', { name: 'The pathway' });
+    const toggle = screen.getByRole('switch', { name: 'Show teams' });
+    expect(toggle).not.toBeChecked();
+    expect(pathway.querySelectorAll('.team-chip')).toHaveLength(0);
+
+    fireEvent.click(toggle);
+    expect(screen.getByRole('switch', { name: 'Show teams' })).toBeChecked();
+    expect(within(pathway).getByRole('link', { name: 'Bantams White U12' })).toBeInTheDocument();
+    expect(address()).toMatch(/teams=on/);
+
+    // Choosing an age turns it on afresh; switching it off hides the names again.
+    fireEvent.click(screen.getByRole('switch', { name: 'Show teams' }));
+    fireEvent.change(screen.getByLabelText('Age group this season'), { target: { value: 'U12' } });
+    expect(screen.getByRole('switch', { name: 'Show teams' })).toBeChecked();
+    expect(address()).not.toMatch(/teams=/);
+    expect(within(pathway).getByRole('link', { name: 'Bantams White U12' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('switch', { name: 'Show teams' }));
+    expect(pathway.querySelectorAll('.team-chip')).toHaveLength(0);
+    expect(address()).toMatch(/teams=off/);
+  });
+
   it('opens on an answer from a shared link: an adult sees only the senior sides', async () => {
     renderAt('/find-a-team?who=boy&age=Adult');
     const pathway = await screen.findByRole('region', { name: 'The pathway' });

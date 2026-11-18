@@ -104,15 +104,22 @@ function trainingOnly(age: number): boolean {
  * The pathway for one person: their stage now (that age's teams), then every
  * stage above it with the formats they could play in. A girl sees girls' and mixed teams then the Ladies; a boy sees
  * mixed (and any boys') teams then the men's sides; with no `who`, everyone's.
- * With no age, the whole pathway from the first stage, listing every team.
+ * With no age, the whole pathway from the first stage. `showTeams` (on by
+ * default once an age is chosen) decides whether team names are listed at
+ * all; off, every stage just names the formats open to that person.
  */
-export function buildPathway(teams: readonly Team[], age: string, who: Who | null): Pathway {
+export function buildPathway(
+  teams: readonly Team[],
+  age: string,
+  who: Who | null,
+  showTeams: boolean = Boolean(age),
+): Pathway {
   const n = age ? ageGroup(age) : null;
   const start = age ? STAGE_LIST.indexOf(stageForAge(n)) : 0;
 
   const stages = STAGE_LIST.slice(start).map((stage, index): PathwayStage => {
     const current = Boolean(age) && index === 0;
-    const listsTeams = !age || current;
+    const listsTeams = showTeams && (!age || current);
     const adult = isAdultStage(stage);
     const inStage = teams.filter(
       (team) => team.stage === stage.id && (!current || adult || team.ageGroup === `U${n}`),
