@@ -48,6 +48,9 @@
 
 html {
   scroll-behavior: smooth;
+  /* Always keep room for the scrollbar, so a short page (or the open menu
+     locking scroll) doesn't shift everything sideways. */
+  scrollbar-gutter: stable;
 }
 
 body {
