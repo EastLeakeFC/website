@@ -119,7 +119,7 @@ export function FindATeamPage() {
           {summary}
         </p>
         <ol className="pathway-steps">
-          {pathway.stages.map(({ stage, current, groups }, index) => {
+          {pathway.stages.map(({ stage, current, listsTeams, groups }, index) => {
             const active = current || stage.id === highlighted;
             return (
               <li
@@ -140,6 +140,12 @@ export function FindATeamPage() {
                 </p>
                 {status !== 'ready' ? (
                   <p className="empty">{FIND_A_TEAM.loading}</p>
+                ) : !listsTeams ? (
+                  <ul className="stage-card-formats" aria-label={FIND_A_TEAM.formatsLabel}>
+                    {groups.map((group) => (
+                      <li key={group.format}>{group.label}</li>
+                    ))}
+                  </ul>
                 ) : (
                   groups.map((group) => (
                     <div key={group.format} className="pathway-group">

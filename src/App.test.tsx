@@ -571,7 +571,9 @@ describe('public site', () => {
       'href',
       '/teams/bantams/east-leake-bantams-black-u15',
     );
-    expect(within(seniors!).getByRole('link', { name: 'Ladies' })).toBeInTheDocument();
+    // Further up, the formats open to her, not every older team.
+    expect(within(seniors!).getByText('Women’s team')).toBeInTheDocument();
+    expect(within(seniors!).queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
     expect(within(seniors!).queryByText('Men’s teams')).not.toBeInTheDocument();
     expect(within(seniors!).getByRole('link', { name: 'Ladies page' })).toHaveAttribute('href', '/teams/ladies');
     expect(address()).toMatch(/who=girl/);

@@ -1546,9 +1546,13 @@ a.team-chip:focus-visible {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: var(--space) 0 0;
 }
 
-.stage-card-formats span {
+.stage-card-formats span,
+.stage-card-formats li {
   padding: 3px 10px;
   border-radius: 999px;
   background: var(--bg-sunken);

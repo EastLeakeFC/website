@@ -14,6 +14,7 @@
   "whoWords": { "girl": "girl", "boy": "boy" },
   "loading": "Loading the teams…",
   "youAreHere": "You are here",
+  "formatsLabel": "Teams at this stage",
   "atAge": "{age} teams",
   "formats": {
     "girls": "Girls’ teams",

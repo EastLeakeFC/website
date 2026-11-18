@@ -82,6 +82,12 @@ export interface PathwayStage {
   stage: Stage;
   /** The stage the chosen age is in now. Its groups list that age's teams only. */
   current: boolean;
+  /**
+   * Whether the groups carry their teams. With an age chosen, only the stage
+   * they're in lists teams; the stages above say which formats are open to
+   * them, so the page isn't a wall of older teams.
+   */
+  listsTeams: boolean;
   groups: PathwayGroup[];
 }
 
@@ -96,10 +102,9 @@ function trainingOnly(age: number): boolean {
 
 /**
  * The pathway for one person: their stage now (that age's teams), then every
- * stage above it, each listing the teams they could play in, grouped by
- * format. A girl sees girls' and mixed teams then the Ladies; a boy sees
+ * stage above it with the formats they could play in. A girl sees girls' and mixed teams then the Ladies; a boy sees
  * mixed (and any boys') teams then the men's sides; with no `who`, everyone's.
- * With no age, the whole pathway from the first stage, every team in it.
+ * With no age, the whole pathway from the first stage, listing every team.
  */
 export function buildPathway(teams: readonly Team[], age: string, who: Who | null): Pathway {
   const n = age ? ageGroup(age) : null;
@@ -107,6 +112,7 @@ export function buildPathway(teams: readonly Team[], age: string, who: Who | nul
 
   const stages = STAGE_LIST.slice(start).map((stage, index): PathwayStage => {
     const current = Boolean(age) && index === 0;
+    const listsTeams = !age || current;
     const adult = isAdultStage(stage);
     const inStage = teams.filter(
       (team) => team.stage === stage.id && (!current || adult || team.ageGroup === `U${n}`),
@@ -118,6 +124,11 @@ export function buildPathway(teams: readonly Team[], age: string, who: Who | nul
         label: FIND_A_TEAM.formats[format],
         teams: inStage.filter((team) => team.format === format),
       };
+      if (!listsTeams) {
+        // A stage further up: name the formats that have teams, without listing them.
+        if (group.teams.length > 0) groups.push({ ...group, teams: [] });
+        continue;
+      }
       if (group.teams.length === 0) {
         if (format === 'boys') continue;
         if (format === 'girls') {
@@ -132,7 +143,7 @@ export function buildPathway(teams: readonly Team[], age: string, who: Who | nul
       }
       groups.push(group);
     }
-    return { stage, current, groups };
+    return { stage, current, listsTeams, groups };
   });
 
   return { stages };
