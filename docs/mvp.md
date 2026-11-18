@@ -180,10 +180,13 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 Stakeholders were open to other ways of showing fixtures (issue #7). This is
 where the display stands, so any change starts from it:
 
-- **Home page**: the next match for the Robins and the Ladies only, and only
-  inside the next 7 days. Every Bantams match would swamp that list, so the
-  Bantams have no next match here. The latest scores from the last 7 days
-  are for every published side, so the Bantams U12 and over do show there.
+- **Home page**: a "Featured teams" block for the two senior sides, the
+  Robins first team then the Ladies (`lead` and `poster` in
+  `sections.json`). Each card shows that side's last result and next game,
+  however far off, and links to its side page. A side with neither still
+  gets its card. Every Bantams match would swamp the page, so the Bantams
+  are not featured. Below it, the latest scores from the last 7 days are
+  for every published side, so the Bantams U12 and over do show there.
 - **Section page**: published fixtures in the next 7 days, results from the
   last 7 days, and a card per side grouped by age.
 - **Side page**: that side's next match and latest score, its league table,

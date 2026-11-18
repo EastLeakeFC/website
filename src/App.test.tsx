@@ -271,6 +271,26 @@ describe('public site', () => {
     expect(screen.getByAltText('East Leake Robins Football Club crest')).toBeInTheDocument();
   });
 
+  it('features the senior teams: Robins first, each with a last result and a next game', async () => {
+    renderAt('/');
+    const block = await screen.findByRole('region', { name: 'Featured teams' });
+    expect(screen.queryByRole('heading', { name: 'Next 7 days' })).not.toBeInTheDocument();
+    const cards = within(block).getAllByRole('article');
+    expect(cards.map((card) => within(card).getByRole('heading', { level: 3 }).textContent)).toEqual(['Robins', 'Ladies']);
+    const [robins, ladies] = cards;
+    expect(robins).toHaveTextContent('No result yet.');
+    expect(robins).toHaveTextContent('Ashland Rovers');
+    expect(robins).toHaveTextContent('Sat 17 Oct · 14:00 · Home');
+    expect(within(robins).getByRole('link', { name: /Robins page/ })).toHaveAttribute('href', '/teams/robins/east-leake-robins');
+    expect(ladies).toHaveTextContent('Stapleford Town FC Ladies');
+    expect(ladies).toHaveTextContent('0–3');
+    expect(ladies).toHaveTextContent('Ravenshead Reds');
+    expect(within(ladies).getByRole('link', { name: /Ladies page/ })).toHaveAttribute('href', '/teams/ladies/east-leake-fc-ladies');
+    // Before the everyone list.
+    const latest = screen.getByRole('heading', { name: 'Last 7 days' });
+    expect(block.compareDocumentPosition(latest) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+  });
+
   it('does not publish a squad, a form, or a payment link', async () => {
     for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/club/fees', '/club/privacy', '/club/welfare', '/club/find-a-team']) {
       const { unmount } = renderAt(path);
@@ -409,7 +429,8 @@ describe('public site', () => {
     expect(screen.queryByRole('tab', { name: 'Results' })).not.toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
     expect(screen.queryByText('Bantams Black U11')).not.toBeInTheDocument();
-    expect(screen.getByText(/Stapleford Town FC Ladies/)).toBeInTheDocument();
+    // In the Ladies' featured card and in the last 7 days.
+    expect(screen.getAllByText(/Stapleford Town FC Ladies/)).toHaveLength(2);
   });
 
   it('lists every published next fixture on the section, and not the league line', async () => {

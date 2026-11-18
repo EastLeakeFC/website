@@ -289,16 +289,32 @@ export function nextPosterFixture(fixtures: readonly Fixture[], now: Date): Fixt
     .sort(byTime)[0];
 }
 
-/** The lead sides the home page features, poster first. One next fixture each. */
-export function featuredFixtures(fixtures: readonly Fixture[], now: Date): Fixture[] {
+export interface FeaturedTeam {
+  sectionId: SectionId;
+  team: string;
+  slug: string;
+  next?: Fixture;
+  latest?: Fixture;
+}
+
+/**
+ * The senior sides the home page features, poster first: each one's next
+ * match and latest score, however far off. A side with neither still gets
+ * its card, so the block always says which teams it is about.
+ */
+export function featuredTeams(fixtures: readonly Fixture[], now: Date): FeaturedTeam[] {
   return SECTIONS.filter((section) => section.lead && section.leadTeam)
     .sort((a, b) => Number(b.poster) - Number(a.poster))
-    .flatMap((section) => {
-      const next = nextPosterFixture(
-        fixtures.filter((fixture) => fixture.team === section.leadTeam),
-        now,
-      );
-      return next ? [next] : [];
+    .map((section) => {
+      const team = section.leadTeam!;
+      const rows = fixtures.filter((fixture) => fixture.team === team);
+      return {
+        sectionId: section.id,
+        team,
+        slug: rows[0]?.slug ?? sideSlug(team),
+        next: nextPosterFixture(rows, now),
+        latest: latestResult(rows),
+      };
     });
 }
 

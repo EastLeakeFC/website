@@ -8,7 +8,7 @@ import {
   latestResult,
   latestResults,
   nextPosterFixture,
-  featuredFixtures,
+  featuredTeams,
   fixtureShareText,
   inLastDays,
   inNextDays,
@@ -373,7 +373,20 @@ describe('feed mapping', () => {
   });
 
   it('features the Robins and the Ladies, and lists every published next match', () => {
-    expect(featuredFixtures(CARD, NOW).map((fixture) => fixture.id)).toEqual(['robins', 'ladies-next']);
+    expect(
+      featuredTeams(CARD, NOW).map((team) => [team.team, team.slug, team.latest?.id, team.next?.id]),
+    ).toEqual([
+      ['East Leake Robins', 'east-leake-robins', undefined, 'robins'],
+      ['East Leake FC Ladies', 'east-leake-fc-ladies', 'ladies-result', 'ladies-next'],
+    ]);
+    // A month out is still the next game: the block is a snapshot, not a week.
+    const later = new Date(2026, 8, 13, 12, 0, 0);
+    expect(featuredTeams(CARD, later).map((team) => team.next?.id)).toEqual(['robins', 'ladies-next']);
+    // A side with nothing in the feed keeps its card.
+    expect(featuredTeams([], NOW).map((team) => [team.team, team.next, team.latest])).toEqual([
+      ['East Leake Robins', undefined, undefined],
+      ['East Leake FC Ladies', undefined, undefined],
+    ]);
     const bantams = sidesFor(fixturesFor(CARD, 'bantams'), NOW);
     expect(sectionNextFixtures(bantams).map((fixture) => fixture.id)).toEqual(['u12', 'u15']);
     expect(inNextDays('2026-10-20', NOW)).toBe(true);

@@ -464,6 +464,45 @@ a.fixture-row .external-mark {
   font-size: 14px;
 }
 
+.featured-teams {
+  margin-top: 20px;
+}
+
+.featured-teams .featured-name {
+  margin: 0 0 14px;
+  font-size: 15px;
+}
+
+.featured-line + .featured-line {
+  margin-top: 16px;
+}
+
+.featured-label {
+  margin: 0 0 4px;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.featured-line .featured-meta {
+  margin-top: 6px;
+}
+
+.featured-more {
+  display: inline-block;
+  margin-top: 16px;
+  color: var(--accent);
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.featured-more:hover,
+.featured-more:focus-visible {
+  text-decoration: underline;
+}
+
 .fixture-rows {
   list-style: none;
   margin: 4px 0 0;
