@@ -29,7 +29,9 @@
     "join": "/join",
     "contact": "/contact",
     "privacy": "/privacy",
-    "welfare": "/welfare"
+    "welfare": "/welfare",
+    "findTeam": "/find-a-team",
+    "pathways": "/pathways"
   },
   "nav": [
     { "to": "/", "label": "Home", "end": true },

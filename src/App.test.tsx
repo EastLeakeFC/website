@@ -247,7 +247,7 @@ describe('public site', () => {
   });
 
   it('does not publish a squad, a form, or a payment link', async () => {
-    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/welfare']) {
+    for (const path of ['/', '/teams', '/teams/bantams', '/visit', '/club', '/join', '/privacy', '/welfare', '/find-a-team']) {
       const { unmount } = renderAt(path);
       expect(document.querySelector('form')).toBeNull();
       expect(screen.queryByRole('heading', { name: /squad/i })).not.toBeInTheDocument();
@@ -547,6 +547,95 @@ describe('public site', () => {
       'href',
       'https://thefa.com/get-involved/respect/play-your-part',
     );
+  });
+
+  it('builds the pathway from who is playing and their age, and keeps the answer in the address', async () => {
+    renderAt('/find-a-team');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Find a team' })).toBeInTheDocument();
+    expect(document.title).toBe('Find a team — East Leake FC');
+    const pathway = screen.getByRole('region', { name: 'The pathway' });
+    const steps = () => [...pathway.querySelectorAll('.pathway-step h3')].map((node) => node.textContent);
+    // Nothing chosen: the whole pathway, for everyone.
+    expect(steps()).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(pathway.querySelector('[aria-live="polite"]')).toHaveTextContent('Every stage, for everyone.');
+
+    fireEvent.click(screen.getByRole('button', { name: 'Girl' }));
+    expect(screen.getByRole('button', { name: 'Girl' })).toHaveAttribute('aria-pressed', 'true');
+    fireEvent.change(screen.getByLabelText('Age group this season'), { target: { value: 'U15' } });
+
+    // U15 plays 11-a-side, so the pathway starts at Inters.
+    expect(steps()).toEqual(['Inters', 'Seniors']);
+    expect(pathway.querySelector('[aria-live="polite"]')).toHaveTextContent('For a girl at U15: from Inters to the senior side.');
+    const [inters, seniors] = [...pathway.querySelectorAll<HTMLElement>('.pathway-step')];
+    expect(inters).toHaveAttribute('aria-current', 'step');
+    expect(inters).toHaveTextContent('You are here');
+    expect(within(inters!).getByText('No girls-only team at U15 yet. Girls are welcome in every mixed team.')).toBeInTheDocument();
+    expect(within(inters!).getByRole('link', { name: 'Bantams Black U15' })).toHaveAttribute(
+      'href',
+      '/teams/bantams/east-leake-bantams-black-u15',
+    );
+    // Further up, the formats open to her, not every older team.
+    expect(within(seniors!).getByText('Women’s team')).toBeInTheDocument();
+    expect(within(seniors!).queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
+    expect(within(seniors!).queryByText('Men’s teams')).not.toBeInTheDocument();
+    expect(within(seniors!).getByRole('link', { name: 'Ladies page' })).toHaveAttribute('href', '/teams/ladies');
+    expect(address()).toMatch(/who=girl/);
+    expect(address()).toMatch(/age=U15/);
+  });
+
+  it('keeps team names behind the Show teams switch until an age is chosen', async () => {
+    renderAt('/find-a-team');
+    const pathway = await screen.findByRole('region', { name: 'The pathway' });
+    const toggle = screen.getByRole('switch', { name: 'Show teams' });
+    expect(toggle).not.toBeChecked();
+    expect(pathway.querySelectorAll('.team-chip')).toHaveLength(0);
+
+    fireEvent.click(toggle);
+    expect(screen.getByRole('switch', { name: 'Show teams' })).toBeChecked();
+    expect(within(pathway).getByRole('link', { name: 'Bantams White U12' })).toBeInTheDocument();
+    expect(address()).toMatch(/teams=on/);
+
+    // Choosing an age turns it on afresh; switching it off hides the names again.
+    fireEvent.click(screen.getByRole('switch', { name: 'Show teams' }));
+    fireEvent.change(screen.getByLabelText('Age group this season'), { target: { value: 'U12' } });
+    expect(screen.getByRole('switch', { name: 'Show teams' })).toBeChecked();
+    expect(address()).not.toMatch(/teams=/);
+    expect(within(pathway).getByRole('link', { name: 'Bantams White U12' })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('switch', { name: 'Show teams' }));
+    expect(pathway.querySelectorAll('.team-chip')).toHaveLength(0);
+    expect(address()).toMatch(/teams=off/);
+  });
+
+  it('opens on an answer from a shared link: an adult sees only the senior sides', async () => {
+    renderAt('/find-a-team?who=boy&age=Adult');
+    const pathway = await screen.findByRole('region', { name: 'The pathway' });
+    expect([...pathway.querySelectorAll('.pathway-step h3')].map((node) => node.textContent)).toEqual(['Seniors']);
+    expect(within(pathway).getByText('Men’s teams')).toBeInTheDocument();
+    expect(within(pathway).getByRole('link', { name: 'Robins' })).toBeInTheDocument();
+    expect(within(pathway).queryByText('Women’s team')).not.toBeInTheDocument();
+  });
+
+  it('highlights one stage from ?stage= on the whole pathway', async () => {
+    renderAt('/find-a-team?stage=inters');
+    const pathway = await screen.findByRole('region', { name: 'The pathway' });
+    const steps = [...pathway.querySelectorAll<HTMLElement>('.pathway-step')];
+    expect(steps.map((step) => step.querySelector('h3')?.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(steps.map((step) => step.classList.contains('pathway-step-active'))).toEqual([false, true, false]);
+    expect(steps[1]).toHaveTextContent('U14 to U18 · Bantams & Robins');
+  });
+
+  it('sends the old pathways address to Find a team', async () => {
+    renderAt('/pathways');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Find a team' })).toBeInTheDocument();
+    expect(address()).toMatch(/^\/find-a-team/);
+  });
+
+  it('links Find a team from the home page and the club page', async () => {
+    for (const path of ['/', '/club']) {
+      const { unmount } = renderAt(path);
+      expect(await screen.findByRole('link', { name: 'Find a team' })).toHaveAttribute('href', '/find-a-team');
+      unmount();
+    }
   });
 
   it('says plainly that registration does not happen on this site', async () => {

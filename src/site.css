@@ -1366,6 +1366,357 @@ address {
   }
 }
 
+/* Find a team: the finder, the three stage cards, and how players move up (one column per route). */
+.doors-more {
+  margin-top: calc(var(--space) * 2);
+  text-align: center;
+}
+
+.doors-more a,
+.pathway-links a {
+  color: var(--ink);
+}
+
+.pathway-steps {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--space) * 2) 0 0;
+  display: grid;
+  gap: calc(var(--space) * 3);
+}
+
+.pathway-step {
+  position: relative;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 2);
+}
+
+.pathway-step + .pathway-step::before {
+  content: "↓" / "";
+  position: absolute;
+  top: calc(var(--space) * -3);
+  left: calc(var(--space) * 2);
+  line-height: calc(var(--space) * 3);
+  color: var(--muted);
+}
+
+.pathway-label {
+  color: var(--faint);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+
+
+.pathway-step p {
+  margin: 4px 0;
+}
+
+.pathway-focus {
+  color: var(--muted);
+}
+
+.pathway-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: calc(var(--space) * 2);
+}
+
+.finder {
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+  padding: calc(var(--space) * 3);
+  margin: calc(var(--space) * 3) 0 calc(var(--space) * 5);
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+.finder-title {
+  margin: 0;
+  font-family: var(--font-heading);
+}
+
+.finder-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: calc(var(--space) * 2);
+}
+
+.finder-who {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+}
+
+.finder-who button {
+  min-height: 44px;
+  min-width: 80px;
+  padding: 0 18px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.finder-who button[aria-pressed='true'] {
+  background: var(--accent);
+  color: var(--accent-ink);
+}
+
+.finder-who button:focus-visible,
+.finder-age select:focus-visible,
+.stage-card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.finder-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space);
+  min-height: 44px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+/* A real checkbox, drawn as a switch. */
+.finder-switch input {
+  appearance: none;
+  position: relative;
+  width: 44px;
+  height: 26px;
+  margin: 0;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.finder-switch input::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--muted);
+  transition: transform 0.15s;
+}
+
+.finder-switch input:checked {
+  background: var(--accent);
+  border-color: var(--accent);
+}
+
+.finder-switch input:checked::after {
+  background: var(--accent-ink);
+  transform: translateX(18px);
+}
+
+.finder-switch input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.finder-age {
+  display: grid;
+  gap: 4px;
+  flex: 1 1 200px;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.finder-age select {
+  min-height: 44px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-sunken);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem;
+}
+
+.finder-hint {
+  color: var(--muted);
+  font-size: 0.9rem;
+  margin-top: var(--space) !important;
+}
+
+.team-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space);
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.team-chip {
+  display: inline-block;
+  padding: 6px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+a.team-chip:hover,
+a.team-chip:focus-visible {
+  border-color: var(--accent);
+}
+
+/* A U11-and-below side is a name, not a link, so it does not look like one. */
+.team-chip-name {
+  border-style: dashed;
+  background: transparent;
+  color: var(--muted);
+}
+
+.stage-cards {
+  list-style: none;
+  padding: 0;
+  margin: calc(var(--space) * 2) 0 0;
+  display: grid;
+  gap: calc(var(--space) * 2);
+}
+
+@media (min-width: 800px) {
+  .stage-cards {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.stage-card {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space);
+  height: 100%;
+  box-sizing: border-box;
+  padding: calc(var(--space) * 2.5);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--bg-raised);
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.stage-card:hover {
+  border-color: var(--accent);
+}
+
+.stage-card-active {
+  border: 2px solid var(--accent);
+}
+
+.stage-card-kicker {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.stage-card-name {
+  font-family: var(--font-heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.stage-card-focus {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.stage-card-formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  list-style: none;
+  padding: 0;
+  margin: var(--space) 0 0;
+}
+
+.stage-card-formats span,
+.stage-card-formats li {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--bg-sunken);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.stage-card-cta {
+  margin-top: auto;
+  font-weight: 600;
+}
+
+#pathway {
+  scroll-margin-top: calc(var(--header-h) + var(--space) * 2);
+}
+
+.pathway-step-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space);
+}
+
+.pathway-here {
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.pathway-step-active {
+  border-width: 2px 2px 2px 4px;
+  border-color: var(--accent);
+}
+
+.pathway-step h3 {
+  margin: 4px 0;
+  font-family: var(--font-heading);
+  font-size: 1.4rem;
+}
+
+.pathway-group {
+  margin-top: calc(var(--space) * 1.5);
+}
+
+.pathway-group h4 {
+  margin: 0 0 var(--space);
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.pathway-step .pathway-links {
+  margin-top: calc(var(--space) * 1.5);
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

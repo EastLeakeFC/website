@@ -30,6 +30,9 @@ export function ClubPage() {
           </li>
         ))}
       </ul>
+      <p>
+        <Link to={LINKS.routes.findTeam}>{COPY.club.findTeam}</Link>
+      </p>
 
       {TRAINING.length > 0 ? (
         <>

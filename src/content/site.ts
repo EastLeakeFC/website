@@ -9,6 +9,8 @@ import sectionsJson from './sections.json';
 import trainingJson from './training.json';
 import subsJson from './subs.json';
 import welfareJson from './welfare.json';
+import findATeamJson from './findATeam.json';
+import stagesJson from './stages.json';
 
 export const COPY = copyJson;
 export const LINKS = linksJson;
@@ -148,3 +150,37 @@ export const WELFARE = {
   documents: (welfareJson.documents satisfies readonly WelfareLink[]) as readonly WelfareLink[],
   guidance: welfareJson.guidance satisfies readonly WelfareLink[],
 };
+
+/**
+ * A stage from the club's core values. stages.json is the one place its name,
+ * ages, focus line, section and team formats are written, so a rename there
+ * (a better word than "Inters", say) reaches every page that names a stage.
+ */
+export interface Stage {
+  id: string;
+  name: string;
+  ages: string;
+  /** Null on both ends means the adults: sides with no age in their name. */
+  minAge: number | null;
+  maxAge: number | null;
+  focus: string;
+  /** How the stage plays, e.g. "11-a-side." */
+  playing: string;
+  /** The sections whose teams make up this stage, youngest first. */
+  sectionIds: readonly SectionId[];
+  /** Short format tags for a stage card, e.g. "Girls", "Mixed". */
+  formats: readonly string[];
+  /** One line on who plays, e.g. "Girls’ and mixed teams". */
+  teamsLine: string;
+}
+
+export const STAGE_LIST: readonly Stage[] = stagesJson.stages as readonly Stage[];
+
+export function stageById(id: string): Stage {
+  const stage = STAGE_LIST.find((item) => item.id === id);
+  if (!stage) throw new Error(`Unknown stage "${id}"`);
+  return stage;
+}
+
+/** The Find a team page's words. */
+export const FIND_A_TEAM = findATeamJson;

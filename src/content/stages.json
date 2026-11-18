@@ -1,0 +1,40 @@
+{
+  "stages": [
+    {
+      "id": "juniors",
+      "name": "Juniors",
+      "ages": "U6 to U13",
+      "minAge": 6,
+      "maxAge": 13,
+      "focus": "Fun, belonging, learning and confidence.",
+      "playing": "Small-sided football, 3 to 9-a-side.",
+      "sectionIds": ["bantams"],
+      "formats": ["Girls", "Mixed"],
+      "teamsLine": "Girls’ and mixed teams"
+    },
+    {
+      "id": "inters",
+      "name": "Inters",
+      "ages": "U14 to U18",
+      "minAge": 14,
+      "maxAge": 18,
+      "focus": "Independence, identity, teamwork and development.",
+      "playing": "11-a-side.",
+      "sectionIds": ["bantams", "robins"],
+      "formats": ["Mixed"],
+      "teamsLine": "Mixed 11-a-side teams"
+    },
+    {
+      "id": "seniors",
+      "name": "Seniors",
+      "ages": "Adults",
+      "minAge": null,
+      "maxAge": null,
+      "focus": "Performance, accountability, leadership and community.",
+      "playing": "11-a-side.",
+      "sectionIds": ["robins"],
+      "formats": ["Men", "Women"],
+      "teamsLine": "Men’s teams and the Ladies"
+    }
+  ]
+}
