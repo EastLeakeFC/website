@@ -1,13 +1,20 @@
 {
   "title": "Find a team",
-  "lede": "Girls’, boys’ and mixed football, from a first session at U6 to the senior side. Tell us who’s playing and we’ll show you where to start.",
+  "lede": "Girls’, boys’ and mixed football, from a first session at U6 to the senior side. Tell us who’s playing and we’ll show you their pathway through the club.",
   "finderTitle": "Who’s playing?",
   "who": { "label": "Who’s playing", "girl": "Girl", "boy": "Boy" },
   "ageLabel": "Age group this season",
-  "agePlaceholder": "Choose an age group",
+  "agePlaceholder": "Any age",
   "adult": "Adult",
-  "prompt": "Choose an age group to see the teams.",
+  "pathwayTitle": "The pathway",
+  "summaryAll": "Every stage, for everyone. Choose who’s playing and an age to see their own route.",
+  "summaryWho": "Every stage for a {who}, from a first session to the senior side.",
+  "summaryAge": "From {stage} at {age} to the senior side.",
+  "summaryBoth": "For a {who} at {age}: from {stage} to the senior side.",
+  "whoWords": { "girl": "girl", "boy": "boy" },
   "loading": "Loading the teams…",
+  "youAreHere": "You are here",
+  "atAge": "{age} teams",
   "formats": {
     "girls": "Girls’ teams",
     "boys": "Boys’ teams",
@@ -16,43 +23,10 @@
     "men": "Men’s teams"
   },
   "noGirls": "No girls-only team at {age} yet. Girls are welcome in every mixed team.",
+  "noGirlsStage": "No girls-only teams at this stage yet. Girls play in the mixed teams.",
   "noTeams": "No team at {age} on this season’s list. Ask the club and we’ll point you to the right one.",
   "trainingOnly": "{age} is training only, with no matches. Ask the club about sessions.",
-  "nextLabel": "Next:",
-  "next": {
-    "juniors": "Inters at U16, with the Robins (mixed teams).",
-    "intersGirl": "Seniors: the Ladies.",
-    "intersBoy": "Seniors: the Robins first team, reserves or vets.",
-    "inters": "Seniors: the Ladies, or the Robins first team, reserves and vets.",
-    "seniors": "Coaching, refereeing or volunteering. Ask the club how."
-  },
-  "allTeams": "All {section} teams",
-  "stagesTitle": "Three stages, one club",
   "sectionLink": "{name} page",
-  "stageCta": "See {name} teams",
-  "moveUpLink": "How players move up",
-  "moveUpTitle": "How players move up",
-  "moveUpLede": "One club with a place for everyone. Boys and girls have a route from their first session to the senior side.",
-  "equal": "The club’s values apply equally to boys’ and girls’ football.",
   "stepLabel": "Step {n}",
-  "tracks": [
-    {
-      "id": "boys",
-      "name": "Boys",
-      "steps": [
-        { "stage": "juniors", "line": "The Bantams, from a first session at U6.", "sectionIds": ["bantams"] },
-        { "stage": "inters", "line": "The Robins U16 and U18 sides.", "sectionIds": ["robins"] },
-        { "stage": "seniors", "line": "The Robins first team, reserves and vets.", "sectionIds": ["robins"] }
-      ]
-    },
-    {
-      "id": "girls",
-      "name": "Girls",
-      "steps": [
-        { "stage": "juniors", "line": "Girls’ teams in the Bantams, or mixed Bantams teams.", "sectionIds": ["bantams"] },
-        { "stage": "inters", "line": "Mixed teams at U16 and U18.", "sectionIds": ["robins"] },
-        { "stage": "seniors", "line": "The Ladies, part of the Robins.", "sectionIds": ["ladies"] }
-      ]
-    }
-  ]
+  "equal": "The club’s values apply equally to boys’ and girls’ football."
 }

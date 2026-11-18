@@ -11,7 +11,7 @@ export type Who = 'girl' | 'boy';
 
 export interface Team {
   name: string;
-  /** The section that runs the stage. The Ladies are Robins seniors. */
+  /** The section the side plays in. The Ladies are Robins seniors. */
   section: SectionId;
   stage: StageId;
   format: Format;
@@ -30,15 +30,14 @@ export function finderAges(): string[] {
   return [...ages, FIND_A_TEAM.adult];
 }
 
-/** "U10" → 10, the adult label → null. */
-export function ageNumber(age: string): number | null {
-  return ageGroup(age);
+function isAdultStage(stage: Stage): boolean {
+  return stage.minAge === null && stage.maxAge === null;
 }
 
 export function stageForAge(age: number | null): Stage {
   const stage =
     age === null
-      ? STAGE_LIST.find((item) => item.minAge === null && item.maxAge === null)
+      ? STAGE_LIST.find(isAdultStage)
       : STAGE_LIST.find((item) => item.minAge !== null && item.maxAge !== null && age >= item.minAge && age <= item.maxAge);
   if (!stage) throw new Error(`No stage for age ${age}`);
   return stage;
@@ -49,7 +48,7 @@ function formatFor(side: Pick<SideSummary, 'team' | 'sectionId'>, stage: Stage):
   if (side.sectionId === 'ladies' || /\b(ladies|women)\b/.test(name)) return 'women';
   if (/\bgirls?\b/.test(name)) return 'girls';
   if (/\bboys?\b/.test(name)) return 'boys';
-  return stage.minAge === null ? 'men' : 'mixed';
+  return isAdultStage(stage) ? 'men' : 'mixed';
 }
 
 export function tagTeam(side: SideSummary): Team {
@@ -57,7 +56,7 @@ export function tagTeam(side: SideSummary): Team {
   const stage = stageForAge(age);
   return {
     name: side.team,
-    section: stage.sectionId,
+    section: side.sectionId === 'ladies' ? 'robins' : (side.sectionId as SectionId),
     stage: stage.id as StageId,
     format: formatFor(side, stage),
     ageGroup: age === null ? undefined : `U${age}`,
@@ -65,20 +64,30 @@ export function tagTeam(side: SideSummary): Team {
   };
 }
 
-export interface FinderGroup {
+/** Which formats a person can play in at a stage. With no `who`, every format. */
+export function formatsFor(who: Who | null, adult: boolean): Format[] {
+  if (adult) return who === 'girl' ? ['women'] : who === 'boy' ? ['men'] : ['women', 'men'];
+  return who === 'girl' ? ['girls', 'mixed'] : who === 'boy' ? ['boys', 'mixed'] : ['girls', 'boys', 'mixed'];
+}
+
+export interface PathwayGroup {
   format: Format;
   label: string;
   teams: Team[];
-  /** Shown under the group, e.g. when a girls-only team doesn't exist at that age. */
+  /** Shown under the group, e.g. when there's no girls-only team. */
   hint?: string;
 }
 
-export interface FinderResult {
+export interface PathwayStage {
   stage: Stage;
-  groups: FinderGroup[];
-  next: string;
-  /** Where "all teams" goes: the section page for that stage (the Ladies' page for a woman). */
-  allTeamsSection: SectionId;
+  /** The stage the chosen age is in now. Its groups list that age's teams only. */
+  current: boolean;
+  groups: PathwayGroup[];
+}
+
+export interface Pathway {
+  /** From the chosen age's stage (or the first stage) up to the seniors. */
+  stages: PathwayStage[];
 }
 
 function trainingOnly(age: number): boolean {
@@ -86,47 +95,53 @@ function trainingOnly(age: number): boolean {
 }
 
 /**
- * The finder's answer for one person: their stage and section, the teams that
- * fit grouped by format, and the next step up. With no `who`, every format at
- * that age is shown.
+ * The pathway for one person: their stage now (that age's teams), then every
+ * stage above it, each listing the teams they could play in, grouped by
+ * format. A girl sees girls' and mixed teams then the Ladies; a boy sees
+ * mixed (and any boys') teams then the men's sides; with no `who`, everyone's.
+ * With no age, the whole pathway from the first stage, every team in it.
  */
-export function findTeams(teams: readonly Team[], age: string, who: Who | null): FinderResult {
-  const n = ageNumber(age);
-  const stage = stageForAge(n);
-  const atAge = teams.filter((team) => team.stage === stage.id && (n === null || team.ageGroup === `U${n}`));
-  const of = (format: Format) => atAge.filter((team) => team.format === format);
-  const group = (format: Format): FinderGroup => ({ format, label: FIND_A_TEAM.formats[format], teams: of(format) });
-  const groups: FinderGroup[] = [];
+export function buildPathway(teams: readonly Team[], age: string, who: Who | null): Pathway {
+  const n = age ? ageGroup(age) : null;
+  const start = age ? STAGE_LIST.indexOf(stageForAge(n)) : 0;
 
-  if (n === null) {
-    if (who !== 'boy') groups.push(group('women'));
-    if (who !== 'girl') groups.push(group('men'));
-  } else {
-    if (who !== 'boy') {
-      const girls = group('girls');
-      // Girls always see mixed teams too; an empty girls' group says so rather than vanishing.
-      if (who === 'girl' || girls.teams.length > 0) {
-        if (girls.teams.length === 0) girls.hint = fill(FIND_A_TEAM.noGirls, { age });
-        groups.push(girls);
+  const stages = STAGE_LIST.slice(start).map((stage, index): PathwayStage => {
+    const current = Boolean(age) && index === 0;
+    const adult = isAdultStage(stage);
+    const inStage = teams.filter(
+      (team) => team.stage === stage.id && (!current || adult || team.ageGroup === `U${n}`),
+    );
+    const groups: PathwayGroup[] = [];
+    for (const format of formatsFor(who, adult)) {
+      const group: PathwayGroup = {
+        format,
+        label: FIND_A_TEAM.formats[format],
+        teams: inStage.filter((team) => team.format === format),
+      };
+      if (group.teams.length === 0) {
+        if (format === 'boys') continue;
+        if (format === 'girls') {
+          // A girl is told when there's no girls-only team, rather than the group vanishing.
+          if (who !== 'girl') continue;
+          group.hint = current && n !== null ? fill(FIND_A_TEAM.noGirls, { age }) : FIND_A_TEAM.noGirlsStage;
+        } else if (current && n !== null) {
+          group.hint = fill(trainingOnly(n) ? FIND_A_TEAM.trainingOnly : FIND_A_TEAM.noTeams, { age });
+        } else {
+          continue;
+        }
       }
+      groups.push(group);
     }
-    if (who !== 'girl') {
-      const boys = group('boys');
-      if (boys.teams.length > 0) groups.push(boys);
-    }
-    const mixed = group('mixed');
-    if (mixed.teams.length === 0) {
-      mixed.hint = fill(trainingOnly(n) ? FIND_A_TEAM.trainingOnly : FIND_A_TEAM.noTeams, { age });
-    }
-    groups.push(mixed);
-  }
+    return { stage, current, groups };
+  });
 
-  let next: string;
-  if (stage.id === 'juniors') next = FIND_A_TEAM.next.juniors;
-  else if (stage.id === 'inters') {
-    next = who === 'girl' ? FIND_A_TEAM.next.intersGirl : who === 'boy' ? FIND_A_TEAM.next.intersBoy : FIND_A_TEAM.next.inters;
-  } else next = FIND_A_TEAM.next.seniors;
+  return { stages };
+}
 
-  const allTeamsSection: SectionId = stage.minAge === null && who === 'girl' ? 'ladies' : stage.sectionId;
-  return { stage, groups, next, allTeamsSection };
+/** The section pages a pathway stage links to. A woman's senior stage is the Ladies' page. */
+export function stageSections(stage: Stage, who: Who | null): SectionId[] {
+  if (!isAdultStage(stage)) return [...stage.sectionIds];
+  if (who === 'girl') return ['ladies'];
+  if (who === 'boy') return [...stage.sectionIds];
+  return [...stage.sectionIds, 'ladies'];
 }

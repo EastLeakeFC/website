@@ -546,50 +546,54 @@ describe('public site', () => {
     );
   });
 
-  it('finds a team from who is playing and their age group, and keeps the answer in the address', async () => {
+  it('builds the pathway from who is playing and their age, and keeps the answer in the address', async () => {
     renderAt('/find-a-team');
     expect(await screen.findByRole('heading', { level: 1, name: 'Find a team' })).toBeInTheDocument();
     expect(document.title).toBe('Find a team — East Leake FC');
-    const result = document.querySelector('[aria-live="polite"]') as HTMLElement;
-    expect(result).toHaveTextContent('Choose an age group to see the teams.');
+    const pathway = screen.getByRole('region', { name: 'The pathway' });
+    const steps = () => [...pathway.querySelectorAll('.pathway-step h3')].map((node) => node.textContent);
+    // Nothing chosen: the whole pathway, for everyone.
+    expect(steps()).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(pathway.querySelector('[aria-live="polite"]')).toHaveTextContent('Every stage, for everyone.');
 
     fireEvent.click(screen.getByRole('button', { name: 'Girl' }));
     expect(screen.getByRole('button', { name: 'Girl' })).toHaveAttribute('aria-pressed', 'true');
-    fireEvent.change(screen.getByLabelText('Age group this season'), { target: { value: 'U12' } });
+    fireEvent.change(screen.getByLabelText('Age group this season'), { target: { value: 'U15' } });
 
-    expect(await within(result).findByText('Juniors')).toBeInTheDocument();
-    expect(result).toHaveTextContent('Juniors · Bantams');
-    expect(within(result).getByText('No girls-only team at U12 yet. Girls are welcome in every mixed team.')).toBeInTheDocument();
-    expect(within(result).getByRole('link', { name: 'Bantams White U12' })).toHaveAttribute(
+    // U15 plays 11-a-side, so the pathway starts at Inters.
+    expect(steps()).toEqual(['Inters', 'Seniors']);
+    expect(pathway.querySelector('[aria-live="polite"]')).toHaveTextContent('For a girl at U15: from Inters to the senior side.');
+    const [inters, seniors] = [...pathway.querySelectorAll<HTMLElement>('.pathway-step')];
+    expect(inters).toHaveAttribute('aria-current', 'step');
+    expect(inters).toHaveTextContent('You are here');
+    expect(within(inters!).getByText('No girls-only team at U15 yet. Girls are welcome in every mixed team.')).toBeInTheDocument();
+    expect(within(inters!).getByRole('link', { name: 'Bantams Black U15' })).toHaveAttribute(
       'href',
-      '/teams/bantams/east-leake-bantams-white-u12',
+      '/teams/bantams/east-leake-bantams-black-u15',
     );
-    expect(result).toHaveTextContent('Next: Inters at U16, with the Robins (mixed teams).');
+    expect(within(seniors!).getByRole('link', { name: 'Ladies' })).toBeInTheDocument();
+    expect(within(seniors!).queryByText('Men’s teams')).not.toBeInTheDocument();
+    expect(within(seniors!).getByRole('link', { name: 'Ladies page' })).toHaveAttribute('href', '/teams/ladies');
     expect(address()).toMatch(/who=girl/);
-    expect(address()).toMatch(/age=U12/);
+    expect(address()).toMatch(/age=U15/);
   });
 
-  it('opens on an answer from a shared link, and lists the Ladies only as a Robins women’s team', async () => {
-    renderAt('/find-a-team?who=girl&age=Adult');
-    await screen.findByRole('heading', { level: 1, name: 'Find a team' });
-    const result = document.querySelector('[aria-live="polite"]') as HTMLElement;
-    expect(await within(result).findByText('Women’s team')).toBeInTheDocument();
-    expect(result).toHaveTextContent('Seniors · Robins');
-    expect(within(result).getByRole('link', { name: 'Ladies' })).toBeInTheDocument();
-    expect(within(result).queryByText('Men’s teams')).not.toBeInTheDocument();
+  it('opens on an answer from a shared link: an adult sees only the senior sides', async () => {
+    renderAt('/find-a-team?who=boy&age=Adult');
+    const pathway = await screen.findByRole('region', { name: 'The pathway' });
+    expect([...pathway.querySelectorAll('.pathway-step h3')].map((node) => node.textContent)).toEqual(['Seniors']);
+    expect(within(pathway).getByText('Men’s teams')).toBeInTheDocument();
+    expect(within(pathway).getByRole('link', { name: 'Robins' })).toBeInTheDocument();
+    expect(within(pathway).queryByText('Women’s team')).not.toBeInTheDocument();
   });
 
-  it('points at one stage from ?stage=, and shows the three stages with the routes up', async () => {
+  it('highlights one stage from ?stage= on the whole pathway', async () => {
     renderAt('/find-a-team?stage=inters');
-    const stages = await screen.findByRole('region', { name: 'Three stages, one club' });
-    const cards = within(stages).getAllByRole('link', { name: /See .* teams/ });
-    expect(cards.map((card) => card.querySelector('.stage-card-name')?.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
-    expect(cards[1]).toHaveAttribute('aria-current', 'true');
-    expect(cards[0]).toHaveAttribute('href', '/teams/bantams');
-    expect(cards[2]).toHaveAttribute('href', '/teams/robins');
-    const girls = screen.getByRole('region', { name: 'Girls' });
-    expect([...girls.querySelectorAll('h4')].map((node) => node.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
-    expect(girls).toHaveTextContent('Mixed teams at U16 and U18');
+    const pathway = await screen.findByRole('region', { name: 'The pathway' });
+    const steps = [...pathway.querySelectorAll<HTMLElement>('.pathway-step')];
+    expect(steps.map((step) => step.querySelector('h3')?.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
+    expect(steps.map((step) => step.classList.contains('pathway-step-active'))).toEqual([false, true, false]);
+    expect(steps[1]).toHaveTextContent('U13 to U18 · Bantams & Robins');
   });
 
   it('sends the old pathways address to Find a team', async () => {
