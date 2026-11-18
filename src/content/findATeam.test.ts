@@ -57,12 +57,12 @@ describe('find a team: stages', () => {
     expect(STAGE_LIST.map((stage) => stage.id)).toEqual(['juniors', 'inters', 'seniors']);
   });
 
-  it('makes Inters every 11-a-side team at U18 and below: U13 to U18, Bantams and Robins', () => {
+  it('makes Inters every 11-a-side team at U18 and below: U14 to U18, Bantams and Robins', () => {
     expect(finderAges()).toEqual([
       'U6', 'U7', 'U8', 'U9', 'U10', 'U11', 'U12', 'U13', 'U14', 'U15', 'U16', 'U17', 'U18', 'Adult',
     ]);
-    expect(stageForAge(12).id).toBe('juniors');
-    expect(stageForAge(13).id).toBe('inters');
+    expect(stageForAge(13).id).toBe('juniors');
+    expect(stageForAge(14).id).toBe('inters');
     expect(stageForAge(18).id).toBe('inters');
     expect(stageForAge(null).id).toBe('seniors');
     expect(stageForAge(15).sectionIds).toEqual(['bantams', 'robins']);

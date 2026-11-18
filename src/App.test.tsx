@@ -595,7 +595,7 @@ describe('public site', () => {
     const steps = [...pathway.querySelectorAll<HTMLElement>('.pathway-step')];
     expect(steps.map((step) => step.querySelector('h3')?.textContent)).toEqual(['Juniors', 'Inters', 'Seniors']);
     expect(steps.map((step) => step.classList.contains('pathway-step-active'))).toEqual([false, true, false]);
-    expect(steps[1]).toHaveTextContent('U13 to U18 · Bantams & Robins');
+    expect(steps[1]).toHaveTextContent('U14 to U18 · Bantams & Robins');
   });
 
   it('sends the old pathways address to Find a team', async () => {

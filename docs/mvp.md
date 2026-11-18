@@ -79,11 +79,11 @@ an explicit reason, not a quiet addition.
   it shows the whole pathway listing every team. `?who=girl|boy`
   and `?age=U10` preselect it, and `?stage=juniors|inters|seniors` on its own
   highlights that stage. `/pathways` redirects here.
-- The stages: **Juniors** U6 to U12 (small-sided, Bantams), **Inters** U13
-  to U18 (every 11-a-side team at U18 and below: the Bantams U13 to U15 and
+- The stages: **Juniors** U6 to U13 (small-sided, Bantams), **Inters** U14
+  to U18 (every 11-a-side team at U18 and below: the Bantams U14 and U15 and
   the Robins U16 and U18), **Seniors** (the Robins men's sides and the
-  Ladies). The 11-a-side line is FA youth format, from U13. If the club's
-  sides change format at another age, move `minAge` in `stages.json`.
+  Ladies). U14 is the club's first 11-a-side age. If that changes, move
+  `minAge` in `stages.json`.
 - Teams are never listed by hand. `src/content/teams.ts` tags each side the
   feed sends with its stage (from its age), section and format (from its
   name: "Girls", "Boys", the Ladies as women, and adult sides as men;
