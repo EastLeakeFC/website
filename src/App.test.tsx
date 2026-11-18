@@ -257,7 +257,8 @@ describe('public site', () => {
     // The Ladies are part of the Robins: no door, crest or nav item of their own on the home page.
     expect(screen.queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
     expect(screen.queryByAltText('East Leake Ladies crest')).not.toBeInTheDocument();
-    expect(screen.getByText('U16 to U18, first team, reserves, vets and Ladies.')).toBeInTheDocument();
+    // Neutral about who plays: no Ladies, no leagues.
+    expect(screen.getByText('U16 to U18 and seniors.')).toBeInTheDocument();
     expect(screen.getByText('Youth & Inters')).toBeInTheDocument();
     // The section doors come straight after the hero, then the Find a team band.
     const doors = screen.getByRole('link', { name: 'Bantams' });
@@ -724,6 +725,15 @@ describe('public site', () => {
     expect(await screen.findByRole('link', { name: /^Find a team/ })).toHaveAttribute('href', '/club/find-a-team');
   });
 
+  it('names no league on a section page with several sides', async () => {
+    for (const path of ['/teams/robins', '/teams/bantams']) {
+      const { unmount } = renderAt(path);
+      expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+      expect(within(screen.getByRole('main')).queryByText(/league|division/i), path).not.toBeInTheDocument();
+      unmount();
+    }
+  });
+
   it('lists the club documents on their own page', async () => {
     renderAt('/club/documents');
     expect(await screen.findByRole('heading', { level: 2, name: 'Bantams matchday' })).toBeInTheDocument();
@@ -749,28 +759,44 @@ describe('public site', () => {
     }
   });
 
-  it('opens the menu above the page, with the whole Home label', () => {
+  it('orders the nav Club, Find us, Contact, Shop, Pay fees, with no Home link (the club name goes home)', () => {
+    renderAt('/');
+    const primary = screen.getByRole('navigation', { name: 'Primary' });
+    expect(within(primary).getAllByRole('link').map((link) => link.textContent?.replace(/opens in a new tab/, '').trim())).toEqual([
+      'Club',
+      'Find us',
+      'Contact',
+      'Shop',
+      'Pay fees',
+    ]);
+    expect(screen.getByRole('link', { name: 'East Leake FC, home' })).toHaveAttribute('href', '/');
+  });
+
+  it('opens the menu above the page, with the whole Club label', () => {
     renderAt('/');
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const menu = screen.getByRole('navigation', { name: 'Menu' });
     expect(menu.parentElement).toBe(document.body);
-    expect(within(menu).getByRole('link', { name: 'Home' })).toBeVisible();
+    expect(within(menu).getByRole('link', { name: 'Club' })).toBeVisible();
+    expect(within(menu).queryByRole('link', { name: 'Home' })).not.toBeInTheDocument();
   });
 
-  it('closes the menu when the page you are already on is chosen', () => {
-    renderAt('/');
+  it('closes the menu when the page you are already on is chosen', async () => {
+    renderAt('/club');
+    await screen.findByRole('heading', { level: 1, name: 'The club' });
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
     const menu = screen.getByRole('navigation', { name: 'Menu' });
-    fireEvent.click(within(menu).getByRole('link', { name: 'Home' }));
+    fireEvent.click(within(menu).getByRole('link', { name: 'Club' }));
     expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument();
     expect(screen.getByRole('button', { name: 'Open menu' })).toBeInTheDocument();
   });
 
-  it('closes the menu on the touch that selects the current page', () => {
-    renderAt('/');
+  it('closes the menu on the touch that selects the current page', async () => {
+    renderAt('/club');
+    await screen.findByRole('heading', { level: 1, name: 'The club' });
     fireEvent.click(screen.getByRole('button', { name: 'Open menu' }));
-    const home = within(screen.getByRole('navigation', { name: 'Menu' })).getByRole('link', { name: 'Home' });
-    fireEvent.touchEnd(home);
+    const club = within(screen.getByRole('navigation', { name: 'Menu' })).getByRole('link', { name: 'Club' });
+    fireEvent.touchEnd(club);
     expect(screen.queryByRole('navigation', { name: 'Menu' })).not.toBeInTheDocument();
   });
 });

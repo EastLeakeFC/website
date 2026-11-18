@@ -35,9 +35,8 @@
     "documents": "/club/documents"
   },
   "nav": [
-    { "to": "/", "label": "Home", "end": true },
-    { "to": "/visit", "label": "Find us", "end": false },
     { "to": "/club", "label": "Club", "end": false },
+    { "to": "/visit", "label": "Find us", "end": false },
     { "to": "/contact", "label": "Contact", "end": false }
   ],
   "clubNav": [

@@ -1,8 +1,8 @@
 {
   "meta": {
     "title": "East Leake FC",
-    "description": "East Leake FC — Bantams, Ladies and Robins. Teams and how to find the club.",
-    "socialDescription": "Bantams, Ladies and Robins. Teams and how to find the club."
+    "description": "East Leake FC — Bantams & Robins. Teams and how to find the club.",
+    "socialDescription": "Bantams & Robins. Teams and how to find the club."
   },
   "chrome": {
     "brand": "East Leake FC",
@@ -47,7 +47,7 @@
     "findButton": "Find a team",
     "sectionCards": [
       { "sectionId": "bantams", "kicker": "Youth & Inters", "line": "U6 to U15." },
-      { "sectionId": "robins", "kicker": "Inters & Seniors", "line": "U16 to U18, first team, reserves, vets and Ladies." }
+      { "sectionId": "robins", "kicker": "Inters & Seniors", "line": "U16 to U18 and seniors." }
     ],
     "latest": "Last 7 days"
   },

@@ -62,7 +62,11 @@ an explicit reason, not a quiet addition.
   subheading. An age with none is a card, so the list still shows when
   the feed is missing. A secondary nav under the site
   menu switches between the three sections, and only on those pages. They are
-  not items in the site nav. The header crest cycles Bantams, Ladies and Robins.
+  not items in the site nav. The header crest switches Bantams and Robins.
+  A section page with several sides (Bantams, Robins) names no league: the
+  sides play in different leagues and those change. A side's own page still
+  shows its league from the feed. The site nav is Club, Find us, Contact,
+  Shop and Pay fees; the club name in the header is the way home.
   A section theme is set only when that page is opened, not when you click
   through to it. Every address carries `?theme=`, so a shared link opens in
   the sharer's theme; that parameter beats the section page. `/teams` redirects home. The season stays on Full-Time.
@@ -117,7 +121,8 @@ an explicit reason, not a quiet addition.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
 - Under the hero come two section cards, Bantams (Youth & Inters) and Robins
-  (Inters & Seniors, naming the Ladies). Their words are in
+  (Inters & Seniors). Both stay neutral: "U6 to U15." and "U16 to U18 and
+  seniors.", with no Ladies or league named. Their words are in
   `home.sectionCards` in `copy.json`. Below them, a "Looking for a team?" band
   has a Find a team button and three stage cards (Juniors · Bantams,
   Inters · Bantams & Robins, Seniors · Robins). Each card opens
