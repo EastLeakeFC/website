@@ -77,7 +77,10 @@ an explicit reason, not a quiet addition.
   the formats they could play in (mixed teams, the women's team), not every
   older team. A boy's route is mixed (and any boys') teams, then the men's
   sides. A girl's is girls' and mixed teams, then the Ladies. With "Any age",
-  it shows the whole pathway listing every team. `?who=girl|boy`
+  it shows the whole pathway. A **Show teams** switch decides whether team
+  names are listed at all: off until an age is chosen (so the page isn't a
+  wall of names), on as soon as one is, and either way it can be flipped.
+  It's kept in the address as `?teams=on|off`. `?who=girl|boy`
   and `?age=U10` preselect it, and `?stage=juniors|inters|seniors` on its own
   highlights that stage. `/pathways` redirects here.
 - The stages: **Juniors** U6 to U13 (small-sided, Bantams), **Inters** U14

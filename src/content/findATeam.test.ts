@@ -33,8 +33,8 @@ const teams = SECTION_IDS.flatMap((id) => sidesFor(fixturesFor(fixtures, id), NO
 const names = (list: readonly { name: string }[]) => list.map((team) => team.name);
 
 /** Each pathway stage as [stage, current, [[group label, team names, hint?]]]. */
-function shape(age: string, who: Who | null) {
-  return buildPathway(teams, age, who).stages.map(({ stage, current, groups }) => [
+function shape(age: string, who: Who | null, showTeams?: boolean) {
+  return buildPathway(teams, age, who, showTeams).stages.map(({ stage, current, groups }) => [
     stage.id,
     current,
     groups.map((group) => (group.hint ? [group.label, names(group.teams), group.hint] : [group.label, names(group.teams)])),
@@ -139,8 +139,24 @@ describe('find a team: the pathway follows who and age', () => {
     ]);
   });
 
-  it('a girl with no age chosen: every girls’ and mixed team at every stage, and the Ladies', () => {
-    expect(shape('', 'girl')).toEqual([
+  it('with no age chosen, names the formats only, until teams are switched on', () => {
+    expect(shape('', 'boy')).toEqual([
+      ['juniors', false, [['Mixed teams', []]]],
+      ['inters', false, [['Mixed teams', []]]],
+      ['seniors', false, [['Men’s teams', []]]],
+    ]);
+  });
+
+  it('with an age chosen, teams can be switched off too', () => {
+    expect(shape('U10', 'girl', false)).toEqual([
+      ['juniors', true, [['Girls’ teams', []], ['Mixed teams', []]]],
+      ['inters', false, [['Mixed teams', []]]],
+      ['seniors', false, [['Women’s team', []]]],
+    ]);
+  });
+
+  it('a girl with no age and teams on: every girls’ and mixed team at every stage, and the Ladies', () => {
+    expect(shape('', 'girl', true)).toEqual([
       [
         'juniors',
         false,
@@ -155,7 +171,7 @@ describe('find a team: the pathway follows who and age', () => {
   });
 
   it('with nothing chosen, the whole pathway with every team', () => {
-    const all = buildPathway(teams, '', null).stages;
+    const all = buildPathway(teams, '', null, true).stages;
     expect(all.map((stage) => [stage.stage.id, stage.current])).toEqual([
       ['juniors', false],
       ['inters', false],
