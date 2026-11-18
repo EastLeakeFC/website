@@ -26,7 +26,7 @@ function initialTheme(pathname: string, search: string): ThemeId {
 }
 
 /**
- * The theme also lives in the address, as `?theme=bantams|ladies|robins`, so
+ * The theme also lives in the address, as `?theme=bantams|robins`, so
  * whatever is in the address bar can be shared and opens in the same theme.
  *
  * Internal links do not carry the parameter themselves. Instead, whenever the

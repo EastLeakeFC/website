@@ -9,12 +9,14 @@ database, no analytics. Routes are real paths (`/teams/bantams`, not a hash), wi
 a Cloudflare rewrite in `public/_redirects` so a refresh on those paths still
 loads the app.
 
-The header crest cycles three themes: Bantams (dark, orange), Ladies (plum,
-kit pink `#c82a5f`) and Robins (light, crest red `#a00008`). Opening a section
-page sets that theme. Moving around after that does not.
+The header crest switches between two themes: Bantams (dark, orange) and Robins
+(light, crest red `#a00008`). The Ladies are part of the Robins, so the Ladies
+page uses the Robins theme, and an old `ladies` theme (saved or in a link) opens
+as Robins. Opening a section page sets that theme. Moving around after that does
+not.
 
-The theme is also kept in the address as `?theme=bantams`, `?theme=ladies` or
-`?theme=robins`, on every page, so any link copied from the address bar opens in
+The theme is also kept in the address as `?theme=bantams` or `?theme=robins`,
+on every page, so any link copied from the address bar opens in
 the same theme. A theme in the link beats both the section page and the saved
 choice. Case does not matter, and an unknown value is ignored and replaced with
 the theme actually in use.

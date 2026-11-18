@@ -17,7 +17,6 @@
     "themeSwitch": "{current} theme. Switch to {next}.",
     "themes": {
       "bantams": "Bantams",
-      "ladies": "Ladies",
       "robins": "Robins"
     },
     "primaryNav": "Primary",
@@ -47,7 +46,7 @@
     "findLede": "Girls’, boys’ and mixed football from U6 to adults. Tell us an age and we’ll show you where to start.",
     "findButton": "Find a team",
     "sectionCards": [
-      { "sectionId": "bantams", "kicker": "Youth", "line": "U6 to U15." },
+      { "sectionId": "bantams", "kicker": "Youth & Inters", "line": "U6 to U15." },
       { "sectionId": "robins", "kicker": "Inters & Seniors", "line": "U16 to U18, first team, reserves, vets and Ladies." }
     ],
     "latest": "Last 7 days"

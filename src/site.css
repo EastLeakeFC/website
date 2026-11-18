@@ -1,6 +1,6 @@
 /*
- * Bantams is the dark page. Robins is the light page. Ladies is the plum
- * page. The Bantams accent matches clubDesign.accent in src/theme.ts.
+ * Bantams is the dark page. Robins is the light page, and the Ladies use
+ * it as part of the Robins. The Bantams accent matches clubDesign.accent in src/theme.ts.
  */
 
 :root,
@@ -37,21 +37,6 @@
   --header: rgba(245, 245, 245, 0.92);
   --hero: #f7f7f7;
   --accent: #a00008;
-  --accent-ink: #ffffff;
-}
-
-:root[data-theme='ladies'] {
-  color-scheme: dark;
-  --bg: #1c1016;
-  --bg-raised: #2a1822;
-  --bg-sunken: #140c11;
-  --ink: #fafafa;
-  --muted: #c9a8b6;
-  --faint: #9a7d8a;
-  --line: rgba(255, 255, 255, 0.12);
-  --header: rgba(28, 16, 22, 0.92);
-  --hero: #24141c;
-  --accent: #c82a5f;
   --accent-ink: #ffffff;
 }
 

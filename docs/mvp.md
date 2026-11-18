@@ -103,14 +103,17 @@ an explicit reason, not a quiet addition.
   address is the reply-to. Children’s names and medical details stay out
   of it.
 - Ladies have their own crest. Do not borrow another section’s badge to fill a gap.
+- Two themes only, Bantams and Robins. The Ladies are part of the Robins, so
+  the Ladies page uses the Robins theme, and an old `ladies` theme (saved, or
+  `?theme=ladies` in a link) opens as Robins.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
-- Under the hero, a "Looking for a team?" band has a Find a team button and
-  three stage cards (Juniors · Bantams, Inters · Bantams & Robins, Seniors ·
-  Robins).
-  Each card opens `/find-a-team?stage=…`. It lists no teams. Below it are
-  two section cards, Bantams and Robins (the Robins card names the Ladies),
-  and their words are in `home.sectionCards` in `copy.json`. The Ladies page
+- Under the hero come two section cards, Bantams (Youth & Inters) and Robins
+  (Inters & Seniors, naming the Ladies). Their words are in
+  `home.sectionCards` in `copy.json`. Below them, a "Looking for a team?" band
+  has a Find a team button and three stage cards (Juniors · Bantams,
+  Inters · Bantams & Robins, Seniors · Robins). Each card opens
+  `/find-a-team?stage=…`. It lists no teams. The Ladies page
   stays, reached through the Robins, Seniors and Find a team. The stage
   names, ages and "who plays" lines come from `src/content/stages.json`,
   the same file Find a team reads. Find a team is in the main nav.

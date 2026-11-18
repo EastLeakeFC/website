@@ -58,6 +58,10 @@ export function HomePage() {
         </div>
       </section>
 
+      <section className="wrap doors-section">
+        <SectionDoors />
+      </section>
+
       <section className="wrap find-band-section" aria-labelledby="find-band-title">
         <div className="find-band">
           <div className="find-band-head">
@@ -83,10 +87,6 @@ export function HomePage() {
             ))}
           </ul>
         </div>
-      </section>
-
-      <section className="wrap doors-section">
-        <SectionDoors />
       </section>
 
       {featured.length > 0 ? (
