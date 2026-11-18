@@ -74,9 +74,10 @@ an explicit reason, not a quiet addition.
   (girl or boy) and their age group this season (U6 to U18, or Adult), and
   the pathway below follows. It starts at the stage they're in now, marked
   "You are here" with that age's teams, then shows every stage above it with
-  the teams they could play in. A boy sees mixed (and any boys') teams, then
-  the men's sides. A girl sees girls' and mixed teams, then the Ladies. With
-  nothing chosen, it shows the whole pathway with every team. `?who=girl|boy`
+  the formats they could play in (mixed teams, the women's team), not every
+  older team. A boy's route is mixed (and any boys') teams, then the men's
+  sides. A girl's is girls' and mixed teams, then the Ladies. With "Any age",
+  it shows the whole pathway listing every team. `?who=girl|boy`
   and `?age=U10` preselect it, and `?stage=juniors|inters|seniors` on its own
   highlights that stage. `/pathways` redirects here.
 - The stages: **Juniors** U6 to U12 (small-sided, Bantams), **Inters** U13

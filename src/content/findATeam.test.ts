@@ -89,15 +89,16 @@ describe('find a team: the pathway follows who and age', () => {
   it('a boy at U6: only mixed teams, from Juniors to the senior men', () => {
     expect(shape('U6', 'boy')).toEqual([
       ['juniors', true, [['Mixed teams', [], 'U6 is training only, with no matches. Ask the club about sessions.']]],
-      ['inters', false, [['Mixed teams', INTERS_MIXED]]],
-      ['seniors', false, [['Men’s teams', MEN]]],
+      // Stages further up name their formats without listing every older team.
+      ['inters', false, [['Mixed teams', []]]],
+      ['seniors', false, [['Men’s teams', []]]],
     ]);
   });
 
   it('a boy at U15: his U15 mixed teams in Inters, then the senior men', () => {
     expect(shape('U15', 'boy')).toEqual([
       ['inters', true, [['Mixed teams', ['East Leake Bantams Black U15 Sun']]]],
-      ['seniors', false, [['Men’s teams', MEN]]],
+      ['seniors', false, [['Men’s teams', []]]],
     ]);
   });
 
@@ -111,8 +112,8 @@ describe('find a team: the pathway follows who and age', () => {
           ['Mixed teams', ['East Leake Bantams Orange U10']],
         ],
       ],
-      ['inters', false, [['Girls’ teams', [], NO_GIRLS_STAGE], ['Mixed teams', INTERS_MIXED]]],
-      ['seniors', false, [['Women’s team', ['East Leake FC Ladies']]]],
+      ['inters', false, [['Mixed teams', []]]],
+      ['seniors', false, [['Women’s team', []]]],
     ]);
   });
 
@@ -126,7 +127,7 @@ describe('find a team: the pathway follows who and age', () => {
           ['Mixed teams', ['East Leake Bantams Black U15 Sun']],
         ],
       ],
-      ['seniors', false, [['Women’s team', ['East Leake FC Ladies']]]],
+      ['seniors', false, [['Women’s team', []]]],
     ]);
   });
 
@@ -135,6 +136,21 @@ describe('find a team: the pathway follows who and age', () => {
     expect(shape('Adult', 'girl')).toEqual([['seniors', true, [['Women’s team', ['East Leake FC Ladies']]]]]);
     expect(shape('Adult', null)).toEqual([
       ['seniors', true, [['Women’s team', ['East Leake FC Ladies']], ['Men’s teams', MEN]]],
+    ]);
+  });
+
+  it('a girl with no age chosen: every girls’ and mixed team at every stage, and the Ladies', () => {
+    expect(shape('', 'girl')).toEqual([
+      [
+        'juniors',
+        false,
+        [
+          ['Girls’ teams', ['East Leake FC U7 Bantams Girls', 'East Leake FC U10 Bantams Girls Orange', 'East Leake FC U10 Bantams Girls Red']],
+          ['Mixed teams', ['East Leake Bantams Black U7', 'East Leake Bantams Orange U10', 'East Leake Bantams Blue U12']],
+        ],
+      ],
+      ['inters', false, [['Girls’ teams', [], NO_GIRLS_STAGE], ['Mixed teams', INTERS_MIXED]]],
+      ['seniors', false, [['Women’s team', ['East Leake FC Ladies']]]],
     ]);
   });
 
