@@ -3,9 +3,9 @@
     {
       "id": "juniors",
       "name": "Juniors",
-      "ages": "U6 to U12",
+      "ages": "U6 to U13",
       "minAge": 6,
-      "maxAge": 12,
+      "maxAge": 13,
       "focus": "Fun, belonging, learning and confidence.",
       "playing": "Small-sided football, 3 to 9-a-side.",
       "sectionIds": ["bantams"],
@@ -15,8 +15,8 @@
     {
       "id": "inters",
       "name": "Inters",
-      "ages": "U13 to U18",
-      "minAge": 13,
+      "ages": "U14 to U18",
+      "minAge": 14,
       "maxAge": 18,
       "focus": "Independence, identity, teamwork and development.",
       "playing": "11-a-side.",
