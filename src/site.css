@@ -1145,6 +1145,18 @@ a.side-card:hover {
   flex: 1;
 }
 
+.club-section-external {
+  position: relative;
+  padding-right: 44px;
+}
+
+.club-section-external .external-mark {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  margin-left: 0;
+}
+
 .club-section-line {
   color: var(--muted);
   font-size: 14px;

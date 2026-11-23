@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
-import { FeesLink, ShopLink, WhatsAppLink } from './ExternalLink';
-import { COPY, LINKS } from '../content/site';
+import { FeesLink, ShopLink, TrainingAppLink, WhatsAppLink } from './ExternalLink';
+import { COPY, LINKS, TRAINING_APP_URL } from '../content/site';
 
 export function SiteFooter() {
   return (
@@ -13,6 +13,12 @@ export function SiteFooter() {
           <Link to={LINKS.routes.contact}>{COPY.chrome.footerContact}</Link>
           {' · '}
           <Link to={LINKS.routes.welfare}>{COPY.chrome.footerWelfare}</Link>
+          {TRAINING_APP_URL && (
+            <>
+              {' · '}
+              <TrainingAppLink />
+            </>
+          )}
           {' · '}
           <Link to={LINKS.routes.privacy}>{COPY.chrome.footerPrivacy}</Link>
           {' · '}

@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react';
 import { IconExternalLink } from '@tabler/icons-react';
 import { Link } from 'react-router-dom';
-import { COPY, FEES_URL, LINKS, SUBS } from '../content/site';
+import { COPY, FEES_URL, LINKS, SUBS, TRAINING_APP_URL } from '../content/site';
 
 export function ExternalLink({
   href,
@@ -51,6 +51,24 @@ export function WhatsAppLink({
   return (
     <ExternalLink className={className} href={LINKS.whatsappUrl} onClick={onClick}>
       {children ?? COPY.chrome.whatsapp}
+    </ExternalLink>
+  );
+}
+
+/** The coaches' training app, on trial. Renders nothing when `trainingAppUrl` is null. */
+export function TrainingAppLink({
+  className,
+  children,
+  onClick,
+}: {
+  className?: string;
+  children?: ReactNode;
+  onClick?: () => void;
+}) {
+  if (!TRAINING_APP_URL) return null;
+  return (
+    <ExternalLink className={className} href={TRAINING_APP_URL} onClick={onClick}>
+      {children ?? COPY.chrome.footerCoaches}
     </ExternalLink>
   );
 }

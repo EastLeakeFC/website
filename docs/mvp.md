@@ -118,6 +118,11 @@ an explicit reason, not a quiet addition.
 - Two themes only, Bantams and Robins. The Ladies are part of the Robins, so
   the Ladies page uses the Robins theme, and an old `ladies` theme (saved, or
   `?theme=ladies` in a link) opens as Robins.
+- The coaches' training app (`https://training.eastleakefc.co.uk`) is on
+  trial. It is a link out, as "Coaches" in the footer and a "For coaches"
+  card on the `/club` overview, not in the site nav or on team pages. This
+  site gets no coach sign-in and no coaching content. `trainingAppUrl` in
+  `src/content/links.json` set to `null` hides both links.
 - External pitch hire, if the club does it, is a later tool. It is not a page
   on this MVP.
 - Under the hero come two section cards, Bantams (Youth & Inters) and Robins
@@ -173,6 +178,7 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 - [x] Drop a Ladies crest in `public/images/` and point the Ladies section at it, or record that the wordmark stays.
 - [ ] Read the privacy page once before this is the live site. It now says the contact form emails `info@` and keeps nothing.
 - [ ] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop. The menu is portalled onto the page so it sits above the content.
+- [ ] When the training app trial ends, keep `trainingAppUrl` or set it to `null`.
 - [ ] Leave clubsPlatform in place until Team Fee Pay is actually collecting, then stop sending anyone there to pay.
 
 ## Fixtures: what is shown, and swapping the source
