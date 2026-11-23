@@ -26,7 +26,8 @@
     "footerContact": "Contact",
     "footerPrivacy": "Privacy",
     "footerWelfare": "Welfare",
-    "footerFees": "Fees and registration"
+    "footerFees": "Fees and registration",
+    "footerCoaches": "Coaches"
   },
   "fixtures": {
     "home": "Home",
@@ -120,7 +121,11 @@
     "committeeEmpty": "Names aren’t on this page yet.",
     "documentsTitle": "Documents",
     "documentsLede": "Club papers to read or download.",
-    "openDoc": "Open {title}"
+    "openDoc": "Open {title}",
+    "coachesCard": {
+      "title": "For coaches",
+      "line": "The club’s training app for coaches."
+    }
   },
   "join": {
     "title": "Fees and registration",

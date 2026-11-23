@@ -60,6 +60,8 @@ export function sectionById(id: SectionId): Section {
 }
 
 export const FEES_URL: string | null = linksJson.feesUrl;
+/** The coaches' training app. Set `trainingAppUrl` to null to hide every link to it. */
+export const TRAINING_APP_URL: string | null = linksJson.trainingAppUrl;
 export const GROUND = linksJson.ground;
 export const NAV = linksJson.nav;
 export const PUBLIC_ORIGIN = linksJson.publicOrigin;

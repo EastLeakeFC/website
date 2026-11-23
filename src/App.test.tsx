@@ -239,6 +239,23 @@ describe('public site', () => {
     }
   });
 
+  it('sends Coaches out to the training app, from the footer and the club overview', async () => {
+    const { unmount } = renderAt('/');
+    const footer = await screen.findByRole('contentinfo');
+    const coaches = within(footer).getByRole('link', { name: /^Coaches/ });
+    expect(coaches).toHaveAttribute('href', LINKS.trainingAppUrl);
+    expect(coaches).toHaveAttribute('target', '_blank');
+    expect(coaches).toHaveAttribute('rel', 'noopener noreferrer');
+    expect(coaches.querySelector('.external-mark')).not.toBeNull();
+    unmount();
+
+    renderAt('/club');
+    const card = await screen.findByRole('link', { name: new RegExp(`^${COPY.club.coachesCard.title}`) });
+    expect(card).toHaveAttribute('href', LINKS.trainingAppUrl);
+    expect(card).toHaveAttribute('target', '_blank');
+    expect(card).toHaveAttribute('rel', 'noopener noreferrer');
+  });
+
   it('opens on the next named fixture and gives the Bantams and Robins a door each', async () => {
     renderAt('/');
 
@@ -744,6 +761,7 @@ describe('public site', () => {
       '/club/documents',
       '/club/welfare',
       '/club/fees',
+      LINKS.trainingAppUrl,
     ]);
     club.unmount();
     renderAt('/');

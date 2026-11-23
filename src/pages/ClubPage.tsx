@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
-import { COPY, LINKS } from '../content/site';
+import { ExternalLink } from '../components/ExternalLink';
+import { COPY, LINKS, TRAINING_APP_URL } from '../content/site';
 
 type ClubRoute = keyof typeof LINKS.routes;
 
@@ -19,6 +20,14 @@ export function ClubPage() {
             </Link>
           </li>
         ))}
+        {TRAINING_APP_URL && (
+          <li>
+            <ExternalLink className="club-section club-section-external" href={TRAINING_APP_URL}>
+              <span className="committee-name">{COPY.club.coachesCard.title}</span>
+              <span className="club-section-line">{COPY.club.coachesCard.line}</span>
+            </ExternalLink>
+          </li>
+        )}
       </ul>
     </div>
   );
