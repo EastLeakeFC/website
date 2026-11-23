@@ -55,7 +55,7 @@ export function WhatsAppLink({
   );
 }
 
-/** The coaches' training app, on trial. Renders nothing when `trainingAppUrl` is null. */
+/** The coaches' training app. Renders nothing when `trainingAppUrl` is null. */
 export function TrainingAppLink({
   className,
   children,
