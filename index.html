@@ -22,15 +22,23 @@
         else if (match) theme = match[1] === 'ladies' ? 'robins' : match[1];
         else if (stored === 'robins' || stored === 'bantams') theme = stored;
         var colors = { bantams: '#0d0d0d', robins: '#f5f5f5' };
+        var favicons = { bantams: '/favicon-bantams.png', robins: '/favicon-robins.png' };
         document.documentElement.dataset.theme = theme;
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) meta.setAttribute('content', colors[theme]);
+        var icon = document.querySelector('link[rel="icon"]');
+        if (icon) {
+          icon.type = 'image/png';
+          icon.href = favicons[theme] + '?t=' + theme;
+        }
+        var apple = document.querySelector('link[rel="apple-touch-icon"]');
+        if (apple) apple.href = favicons[theme];
         try { localStorage.setItem('eastleake-theme', theme); } catch (e) {}
       })();
     </script>
 
-    <link rel="icon" type="image/svg+xml" href="/images/favicon.svg" />
-    <link rel="apple-touch-icon" href="/images/favicon.svg" />
+    <link rel="icon" type="image/png" href="/favicon-bantams.png" />
+    <link rel="apple-touch-icon" href="/favicon-bantams.png" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="East Leake FC" />
