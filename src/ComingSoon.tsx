@@ -1,17 +1,10 @@
-import { useState } from 'react';
-import { Anchor, Box, Center, Group, Stack, Text, Title } from '@mantine/core';
+import { useEffect, useState } from 'react';
+import { Anchor, Box, Center, Group, Stack, Text, Title, ActionIcon } from '@mantine/core';
 import { IconBallFootball, IconBrandFacebook } from '@tabler/icons-react';
 import { clubDesign } from './theme';
 
 /**
  * The three club crests, shown side by side as equals.
- *
- * They are different shapes — a tall hexagon and a circle — and matching them
- * on height would let the circle dominate, because a circle fills its box far
- * more than a hexagon does. So they are matched on *width* instead: at heights
- * of 168, 162 and 134 the three come out at about 132px wide. The clamps hold
- * that ratio while scaling down, so the pairing stays balanced at every width
- * and the three still sit side by side on a narrow phone.
  */
 export const CRESTS = [
   {
@@ -31,10 +24,6 @@ export const CRESTS = [
   },
 ] as const;
 
-/**
- * Where each team lives online, in the order the club gave them.
- * The links stay a flat row, separate from the crests.
- */
 export const TEAMS = [
   { label: 'Bantams', href: 'https://www.facebook.com/eastleakebantamsfc' },
   { label: 'Ladies', href: 'https://www.facebook.com/100094209904031/' },
@@ -44,26 +33,56 @@ export const TEAMS = [
   },
 ] as const;
 
-/**
- * The holding page East Leake FC sits behind until the real club site lands.
- *
- * Themed off the Bantams crest (see `clubDesign`): its near-black outline as the
- * ground, its orange as the single accent. The crests carry transparent
- * surrounds, so they sit on that ground without matting.
- */
+const THEME_KEY = 'eastleake-theme';
+type ThemeId = 'bantams' | 'robins';
+
+function readTheme(): ThemeId {
+  if (typeof document === 'undefined') return 'bantams';
+  const t = document.documentElement.dataset.theme;
+  return t === 'robins' ? 'robins' : 'bantams';
+}
+
+function applyTheme(theme: ThemeId) {
+  document.documentElement.dataset.theme = theme;
+  const color = theme === 'robins' ? '#f5f5f5' : '#0d0d0d';
+  document.querySelector('meta[name="theme-color"]')?.setAttribute('content', color);
+  const favicon = theme === 'robins' ? '/favicon-robins.png' : '/favicon-bantams.png';
+  const icon = document.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (icon) {
+    icon.type = 'image/png';
+    icon.href = `${favicon}?t=${theme}`;
+  }
+  const apple = document.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]');
+  if (apple) apple.href = favicon;
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    /* ignore */
+  }
+}
+
 export function ComingSoon() {
-  // If a crest ever fails to load, hide that one rather than showing a broken
-  // image on the club's public front door; fall back to the football glyph only
-  // when there is nothing left to show.
   const [failed, setFailed] = useState<string[]>([]);
+  const [theme, setTheme] = useState<ThemeId>(readTheme);
   const allCrestsFailed = failed.length === CRESTS.length;
 
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
+
+  const isRobins = theme === 'robins';
+  const bg = isRobins ? '#f5f5f5' : clubDesign.gradient.dark;
+  const titleColor = isRobins ? '#161412' : '#ffffff';
+  const accent = isRobins ? '#a00008' : clubDesign.accent;
+  const muted = isRobins ? '#5c564e' : clubDesign.color.n4;
+  const faint = isRobins ? '#7a736a' : clubDesign.color.n6;
+
   return (
-    <Box style={{ minHeight: '100dvh', background: clubDesign.gradient.dark }}>
+    <Box style={{ minHeight: '100dvh', background: bg, color: titleColor }}>
       <Center mih="100dvh" px="md" py="xl">
         <Stack align="center" gap="lg" maw={560}>
           {allCrestsFailed ? (
-            <IconBallFootball size={110} stroke={1.25} color={clubDesign.accent} />
+            <IconBallFootball size={110} stroke={1.25} color={accent} />
           ) : (
             <Group justify="center" align="center" gap="xl" wrap="nowrap">
               {CRESTS.filter((crest) => !failed.includes(crest.src)).map((crest) => (
@@ -83,7 +102,7 @@ export function ComingSoon() {
               order={1}
               ff={clubDesign.font.heading}
               fw={800}
-              c="#ffffff"
+              c={titleColor}
               ta="center"
               fz={{ base: 38, sm: 58 }}
               lh={1.1}
@@ -96,14 +115,14 @@ export function ComingSoon() {
               w={56}
               h={3}
               my="md"
-              style={{ background: clubDesign.accent, borderRadius: clubDesign.radius.pill }}
+              style={{ background: accent, borderRadius: clubDesign.radius.pill }}
             />
 
             <Text
               component="p"
               ff={clubDesign.font.heading}
               fw={700}
-              c={clubDesign.accent}
+              c={accent}
               ta="center"
               fz={{ base: 15, sm: 18 }}
               m={0}
@@ -113,16 +132,10 @@ export function ComingSoon() {
             </Text>
           </Stack>
 
-          <Text c={clubDesign.color.n4} ta="center" fz={{ base: 15, sm: 17 }} lh={1.6}>
+          <Text c={muted} ta="center" fz={{ base: 15, sm: 17 }} lh={1.6}>
             Something new is on its way.
           </Text>
 
-          {/* The point of this row is that all three teams get equal billing —
-              which a 2+1 wrap quietly undermines. Tightening the padding and
-              type on narrow screens keeps all three on one line at 390px (a
-              standard phone) and up; measured, it comes to 345px inside a 358px
-              container. Below that — 360px and narrower — wrapping stays
-              enabled so it degrades to 2+1 rather than overflowing. */}
           <Group justify="center" gap="sm" wrap="wrap" mt="xs">
             {TEAMS.map((team) => (
               <Anchor
@@ -138,8 +151,8 @@ export function ComingSoon() {
                   gap: 8,
                   padding: '8px clamp(11px, 2.8vw, 18px)',
                   borderRadius: clubDesign.radius.pill,
-                  border: `1px solid ${clubDesign.accent}`,
-                  color: clubDesign.accent,
+                  border: `1px solid ${accent}`,
+                  color: accent,
                   fontFamily: clubDesign.font.body,
                   fontWeight: 600,
                   fontSize: 'clamp(14px, 3.6vw, 15px)',
@@ -153,9 +166,24 @@ export function ComingSoon() {
             ))}
           </Group>
 
-          <Text c={clubDesign.color.n6} ta="center" fz="sm" mt="xl">
+          <Text c={faint} ta="center" fz="sm" mt="xl">
             East Leake, Nottinghamshire
           </Text>
+
+          <ActionIcon
+            variant="subtle"
+            size="lg"
+            mt="md"
+            aria-label={isRobins ? 'Switch to Bantams theme' : 'Switch to Robins theme'}
+            onClick={() => setTheme(isRobins ? 'bantams' : 'robins')}
+            style={{ color: accent }}
+          >
+            <img
+              src={isRobins ? '/images/robins.png' : '/images/bantams.webp'}
+              alt=""
+              style={{ width: 22, height: 22, objectFit: 'contain' }}
+            />
+          </ActionIcon>
         </Stack>
       </Center>
     </Box>
