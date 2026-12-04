@@ -1296,6 +1296,17 @@ a.side-card:hover {
   font-weight: 400;
 }
 
+/* On a phone, "a season" drops under the amount so the notes beside it get room to wrap. */
+@media (max-width: 520px) {
+  .subs-period {
+    display: block;
+  }
+
+  .subs-table td {
+    padding-left: var(--space);
+  }
+}
+
 .subs-note {
   display: block;
   font-size: 0.9em;
@@ -2068,8 +2079,8 @@ button.miss-home {
   }
 }
 
-/* The subs tables and their buttons keep a readable width, left-aligned with the copy. */
-.page-wide .subs-block {
+/* The subs tables keep a readable width, left-aligned with the copy. */
+.subs-block {
   max-width: 40rem;
 }
 
@@ -2103,12 +2114,12 @@ h4 {
 }
 
 /*
- * Long pages (Privacy, the 100 Club) on a wide screen: each section's heading
+ * Long pages (Privacy, the 100 Club, Fees) on a wide screen: each section's heading
  * sits in a left column and its text in a right column at the reading width,
  * so the page fills the layout without long lines. A section's text is either
  * one paragraph or a <div> holding several blocks. One column below 900px.
  */
-.hundred-sections {
+.split-sections {
   margin-top: 40px;
 }
 
@@ -2145,7 +2156,7 @@ h4 {
   }
 
   /* The 100 Club's closing note sits under the sections, in the text column. */
-  .hundred-sections + .welfare-records {
+  .split-sections + .welfare-records {
     margin-top: 0;
     padding: 24px max(0px, calc(100% - 15rem - 48px - 35em)) 0 calc(15rem + 48px);
     border-top: 1px solid var(--line);

@@ -24,7 +24,7 @@ export function HundredClubPage() {
       <JoinButton />
       <p className="lede">{HUNDRED_CLUB.entry}</p>
 
-      <div className="prose prose-split hundred-sections">
+      <div className="prose prose-split split-sections">
         <section>
           <h2>{HUNDRED_CLUB.moneyTitle}</h2>
           <div>
