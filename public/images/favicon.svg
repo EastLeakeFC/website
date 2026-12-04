@@ -6,9 +6,9 @@
   hexagon in the Bantams orange the site themes on, with no lettering: it reads
   as a football badge at 16px without claiming to be either club's mark.
 
-  Serves as favicon, apple-touch-icon and Open Graph image (see index.html). If
-  a combined or club-wide mark ever exists, replace this file and all three
-  update together.
+  Serves as the favicon and apple-touch-icon. The link-preview image is
+  public/images/og.png, not this file. If a combined or club-wide mark ever
+  exists, replace this file.
 -->
 <svg
   xmlns="http://www.w3.org/2000/svg"

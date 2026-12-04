@@ -1,0 +1,328 @@
+{
+  "meta": {
+    "title": "East Leake FC",
+    "description": "East Leake FC — Bantams & Robins. Teams and how to find the club.",
+    "socialDescription": "Bantams & Robins. Teams and how to find the club."
+  },
+  "chrome": {
+    "brand": "East Leake FC",
+    "homeLabel": "East Leake FC, home",
+    "skip": "Skip to content",
+    "payFees": "Pay fees",
+    "shop": "Shop",
+    "whatsapp": "WhatsApp",
+    "external": "opens in a new tab",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "themeSwitch": "{current} theme. Switch to {next}.",
+    "themes": {
+      "bantams": "Bantams",
+      "robins": "Robins"
+    },
+    "primaryNav": "Primary",
+    "menuNav": "Menu",
+    "footerPlace": "East Leake, Nottinghamshire",
+    "footerClub": "Club",
+    "footerContact": "Contact",
+    "footerPrivacy": "Privacy",
+    "footerWelfare": "Welfare",
+    "footerFees": "Fees and registration",
+    "footerCoaches": "Coaches"
+  },
+  "fixtures": {
+    "home": "Home",
+    "away": "Away",
+    "played": "Played",
+    "versus": "vs",
+    "loading": "Loading…"
+  },
+  "home": {
+    "title": "East Leake FC",
+    "weAre": "We are",
+    "loading": "Loading…",
+    "none": "No game listed.",
+    "next": "Next 7 days",
+    "doorsTitle": "Bantams & Robins.",
+    "findTitle": "Looking for a team?",
+    "findLede": "Girls’, boys’ and mixed football from U6 to adults. Tell us an age and we’ll show you where to start.",
+    "findButton": "Find a team",
+    "sectionCards": [
+      {
+        "sectionId": "bantams",
+        "kicker": "Youth & Inters",
+        "line": "U6 to U15."
+      },
+      {
+        "sectionId": "robins",
+        "kicker": "Inters & Seniors",
+        "line": "U16 to U18 and seniors."
+      }
+    ],
+    "latest": "Last 7 days",
+    "featured": {
+      "title": "Featured teams",
+      "lede": "Our senior sides at a glance: the Robins first team and the Ladies.",
+      "next": "Next game",
+      "last": "Last result",
+      "none": "No game listed.",
+      "noResult": "No result yet.",
+      "more": "{team} page"
+    }
+  },
+  "teams": {
+    "title": "Teams",
+    "trainingTitle": "Training",
+    "trainingLede": "No matches."
+  },
+  "team": {
+    "nextTitle": "Next",
+    "latestTitle": "Latest result",
+    "sidesTitle": "Sides",
+    "trainingTitle": "Training",
+    "nothingYet": "No game listed.",
+    "noUpcoming": "No game listed.",
+    "trainingOnly": "Training only.",
+    "weekdays": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
+    "noSides": "No teams listed yet.",
+    "nextLine": "Next · {date} · {time} · {where}",
+    "lastLine": "Last · {where} · {score} against {opponent}",
+    "league": "League",
+    "fulltime": "Full-Time",
+    "calendarIcs": "Download .ics",
+    "calendarGoogle": "Add to Google Calendar",
+    "ground": "Ground",
+    "email": "Email",
+    "club": "Club",
+    "contact": "Contact the club",
+    "facebook": "Facebook"
+  },
+  "share": {
+    "label": "Share",
+    "fixture": "Share fixture",
+    "sheet": "Share matchday info",
+    "copied": "Copied",
+    "home": "{when}\n{team} v {opponent}\n{ground}\n\nMatchday info:\n{url}",
+    "away": "{when}\n{team} v {opponent}\n{where}",
+    "visit": "Home games are at East Leake Playing Fields, Costock Road, East Leake, LE12 6LY.\n\nMatchday info:\n{url}"
+  },
+  "visit": {
+    "title": "Find us",
+    "intro": "Home games are at East Leake Playing Fields, Costock Road. The Bantams’ matchday sheet shows the pitches, parking and the pavilion.",
+    "contact": "A question about the ground goes to the club.",
+    "maps": "Open East Leake Playing Fields in Google Maps",
+    "openDoc": "Open {title}"
+  },
+  "club": {
+    "title": "The club",
+    "lede": "Bantams & Robins. Everything about the club, from finding a team to who runs it.",
+    "subNav": "Club",
+    "sectionsTitle": "Sections",
+    "contact": "Contact the club",
+    "cards": [
+      {
+        "to": "findTeam",
+        "title": "Find a team",
+        "line": "Pick an age and see the teams, from U6 to the senior sides."
+      },
+      {
+        "to": "committee",
+        "title": "Committee",
+        "line": "Who runs the club, and how to reach them."
+      },
+      {
+        "to": "documents",
+        "title": "Documents",
+        "line": "The matchday sheet, privacy notice and other club papers."
+      },
+      {
+        "to": "welfare",
+        "title": "Welfare and safeguarding",
+        "line": "The Welfare Officer, and how the club keeps players safe."
+      },
+      {
+        "to": "join",
+        "title": "Fees and registration",
+        "line": "This season’s subs, and where to pay."
+      },
+      {
+        "to": "hundredClub",
+        "title": "100 Club",
+        "line": "A monthly prize draw that raises money for every team."
+      }
+    ],
+    "committeeTitle": "Committee",
+    "committeeEmpty": "Names aren’t on this page yet.",
+    "documentsTitle": "Documents",
+    "documentsLede": "Club papers to read or download.",
+    "openDoc": "Open {title}",
+    "coachesCard": {
+      "title": "For coaches",
+      "line": "The club’s training app for coaches."
+    }
+  },
+  "join": {
+    "title": "Fees and registration",
+    "intro": "Fees and player registration aren’t taken on this website. Payment is on the club’s payments page.",
+    "continue": "Open payments",
+    "notConnected": "Payments aren’t linked from here yet.",
+    "subsTitle": "Current subs",
+    "subsSeason": "Current subs, {season}",
+    "subsLede": "What each team pays. Payment itself is on the payments page."
+  },
+  "contact": {
+    "title": "Contact",
+    "lede": "This goes to info@eastleakefc.co.uk. Put your own email in so the club can reply.",
+    "link": "Contact the club",
+    "name": "Your name",
+    "email": "Your email",
+    "phone": "Phone",
+    "phoneHint": "Optional.",
+    "about": "What’s it about",
+    "message": "Message",
+    "send": "Send",
+    "sending": "Sending…",
+    "sentTitle": "Message sent",
+    "sentBefore": "A reply will come to",
+    "another": "Send another",
+    "invalid": "Check the form and try again.",
+    "challenge": "Tick the check above the Send button, then send again.",
+    "failed": "That didn’t send. Email {email} instead.",
+    "privacy": "What happens to this is on the privacy page.",
+    "topics": [
+      {
+        "id": "general",
+        "label": "General"
+      },
+      {
+        "id": "bantams",
+        "label": "Bantams"
+      },
+      {
+        "id": "ladies",
+        "label": "Ladies"
+      },
+      {
+        "id": "robins",
+        "label": "Robins"
+      },
+      {
+        "id": "fees",
+        "label": "Fees and registration"
+      }
+    ]
+  },
+  "privacy": {
+    "title": "Privacy",
+    "intro": "East Leake FC’s website. You don’t need an account, and there’s no registration form.",
+    "sections": [
+      {
+        "heading": "Who is responsible",
+        "body": "East Leake FC is responsible for the personal data this website collects (the “data controller”). Questions about it go to info@eastleakefc.co.uk."
+      },
+      {
+        "heading": "What this site holds",
+        "body": "The contact form sends your name, your email, an optional phone number and your message to info@eastleakefc.co.uk so the club can reply. It isn’t stored on the website. Don’t put a child’s name or medical details in the message. There’s no membership list here, and nowhere to enter payment details."
+      },
+      {
+        "heading": "Why, and for how long",
+        "body": "The club uses your message to answer it, because you asked us to (legitimate interests). It isn’t added to a mailing list or passed on to anyone outside the club. The email is kept in the club’s inbox until your enquiry has been dealt with, and longer if it holds information the club may need in future."
+      },
+      {
+        "heading": "Spam check",
+        "body": "To keep spam out, the contact form uses Cloudflare Turnstile. It checks your browser before a message is sent, and Cloudflare handles that information under its own privacy policy.",
+        "when": "turnstile"
+      },
+      {
+        "heading": "Your browser",
+        "body": "There are no cookies, no analytics and no tracking. Your browser saves two things for this site: the Bantams or Robins colours you chose, and the last fixtures it loaded, so the page has something to show if the feed is slow. Neither is about you, and clearing your browser’s site data removes both. The fonts are served from this website, not from Google."
+      },
+      {
+        "heading": "Your rights",
+        "body": "Data protection law gives you rights over your information, including asking to see what the club holds about you. To make a request, email info@eastleakefc.co.uk and the club will respond as the law requires. If you’re unhappy with how we’ve handled it, you can complain to the Information Commissioner’s Office at ico.org.uk."
+      },
+      {
+        "heading": "Other sites",
+        "body": "Facebook, WhatsApp, the shop, the 100 Club, the coaches’ app, Full-Time and Pay fees all leave this website. What you do on those sites is handled by them, under their own privacy notices."
+      },
+      {
+        "heading": "Hosting",
+        "body": "The pages are hosted by Cloudflare, which handles your visit (including your IP address) to serve and protect the site. The contact message is emailed to the club through the club’s mail provider and is not kept on the website."
+      }
+    ]
+  },
+  "notFound": {
+    "title": "Pitch not found",
+    "body": "No page at that address.",
+    "back": "Back home",
+    "code": "404",
+    "calls": [
+      {
+        "mark": "pitch",
+        "stat": "Pitch not found",
+        "line": "No page at that address."
+      },
+      {
+        "mark": "ball",
+        "stat": "Striker not found",
+        "line": "Nobody in the box."
+      },
+      {
+        "mark": "pass",
+        "stat": "Wrong pass",
+        "line": "That link didn’t connect."
+      },
+      {
+        "mark": "flag",
+        "stat": "Offside",
+        "line": "You’ve gone too far."
+      },
+      {
+        "mark": "shield",
+        "stat": "Clean sheet not found",
+        "line": "No defence for that address."
+      },
+      {
+        "mark": "wide",
+        "stat": "Shot wide",
+        "line": "None of them on target."
+      }
+    ]
+  },
+  "fault": {
+    "title": "Match abandoned",
+    "body": "Something stopped this page.",
+    "back": "Back home",
+    "retry": "Try again",
+    "code": "Error",
+    "calls": [
+      {
+        "mark": "x",
+        "stat": "Goal denied",
+        "line": "That one was ruled out."
+      },
+      {
+        "mark": "whistle",
+        "stat": "VAR check",
+        "line": "The decision didn’t stand."
+      },
+      {
+        "mark": "flag",
+        "stat": "Pulled up",
+        "line": "The page didn’t finish."
+      },
+      {
+        "mark": "card",
+        "stat": "Red card",
+        "line": "Play stopped. Kick off again."
+      }
+    ]
+  }
+}

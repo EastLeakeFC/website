@@ -1,0 +1,83 @@
+[
+  {
+    "id": "bantams",
+    "match": "bantams",
+    "name": "Bantams",
+    "tieName": "East Leake Bantams",
+    "kicker": "Youth & Inters",
+    "line": "U6 to U15.",
+    "about": "Youth teams, from U6 up to U15.",
+    "lead": false,
+    "leadTeam": null,
+    "poster": false,
+    "crest": {
+      "src": "/images/bantams.webp",
+      "alt": "East Leake Bantams F.C. crest",
+      "heroClass": "crest-bantams",
+      "brandClass": "brand-crest-bantams"
+    },
+    "facebook": {
+      "href": "https://www.facebook.com/eastleakebantamsfc",
+      "label": "Bantams on Facebook"
+    },
+    "email": null,
+    "league": null,
+    "ground": "East Leake Playing Fields, Costock Road, East Leake",
+    "ages": ["U6", "U7", "U8", "U9", "U10", "U11", "U12", "U13", "U14", "U15"],
+    "trainingAges": ["U6"]
+  },
+  {
+    "id": "ladies",
+    "match": "ladies",
+    "name": "Ladies",
+    "tieName": "East Leake Ladies",
+    "kicker": "Women’s",
+    "line": "Seniors Division 3.",
+    "about": "Women’s team in the Nottinghamshire Girls and Ladies League, Seniors Division 3.",
+    "lead": true,
+    "leadTeam": "East Leake FC Ladies",
+    "poster": false,
+    "crest": {
+      "src": "/images/ladies.png",
+      "alt": "East Leake Ladies crest",
+      "heroClass": "crest-ladies",
+      "brandClass": "brand-crest-ladies"
+    },
+    "facebook": {
+      "href": "https://www.facebook.com/100094209904031/",
+      "label": "Ladies on Facebook"
+    },
+    "email": null,
+    "league": "Nottinghamshire Girls and Ladies League, Seniors Division 3",
+    "ground": "East Leake Playing Fields, Costock Road, East Leake",
+    "ages": ["Seniors"],
+    "trainingAges": []
+  },
+  {
+    "id": "robins",
+    "match": "",
+    "name": "Robins",
+    "tieName": "East Leake Robins",
+    "kicker": "Inters & Seniors",
+    "line": "U16 to U18 and seniors.",
+    "about": "U16 to U18 and seniors.",
+    "lead": true,
+    "leadTeam": "East Leake Robins",
+    "poster": true,
+    "crest": {
+      "src": "/images/robins.png",
+      "alt": "East Leake Robins Football Club crest",
+      "heroClass": "crest-robins",
+      "brandClass": "brand-crest-robins"
+    },
+    "facebook": {
+      "href": "https://www.facebook.com/p/East-Leake-Robins-Football-Club-61560046614439",
+      "label": "Robins on Facebook"
+    },
+    "email": "eastleakerobinsfc@gmail.com",
+    "league": null,
+    "ground": "East Leake Playing Fields, Costock Road, East Leake",
+    "ages": ["U16", "U18", "Seniors"],
+    "trainingAges": []
+  }
+]

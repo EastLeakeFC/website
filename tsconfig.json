@@ -5,8 +5,11 @@
     "moduleResolution": "bundler",
     "jsx": "react-jsx",
     "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
     "noEmit": true,
     "skipLibCheck": true,
+    "resolveJsonModule": true,
     "lib": ["ES2020", "DOM", "DOM.Iterable"]
   },
   "include": ["src", "functions", "vite.config.ts", "vitest.setup.ts"]
