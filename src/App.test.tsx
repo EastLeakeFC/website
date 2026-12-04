@@ -830,6 +830,14 @@ describe('public site', () => {
     expect(screen.getByText(/no registration form/)).toBeInTheDocument();
   });
 
+  it('names who is responsible, people’s rights and the ICO, and no spam check while it is off', async () => {
+    renderAt('/club/privacy');
+    expect(await screen.findByText(/data controller/)).toBeInTheDocument();
+    expect(screen.getByText(/ico\.org\.uk/)).toBeInTheDocument();
+    expect(screen.getByText(/not from Google/)).toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Spam check' })).not.toBeInTheDocument();
+  });
+
   it('misses unknown addresses, including a section that does not exist', async () => {
     for (const path of ['/no-such-page', '/teams/under-5s', '/fixtures']) {
       const { unmount } = renderAt(path);

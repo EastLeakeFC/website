@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { CONTACT_TO, fromOurDeployment, handleContact, senderFromEnv, type EmailSender, type OutboundEmail } from './contact';
+import { challengeFromEnv, CONTACT_TO, fromOurDeployment, handleContact, senderFromEnv, TURNSTILE_VERIFY, type EmailSender, type OutboundEmail } from './contact';
 import { deliverSmtp, type MailLine } from './smtp';
 
 function post(body: unknown, url = 'https://eastleakefc.co.uk/api/contact'): Request {
@@ -139,5 +139,54 @@ describe('contact form', () => {
         text: 'Hello',
       }),
     ).rejects.toThrow('smtp rejected');
+  });
+});
+
+describe('contact spam check', () => {
+  const sender = (): EmailSender => ({ send: vi.fn(async () => undefined) });
+
+  it('is off unless both the site key and the secret are set', () => {
+    expect(challengeFromEnv({}, null)).toBeUndefined();
+    expect(challengeFromEnv({ TURNSTILE_SECRET_KEY: 'secret' }, null)).toBeUndefined();
+    expect(challengeFromEnv({}, 'site-key')).toBeUndefined();
+    expect(challengeFromEnv({ TURNSTILE_SECRET_KEY: 'secret' }, 'site-key')).toBeTypeOf('function');
+  });
+
+  it('refuses a message without a passing token and does not send it', async () => {
+    const mail = sender();
+    const check = vi.fn(async () => false);
+    const response = await handleContact(post({ ...message, turnstile: 'bad' }), mail, check);
+    expect(response.status).toBe(400);
+    expect(await response.json()).toEqual({ error: 'challenge' });
+    expect(mail.send).not.toHaveBeenCalled();
+  });
+
+  it('sends once the token passes, and never mails the token', async () => {
+    const mail = sender();
+    const check = vi.fn(async () => true);
+    const response = await handleContact(post({ ...message, turnstile: 'good-token' }), mail, check);
+    expect(response.status).toBe(200);
+    expect(check).toHaveBeenCalledWith('good-token', null);
+    const sent = vi.mocked(mail.send).mock.calls[0]?.[0] as OutboundEmail;
+    expect(sent.text).not.toContain('good-token');
+  });
+
+  it('asks Cloudflare about the token with the secret, and fails closed when Cloudflare cannot be reached', async () => {
+    const fetchImpl = vi.fn(async (_url: string, init?: RequestInit) => {
+      const form = init?.body as FormData;
+      expect(form.get('secret')).toBe('secret');
+      expect(form.get('response')).toBe('tok');
+      expect(form.get('remoteip')).toBe('203.0.113.9');
+      return new Response(JSON.stringify({ success: true }), { status: 200 });
+    });
+    const check = challengeFromEnv({ TURNSTILE_SECRET_KEY: 'secret' }, 'site-key', fetchImpl as unknown as typeof fetch)!;
+    expect(await check('tok', '203.0.113.9')).toBe(true);
+    expect(fetchImpl).toHaveBeenCalledWith(TURNSTILE_VERIFY, expect.objectContaining({ method: 'POST' }));
+    expect(await check('', null)).toBe(false);
+
+    const down = challengeFromEnv({ TURNSTILE_SECRET_KEY: 'secret' }, 'site-key', (async () => {
+      throw new Error('offline');
+    }) as unknown as typeof fetch)!;
+    expect(await down('tok', null)).toBe(false);
   });
 });

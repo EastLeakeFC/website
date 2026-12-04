@@ -153,6 +153,7 @@
     "sentBefore": "A reply will come to",
     "another": "Send another",
     "invalid": "Check the form and try again.",
+    "challenge": "Tick the check above the Send button, then send again.",
     "failed": "That didn’t send. Email {email} instead.",
     "privacy": "What happens to this is on the privacy page.",
     "topics": [
@@ -168,16 +169,37 @@
     "intro": "East Leake FC’s website. You don’t need an account, and there’s no registration form.",
     "sections": [
       {
+        "heading": "Who is responsible",
+        "body": "East Leake FC is responsible for the personal data this website collects (the “data controller”). Questions about it go to info@eastleakefc.co.uk."
+      },
+      {
         "heading": "What this site holds",
         "body": "The contact form sends your name, your email, an optional phone number and your message to info@eastleakefc.co.uk so the club can reply. It isn’t stored on the website. Don’t put a child’s name or medical details in the message. There’s no membership list here, and nowhere to enter payment details."
       },
       {
+        "heading": "Why, and for how long",
+        "body": "The club uses your message only to answer it, because you asked us to (legitimate interests). It isn’t added to a mailing list or passed on to anyone outside the club. The email is kept in the club’s inbox while it’s needed to deal with your enquiry, then deleted."
+      },
+      {
+        "heading": "Spam check",
+        "body": "To keep spam out, the contact form uses Cloudflare Turnstile. It checks your browser before a message is sent, and Cloudflare handles that information under its own privacy policy.",
+        "when": "turnstile"
+      },
+      {
+        "heading": "Your browser",
+        "body": "There are no cookies, no analytics and no tracking. Your browser saves two things for this site: the Bantams or Robins colours you chose, and the last fixtures it loaded, so the page has something to show if the feed is slow. Neither is about you, and clearing your browser’s site data removes both. The fonts are served from this website, not from Google."
+      },
+      {
+        "heading": "Your rights",
+        "body": "You can ask to see the information the club holds about you, to correct it, or to have it deleted, by emailing info@eastleakefc.co.uk. If you’re unhappy with how we’ve handled it, you can complain to the Information Commissioner’s Office at ico.org.uk."
+      },
+      {
         "heading": "Other sites",
-        "body": "Facebook, the shop and Pay fees leave this website. What you do on those sites is handled by them."
+        "body": "Facebook, WhatsApp, the shop, the 100 Club, the coaches’ app, Full-Time and Pay fees all leave this website. What you do on those sites is handled by them, under their own privacy notices."
       },
       {
         "heading": "Hosting",
-        "body": "The pages are hosted by Cloudflare. The contact message is emailed to the club and is not kept on the website."
+        "body": "The pages are hosted by Cloudflare, which handles your visit (including your IP address) to serve and protect the site. The contact message is emailed to the club through the club’s mail provider and is not kept on the website."
       }
     ]
   },

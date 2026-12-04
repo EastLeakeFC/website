@@ -1036,6 +1036,10 @@ a.side-card:hover {
   cursor: pointer;
 }
 
+.turnstile:empty {
+  display: none;
+}
+
 .hp {
   position: absolute;
   left: -9999px;

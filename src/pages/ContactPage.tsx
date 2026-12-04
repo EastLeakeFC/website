@@ -1,18 +1,28 @@
-import { useState, type FormEvent } from 'react';
+import { useRef, useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
+import { Turnstile, type TurnstileHandle } from '../components/Turnstile';
 import { COPY, fill, LINKS } from '../content/site';
 
-type Status = 'idle' | 'sending' | 'sent' | 'invalid' | 'failed';
+type Status = 'idle' | 'sending' | 'sent' | 'invalid' | 'challenge' | 'failed';
+
+/** Null until the club switches the spam check on. */
+const TURNSTILE_SITE_KEY: string | null = LINKS.turnstileSiteKey;
 
 export function ContactPage() {
   const [status, setStatus] = useState<Status>('idle');
   const [replyTo, setReplyTo] = useState('');
+  const [token, setToken] = useState('');
+  const challenge = useRef<TurnstileHandle>(null);
 
   async function onSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
     const email = String(data.get('email') ?? '').trim();
     setReplyTo(email);
+    if (TURNSTILE_SITE_KEY && !token) {
+      setStatus('challenge');
+      return;
+    }
     setStatus('sending');
     try {
       const response = await fetch(LINKS.contactApi, {
@@ -25,14 +35,18 @@ export function ContactPage() {
           about: String(data.get('about') ?? ''),
           message: String(data.get('message') ?? ''),
           company: String(data.get('company') ?? ''),
+          turnstile: token,
         }),
       });
       if (response.ok) setStatus('sent');
-      else if (response.status === 400) setStatus('invalid');
-      else setStatus('failed');
+      else if (response.status === 400) {
+        const body = (await response.json().catch(() => ({}))) as { error?: string };
+        setStatus(body.error === 'challenge' ? 'challenge' : 'invalid');
+      } else setStatus('failed');
     } catch {
       setStatus('failed');
     }
+    challenge.current?.reset();
   }
 
   if (status === 'sent') {
@@ -88,7 +102,9 @@ export function ContactPage() {
           Company
           <input name="company" type="text" tabIndex={-1} autoComplete="off" />
         </label>
+        {TURNSTILE_SITE_KEY ? <Turnstile ref={challenge} siteKey={TURNSTILE_SITE_KEY} onToken={setToken} /> : null}
         {status === 'invalid' ? <p className="form-error">{COPY.contact.invalid}</p> : null}
+        {status === 'challenge' ? <p className="form-error">{COPY.contact.challenge}</p> : null}
         {status === 'failed' ? (
           <p className="form-error">{fill(COPY.contact.failed, { email: LINKS.contactTo })}</p>
         ) : null}

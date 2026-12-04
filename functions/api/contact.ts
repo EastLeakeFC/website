@@ -22,6 +22,46 @@ export interface EmailSender {
 export interface EmailEnv {
   SMTP_USER?: string;
   SMTP_PASSWORD?: string;
+  /** Cloudflare Turnstile secret. Only checked when `turnstileSiteKey` in links.json is set too. */
+  TURNSTILE_SECRET_KEY?: string;
+}
+
+export const TURNSTILE_VERIFY = 'https://challenges.cloudflare.com/turnstile/v0/siteverify';
+
+/** Checks one Turnstile token. True only for a token Cloudflare says is good. */
+export type ChallengeCheck = (token: string, ip: string | null) => Promise<boolean>;
+
+/**
+ * The spam check, when it is switched on. It needs both halves: the public
+ * site key in links.json (so the form shows the widget) and the secret on the
+ * Pages deployment. With only one of them, the form works without a check
+ * rather than refusing every message.
+ */
+export function challengeFromEnv(
+  env: EmailEnv,
+  siteKey: string | null = links.turnstileSiteKey,
+  fetchImpl: typeof fetch = fetch,
+): ChallengeCheck | undefined {
+  const secret = env.TURNSTILE_SECRET_KEY?.trim() ?? '';
+  if (!siteKey || !secret) {
+    if (siteKey || secret) console.log(JSON.stringify({ contact: 'turnstile half-configured', siteKey: Boolean(siteKey), secret: secret !== '' }));
+    return undefined;
+  }
+  return async (token, ip) => {
+    if (!token) return false;
+    const form = new FormData();
+    form.append('secret', secret);
+    form.append('response', token);
+    if (ip) form.append('remoteip', ip);
+    try {
+      const response = await fetchImpl(TURNSTILE_VERIFY, { method: 'POST', body: form });
+      if (!response.ok) return false;
+      const result = (await response.json()) as { success?: boolean };
+      return result.success === true;
+    } catch {
+      return false;
+    }
+  };
 }
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -81,9 +121,11 @@ export interface ContactFields {
   message: string;
   /** Left blank by people. A filled value is dropped and not mailed. */
   company: string;
+  /** The Turnstile token, when the form shows the check. Never mailed. */
+  turnstile: string;
 }
 
-export type ContactFailure = 'invalid' | 'unavailable';
+export type ContactFailure = 'invalid' | 'unavailable' | 'challenge';
 
 export type ContactResult = { ok: true } | { ok: false; status: number; error: ContactFailure };
 
@@ -102,6 +144,7 @@ export function readContact(body: unknown): ContactFields {
     about: oneLine(record.about, 40),
     message,
     company: oneLine(record.company, 80),
+    turnstile: oneLine(record.turnstile, 2048),
   };
 }
 
@@ -142,7 +185,11 @@ function json(body: unknown, status: number): Response {
   });
 }
 
-export async function handleContact(request: Request, sender: EmailSender | undefined): Promise<Response> {
+export async function handleContact(
+  request: Request,
+  sender: EmailSender | undefined,
+  challenge?: ChallengeCheck,
+): Promise<Response> {
   if (request.method !== 'POST') return json({ error: 'invalid' }, 405);
   if (!fromOurDeployment(request)) return json({ error: 'invalid' }, 403);
   let body: unknown;
@@ -151,11 +198,16 @@ export async function handleContact(request: Request, sender: EmailSender | unde
   } catch {
     return json({ error: 'invalid' }, 400);
   }
-  const result = await submitContact(readContact(body), sender);
+  const fields = readContact(body);
+  if (challenge && !fields.company) {
+    const passed = await challenge(fields.turnstile, request.headers.get('cf-connecting-ip'));
+    if (!passed) return json({ error: 'challenge' }, 400);
+  }
+  const result = await submitContact(fields, sender);
   if (!result.ok) return json({ error: result.error }, result.status);
   return json({ ok: true }, 200);
 }
 
 export function onRequestPost(context: { request: Request; env: EmailEnv }): Promise<Response> {
-  return handleContact(context.request, senderFromEnv(context.env));
+  return handleContact(context.request, senderFromEnv(context.env), challengeFromEnv(context.env));
 }
