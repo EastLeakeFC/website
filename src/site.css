@@ -11,7 +11,7 @@
   --bg-sunken: #101010;
   --ink: #fafafa;
   --muted: #a3a3a3;
-  --faint: #737373;
+  --faint: #858585; /* 4.9:1 on --bg-raised, 5.3:1 on --bg (WCAG AA 4.5) */
   --line: rgba(255, 255, 255, 0.1);
   --header: rgba(13, 13, 13, 0.92);
   --hero: #141414;
@@ -32,7 +32,7 @@
   --bg-sunken: #eeeeee;
   --ink: #161412;
   --muted: #5c564e;
-  --faint: #7a736a;
+  --faint: #6f6960; /* 4.6:1 on --bg-sunken, 5.0:1 on --bg (WCAG AA 4.5) */
   --line: rgba(22, 20, 18, 0.12);
   --header: rgba(245, 245, 245, 0.92);
   --hero: #f7f7f7;
@@ -1222,6 +1222,16 @@ a.side-card:hover {
   color: var(--ink);
 }
 
+/*
+ * Footer and team-fact links are at least 24px tall (WCAG 2.2, 2.5.8). The
+ * padding grows the clickable area without moving the text.
+ */
+.site-footer a,
+.facts dd a {
+  display: inline-block;
+  padding-block: 4px;
+}
+
 .calendar-row {
   display: flex;
   flex-wrap: wrap;
@@ -1629,6 +1639,7 @@ address {
 }
 
 .finder-hint {
+  max-width: 35em;
   color: var(--muted);
   font-size: 0.9rem;
   margin-top: var(--space) !important;
@@ -1945,6 +1956,7 @@ button.miss-home {
 }
 
 .welfare-records {
+  max-width: 35em;
   color: var(--muted);
   margin-top: calc(var(--space) * 3);
 }

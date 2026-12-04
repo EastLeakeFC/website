@@ -178,7 +178,7 @@ describe('public site', () => {
     expect(screen.getByText('Ashland Rovers')).toBeInTheDocument();
     expect(screen.queryByRole('link', { name: /Ashland Rovers/ })).not.toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Youth & Inters Bantams/ })).toBeInTheDocument();
   });
 
   it('shows the crest while the feed is still coming', () => {
@@ -212,7 +212,7 @@ describe('public site', () => {
     );
     renderAt('/');
     expect(await screen.findByRole('heading', { level: 1, name: 'East Leake FC' })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Bantams' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /^Youth & Inters Bantams/ })).toBeInTheDocument();
     expect(screen.queryByText(/could not be loaded/i)).not.toBeInTheDocument();
   });
 
@@ -269,8 +269,8 @@ describe('public site', () => {
     expect(screen.queryByRole('link', { name: /Stapleford/ })).not.toBeInTheDocument();
     expect(screen.queryByText('Keyworth United')).not.toBeInTheDocument();
     expect(screen.queryByText('Opposition')).not.toBeInTheDocument();
-    expect(screen.getByRole('link', { name: 'Bantams' })).toHaveAttribute('href', '/teams/bantams');
-    expect(screen.getByRole('link', { name: 'Robins' })).toHaveAttribute('href', '/teams/robins');
+    expect(screen.getByRole('link', { name: /^Youth & Inters Bantams/ })).toHaveAttribute('href', '/teams/bantams');
+    expect(screen.getByRole('link', { name: /^Inters & Seniors Robins/ })).toHaveAttribute('href', '/teams/robins');
     // The Ladies are part of the Robins: no door, crest or nav item of their own on the home page.
     expect(screen.queryByRole('link', { name: 'Ladies' })).not.toBeInTheDocument();
     expect(screen.queryByAltText('East Leake Ladies crest')).not.toBeInTheDocument();
@@ -280,7 +280,7 @@ describe('public site', () => {
     // Hero, section doors, featured teams, the Find a team band, then the last 7 days.
     const order = [
       screen.getByRole('heading', { level: 1, name: 'East Leake FC' }),
-      screen.getByRole('link', { name: 'Bantams' }),
+      screen.getByRole('link', { name: /^Youth & Inters Bantams/ }),
       screen.getByRole('heading', { level: 2, name: 'Featured teams' }),
       screen.getByRole('heading', { level: 2, name: 'Looking for a team?' }),
       screen.getByRole('heading', { level: 2, name: 'Last 7 days' }),
@@ -360,7 +360,7 @@ describe('public site', () => {
     expect(localStorage.getItem('eastleake-theme')).toBe('robins');
     fireEvent.click(screen.getByRole('button', { name: 'Robins theme. Switch to Bantams.' }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
-    fireEvent.click(await screen.findByRole('link', { name: 'Robins' }));
+    fireEvent.click(await screen.findByRole('link', { name: /^Inters & Seniors Robins/ }));
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
   });
 
@@ -398,7 +398,7 @@ describe('public site', () => {
     expect(address()).toBe('/?theme=robins');
     fireEvent.click(screen.getByRole('button', { name: 'Robins theme. Switch to Bantams.' }));
     expect(address()).toBe('/?theme=bantams');
-    fireEvent.click(await screen.findByRole('link', { name: 'Robins' }));
+    fireEvent.click(await screen.findByRole('link', { name: /^Inters & Seniors Robins/ }));
     expect(address()).toBe('/teams/robins?theme=bantams');
     expect(document.documentElement).toHaveAttribute('data-theme', 'bantams');
   });
