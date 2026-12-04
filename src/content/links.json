@@ -33,7 +33,8 @@
     "welfare": "/club/welfare",
     "findTeam": "/club/find-a-team",
     "committee": "/club/committee",
-    "documents": "/club/documents"
+    "documents": "/club/documents",
+    "hundredClub": "/club/100-club"
   },
   "nav": [
     { "to": "/club", "label": "Club", "end": false },
@@ -46,7 +47,8 @@
     { "to": "/club/committee", "label": "Committee", "end": false },
     { "to": "/club/documents", "label": "Documents", "end": false },
     { "to": "/club/welfare", "label": "Welfare", "end": false },
-    { "to": "/club/fees", "label": "Fees", "end": false }
+    { "to": "/club/fees", "label": "Fees", "end": false },
+    { "to": "/club/100-club", "label": "100 Club", "end": false }
   ],
   "ground": {
     "name": "East Leake Playing Fields",

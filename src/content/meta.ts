@@ -3,6 +3,7 @@ import links from './links.json';
 import sections from './sections.json';
 import welfare from './welfare.json';
 import findATeam from './findATeam.json';
+import hundredClub from './hundredClub.json';
 
 export const OG_IMAGE_PATH = '/images/og.png';
 export const OG_IMAGE_WIDTH = '1200';
@@ -79,6 +80,12 @@ export function publicPages(): readonly PageMeta[] {
       path: links.routes.join,
       title: documentTitle(copy.join.title),
       description: copy.join.intro,
+      index: true,
+    },
+    {
+      path: links.routes.hundredClub,
+      title: documentTitle(hundredClub.title),
+      description: hundredClub.lede,
       index: true,
     },
     {

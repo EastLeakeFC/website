@@ -32,6 +32,7 @@ describe('page meta', () => {
       '/club/documents',
       '/club/welfare',
       '/club/fees',
+      '/club/100-club',
       '/club/privacy',
     ]);
     expect(metaForPath('/club/committee')?.title).toBe('Committee — East Leake FC');

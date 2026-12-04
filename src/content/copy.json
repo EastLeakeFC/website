@@ -115,7 +115,8 @@
       { "to": "committee", "title": "Committee", "line": "Who runs the club, and how to reach them." },
       { "to": "documents", "title": "Documents", "line": "The matchday sheet, privacy notice and other club papers." },
       { "to": "welfare", "title": "Welfare and safeguarding", "line": "The Welfare Officer, and how the club keeps players safe." },
-      { "to": "join", "title": "Fees and registration", "line": "This season’s subs, and where to pay." }
+      { "to": "join", "title": "Fees and registration", "line": "This season’s subs, and where to pay." },
+      { "to": "hundredClub", "title": "100 Club", "line": "A monthly prize draw that raises money for every team." }
     ],
     "committeeTitle": "Committee",
     "committeeEmpty": "Names aren’t on this page yet.",

@@ -6,6 +6,7 @@ import { CommitteePage } from './pages/CommitteePage';
 import { DocumentsPage } from './pages/DocumentsPage';
 import { ContactPage } from './pages/ContactPage';
 import { HomePage } from './pages/HomePage';
+import { HundredClubPage } from './pages/HundredClubPage';
 import { JoinPage } from './pages/JoinPage';
 import { NotFoundPage } from './pages/NotFoundPage';
 import { FindATeamPage } from './pages/FindATeamPage';
@@ -34,6 +35,7 @@ export function App() {
           <Route path={LINKS.routes.findTeam} element={<FindATeamPage />} />
           <Route path={LINKS.routes.committee} element={<CommitteePage />} />
           <Route path={LINKS.routes.documents} element={<DocumentsPage />} />
+          <Route path={LINKS.routes.hundredClub} element={<HundredClubPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Route>
       </Routes>

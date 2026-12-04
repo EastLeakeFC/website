@@ -1,0 +1,22 @@
+{
+  "title": "100 Club",
+  "lede": "Our monthly prize draw, raising money for every team at the club. Every number gives you a chance to win and puts money straight back into East Leake FC.",
+  "joinUrl": "https://app2.teamfeepay.com/6481/fundraisers/prize_draw_campaigns/4720",
+  "join": "Join the 100 Club",
+  "entry": "Choose a monthly or one-off entry, with one or two numbers. Prizes and draw dates are on the entry page.",
+  "moneyTitle": "Where the money goes",
+  "moneyLede": "Everything raised goes back into the club, for all of our teams and players.",
+  "money": [
+    "Kit and equipment",
+    "Training resources",
+    "Pitches and facilities",
+    "The everyday costs of running every team"
+  ],
+  "teamTitle": "Get your team involved",
+  "teamLine": "Parents, players, family and supporters can all take part. There’s a prize for the team with the most entries, so say which team you’re supporting when you join.",
+  "thanks": "Every contribution, big or small, makes a difference. Thank you for your support.",
+  "note": "The draw is run through Team Fee Pay. Prizes, draw dates, eligibility and terms are on the entry page.",
+  "homeTitle": "Support the club",
+  "homeLede": "Join our 100 Club: a monthly prize draw raising money for every team at East Leake FC.",
+  "homeButton": "100 Club"
+}
