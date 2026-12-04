@@ -6,6 +6,7 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import path from 'node:path';
 import { defineConfig, type Plugin } from 'vite';
 import react from '@vitejs/plugin-react';
+import { build as esbuild } from 'esbuild';
 import { publicPages, rewriteMeta, robotsTxt, sitemapXml } from './src/content/meta';
 import links from './src/content/links.json';
 
@@ -54,11 +55,52 @@ function clubHtml(): Plugin {
   };
 }
 
+const THEME_BOOT_ENTRY = 'src/themeBoot.ts';
+const THEME_BOOT_FILE = 'theme-boot.js';
+
+/**
+ * Serves src/themeBoot.ts as /theme-boot.js: one small classic script, bundled
+ * with the theme rules it imports. index.html loads it in <head>, where it runs
+ * before first paint. Vite's own output is module scripts, which are deferred
+ * and would run too late, so this one file is bundled separately.
+ */
+function themeBoot(): Plugin {
+  let root = process.cwd();
+  const bundle = async (minify: boolean) => {
+    const result = await esbuild({
+      entryPoints: [path.resolve(root, THEME_BOOT_ENTRY)],
+      bundle: true,
+      format: 'iife',
+      target: 'es2017',
+      minify,
+      write: false,
+    });
+    return result.outputFiles[0].text;
+  };
+  return {
+    name: 'theme-boot',
+    configResolved(config) {
+      root = config.root;
+    },
+    configureServer(server) {
+      server.middlewares.use(`/${THEME_BOOT_FILE}`, (_req, res, next) => {
+        bundle(false).then((code) => {
+          res.setHeader('Content-Type', 'text/javascript');
+          res.end(code);
+        }, next);
+      });
+    },
+    async generateBundle() {
+      this.emitFile({ type: 'asset', fileName: THEME_BOOT_FILE, source: await bundle(true) });
+    },
+  };
+}
+
 const feed = new URL(links.feedUrl);
 
 export default defineConfig({
   base: '/',
-  plugins: [react(), clubHtml()],
+  plugins: [react(), clubHtml(), themeBoot()],
   build: {
     outDir: 'dist',
   },

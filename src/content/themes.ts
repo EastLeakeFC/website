@@ -18,6 +18,12 @@ export const THEME_COLOR: Record<ThemeId, string> = {
   robins: '#f5f5f5',
 };
 
+/** Tab and home-screen icon for each theme. */
+export const THEME_FAVICON: Record<ThemeId, string> = {
+  bantams: '/favicon-bantams.png',
+  robins: '/favicon-robins.png',
+};
+
 export function isThemeId(value: string | null | undefined): value is ThemeId {
   return value === 'bantams' || value === 'robins';
 }
@@ -62,4 +68,35 @@ export function themeForLanding(pathname: string, stored: string | null, search 
   if (section) return section;
   if (stored === 'light') return 'robins';
   return toTheme(stored) ?? 'bantams';
+}
+
+/** The saved choice, or null when there is none or storage is refused (a private window can). */
+export function storedTheme(): string | null {
+  try {
+    return localStorage.getItem(THEME_KEY);
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Put `theme` on the page: the `data-theme` the CSS keys off, the browser
+ * chrome colour and the favicon. Saves it too, so the next page opens in it.
+ * Used by the boot script before first paint and by the switch afterwards.
+ */
+export function applyTheme(theme: ThemeId, doc: Document = document): void {
+  doc.documentElement.dataset.theme = theme;
+  doc.querySelector('meta[name="theme-color"]')?.setAttribute('content', THEME_COLOR[theme]);
+  const icon = doc.querySelector<HTMLLinkElement>('link[rel="icon"]');
+  if (icon) {
+    icon.type = 'image/png';
+    // The query busts the browser's favicon cache, which otherwise ignores a changed href.
+    icon.href = `${THEME_FAVICON[theme]}?t=${theme}`;
+  }
+  doc.querySelector<HTMLLinkElement>('link[rel="apple-touch-icon"]')?.setAttribute('href', THEME_FAVICON[theme]);
+  try {
+    localStorage.setItem(THEME_KEY, theme);
+  } catch {
+    // Storage refused: the theme still applies for this visit.
+  }
 }

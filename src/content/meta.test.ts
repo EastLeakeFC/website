@@ -98,6 +98,7 @@ describe('page template', () => {
     expect(boot).toBeGreaterThan(html.indexOf('rel="icon"'));
     expect(boot).toBeGreaterThan(html.indexOf('rel="apple-touch-icon"'));
     expect(boot).toBeGreaterThan(html.indexOf('name="theme-color"'));
-    expect(readFileSync('public/theme-boot.js', 'utf8')).toContain("localStorage.setItem('eastleake-theme'");
+    // Built from src/themeBoot.ts by the theme-boot plugin in vite.config.ts.
+    expect(readFileSync('src/themeBoot.ts', 'utf8')).toContain('applyTheme(themeForLanding(');
   });
 });
