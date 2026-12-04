@@ -11,11 +11,6 @@ import { publicPages, rewriteMeta, robotsTxt, sitemapXml } from './src/content/m
 import links from './src/content/links.json';
 
 function clubHtml(): Plugin {
-  const values: Record<string, string> = {
-    __FONTS_HREF__: links.fontsHref,
-    __FONTS_ORIGIN__: links.fontsOrigin,
-    __FONTS_STATIC__: links.fontsStatic,
-  };
   let outDir = 'dist';
   let root = process.cwd();
   return {
@@ -25,32 +20,26 @@ function clubHtml(): Plugin {
       root = config.root;
     },
     transformIndexHtml(html) {
-      const withFonts = Object.entries(values).reduce(
-        (page, [token, value]) => page.split(token).join(value),
-        html,
-      );
       const home = publicPages()[0];
-      return home ? rewriteMeta(withFonts, home) : withFonts;
+      return home ? rewriteMeta(html, home) : html;
     },
     closeBundle() {
       const dist = path.resolve(root, outDir);
       const built = readFileSync(path.join(dist, 'index.html'), 'utf8');
+      // Each page is a flat file (`club.html`, `club/fees.html`), not
+      // `club/index.html`. Cloudflare Pages serves a flat file at the address
+      // with no slash, the same address as the canonical tag and the sitemap.
+      // A folder index would 308 `/club` to `/club/`, so every canonical URL
+      // would point at a redirect. Pages finds these files itself, so
+      // `_redirects` needs no rule per page.
       for (const page of publicPages()) {
         if (page.path === '/') continue;
-        const dir = path.join(dist, page.path.slice(1));
-        mkdirSync(dir, { recursive: true });
-        writeFileSync(path.join(dir, 'index.html'), rewriteMeta(built, page));
+        const file = path.join(dist, `${page.path.slice(1)}.html`);
+        mkdirSync(path.dirname(file), { recursive: true });
+        writeFileSync(file, rewriteMeta(built, page));
       }
       writeFileSync(path.join(dist, 'sitemap.xml'), sitemapXml());
       writeFileSync(path.join(dist, 'robots.txt'), robotsTxt());
-      // A path like /teams/bantams is not a file, so the SPA splat would otherwise
-      // serve the home page's head to crawlers. Point each real page at its own HTML.
-      const existing = readFileSync(path.join(root, 'public/_redirects'), 'utf8');
-      const rules = publicPages()
-        .filter((page) => page.path !== '/')
-        .map((page) => `${page.path}  ${page.path}/index.html  200`)
-        .join('\n');
-      writeFileSync(path.join(dist, '_redirects'), `${rules}\n${existing}`);
     },
   };
 }
@@ -103,6 +92,9 @@ export default defineConfig({
   plugins: [react(), clubHtml(), themeBoot()],
   build: {
     outDir: 'dist',
+    // Never inline a font as a data: URI. The CSP is `font-src 'self'`, which
+    // blocks data: fonts, so every font must be a real file on this origin.
+    assetsInlineLimit: (file) => (/\.(woff2?|ttf|otf)$/i.test(file) ? false : undefined),
   },
   // Dev only. Production and the Cloudflare preview hit functions/api/fixtures.ts,
   // which is what the CSP allows (`connect-src 'self'`).
