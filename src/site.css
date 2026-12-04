@@ -2079,8 +2079,7 @@ button.miss-home {
   max-width: none;
 }
 
-/* The subs tables and their buttons: a readable width, centred in the column. */
+/* The subs tables and their buttons keep a readable width, left-aligned with the copy. */
 .page-wide .subs-block {
   max-width: 40rem;
-  margin-inline: auto;
 }
