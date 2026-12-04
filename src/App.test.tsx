@@ -801,6 +801,7 @@ describe('public site', () => {
       expect(link).toHaveAttribute('rel', 'noopener noreferrer');
     }
     expect(screen.getByRole('heading', { name: 'Where the money goes' })).toBeInTheDocument();
+    expect(screen.getByText(/match recording equipment/)).toBeInTheDocument();
     // Prizes and draw dates belong to Team Fee Pay, which runs the draw. Here they would go stale.
     const main = screen.getByRole('main').textContent ?? '';
     expect(main).not.toMatch(/£\s?\d/);

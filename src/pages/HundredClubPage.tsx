@@ -32,6 +32,7 @@ export function HundredClubPage() {
             <li key={line}>{line}</li>
           ))}
         </ul>
+        <p>{HUNDRED_CLUB.recording}</p>
       </div>
 
       <h2 className="block-title block-follow">{HUNDRED_CLUB.teamTitle}</h2>
