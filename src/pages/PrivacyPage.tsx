@@ -10,7 +10,7 @@ export function PrivacyPage() {
   return (
     <div className="wrap page">
       <h1>{COPY.privacy.title}</h1>
-      <div className="prose">
+      <div className="prose prose-split">
         <p>{COPY.privacy.intro}</p>
         {COPY.privacy.sections.filter(applies).map((section) => (
           <section key={section.heading}>

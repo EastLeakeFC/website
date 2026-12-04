@@ -2074,11 +2074,20 @@ button.miss-home {
 }
 
 /*
- * Copy runs the full page column on every page; nothing caps .lede or .prose.
- * To keep those long lines tidy, paragraphs avoid leaving one word on their
- * last line, and headings share their words evenly between lines. Browsers
- * without text-wrap simply wrap as before.
+ * Reading width. Body copy and ledes stop at 35em, about 72 characters a line
+ * at any text size: inside the 45-75 range typographers recommend, and under
+ * WCAG 2.2 1.4.8's 80. Full-column copy measured 132 a line on a laptop.
+ * Cards, grids and tables set their own widths.
+ *
+ * Paragraphs avoid leaving one word on their last line, and headings share
+ * their words evenly between lines. Browsers without text-wrap wrap as before.
  */
+.lede,
+.prose,
+.find-band-head p {
+  max-width: 35em;
+}
+
 p,
 li,
 dd,
@@ -2091,4 +2100,40 @@ h2,
 h3,
 h4 {
   text-wrap: balance;
+}
+
+/*
+ * Long policy pages (Privacy) on a wide screen: each section's heading sits in
+ * a left column and its text in a right column at the reading width, so the
+ * page fills the layout without long lines. One column below 900px.
+ */
+@media (min-width: 900px) {
+  .prose.prose-split {
+    max-width: none;
+  }
+
+  .prose-split > p {
+    max-width: 35em;
+    margin-bottom: 24px;
+  }
+
+  .prose-split > section {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 35em);
+    column-gap: 48px;
+    align-items: baseline;
+  }
+
+  .prose-split > section {
+    padding: 24px 0;
+    border-top: 1px solid var(--line);
+  }
+
+  .prose-split > section h2 {
+    margin: 0;
+  }
+
+  .prose-split > section p {
+    margin: 0;
+  }
 }
