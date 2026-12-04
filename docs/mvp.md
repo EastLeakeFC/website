@@ -176,6 +176,19 @@ Nothing below is guessed in the UI.
 not a form on this site. Replace `feesUrl` with the Team Fee Pay link when
 that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 
+## Go-live checklist
+
+`main` goes live when PR #1 merges. These are the steps code can't do. Each
+one is a dashboard setting or a club decision.
+
+- [ ] **Cloudflare build is green** on the latest `mvp-public-site` commit, and the preview loads. A failed build on `a0b3e65` was never re-run. Read its log in the Pages dashboard if it fails again.
+- [ ] **Contact form sends.** `SMTP_USER` and `SMTP_PASSWORD` are set for Production on the Pages project, and a test message from the preview reaches `info@`.
+- [ ] **Spam protection**, recommended: a WAF rate-limiting rule on `/api/contact`, and optionally Turnstile (see the README, "Spam protection").
+- [ ] **Safeguarding.** The Welfare Officer and chair sign off the Play Safe wording (`signedOff: true` in `welfare.json`), and the safeguarding policy is uploaded to `public.eastleakefc.co.uk` and listed in `welfare.json` `documents`.
+- [ ] **Privacy notice read by the committee.** It now names the club as data controller, says why messages are kept and for how long ("while it’s needed to deal with your enquiry"), what the browser stores, people's rights and the ICO. If the club keeps contact emails for a set period, write that period into `copy.json`.
+- [ ] **Committee page.** Everyone named on `/club/committee` has agreed to their name and role being public.
+- [ ] **Links clicked through** on the preview: Pay fees, Shop, 100 Club, Coaches, WhatsApp, Facebook, the matchday sheet, Full-Time and the FA links.
+
 ## Todos
 
 - [ ] Answer the open decisions above before this replaces the holding page on `main`.

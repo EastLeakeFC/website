@@ -5,9 +5,21 @@ admin are out of scope — they are moving to Team Fee Pay. Boundaries, the
 decisions still required, and the todo list are in [docs/mvp.md](docs/mvp.md).
 
 React 19, Vite 5, Mantine 9, TypeScript, Cloudflare Pages. No accounts, no
-database, no analytics. Routes are real paths (`/teams/bantams`, not a hash), with
-a Cloudflare rewrite in `public/_redirects` so a refresh on those paths still
-loads the app.
+database, no analytics. Routes are real paths (`/teams/bantams`, not a hash).
+The build writes each public page as a flat file (`dist/club.html`,
+`dist/club/fees.html`) with that page's own title and canonical tag, which
+Cloudflare serves at the address without a slash (`/club`). `/club/` and
+`/club.html` 308 to it. Anything else falls through the SPA rewrite in
+`public/_redirects`, and `functions/_middleware.ts` decides its status: a
+side page (`/teams/bantams/{team_slug}`) is checked against the feed and gets
+its own head, or a 404 if the feed has no such side. If the feed can't be read
+it is served as it is, so an outage never turns a real side into a 404.
+Every other unknown address is a 404.
+
+The fonts (Inter, Plus Jakarta Sans, Caveat) are self-hosted from
+`@fontsource` packages, imported in `src/fonts.ts`. No request goes to Google,
+and the CSP's `font-src` is `'self'`. The build never inlines a font as a
+`data:` URI, because that CSP would block it.
 
 The header crest switches between two themes: Bantams (dark, orange) and Robins
 (light, crest red `#a00008`). The Ladies are part of the Robins, so the Ladies
@@ -178,3 +190,15 @@ and `functions/api/contact.ts` emails the club. There is no D1 and no KV.
 The contact function is `functions/api/contact.ts`. Pages uploads that directory with the site, which is the server-side function for this project. It only accepts a request whose address is one of our deployments (`*.eastleakefc.pages.dev`, `eastleakefc.co.uk`, or local dev) and whose `Origin` is that same host. It only sends to `info@eastleakefc.co.uk`.
 
 It logs in to the club’s Purelymail mailbox (`smtp.purelymail.com`, port 465). Cloudflare Email Sending is a paid Workers plan, and the Variables and secrets list on the project settings page is not passed into this function or the build. The login has to be set on the Pages deployment itself (`SMTP_USER`, `SMTP_PASSWORD`). Until both are there the form says it didn’t send.
+
+#### Spam protection
+
+The form has a hidden honeypot field, and optionally Cloudflare Turnstile. Turnstile is off until both halves are set:
+
+1. Create a Turnstile widget in the Cloudflare dashboard for `eastleakefc.co.uk` (and the `pages.dev` preview hostname if you want it there). Use the "Managed" mode.
+2. Put its **site key** (public) in `turnstileSiteKey` in `src/content/links.json`. The form then shows the check, and the privacy page gains its "Spam check" section.
+3. Put its **secret key** on the Pages deployment as `TURNSTILE_SECRET_KEY`, in the same place as the SMTP login.
+
+With only one of the two set, the function logs `turnstile half-configured` and the form works without the check, rather than refusing every message. The CSP already allows `challenges.cloudflare.com` in `script-src` and `frame-src` for this.
+
+Also add a rate-limiting rule on `/api/contact` under *Security → WAF → Rate limiting rules* (the free plan includes one), for example 5 requests per 10 seconds per IP. That needs no code.
