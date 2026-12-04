@@ -1248,70 +1248,6 @@ a.side-card:hover {
   border: 1px solid var(--line);
 }
 
-/* Subs on the fees page. One table per heading. */
-.subs-table {
-  width: 100%;
-  border-collapse: separate;
-  border-spacing: 0;
-  margin: calc(var(--space) * 2) 0;
-  background: var(--bg-raised);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
-}
-
-.subs-table caption {
-  text-align: left;
-  font-family: var(--font-heading);
-  font-weight: 700;
-  padding-bottom: var(--space);
-}
-
-.subs-table th,
-.subs-table td {
-  padding: calc(var(--space) * 1.5) calc(var(--space) * 2);
-  border-top: 1px solid var(--line);
-  vertical-align: top;
-}
-
-.subs-table tr:first-child th,
-.subs-table tr:first-child td {
-  border-top: 0;
-}
-
-.subs-table th {
-  text-align: left;
-  font-weight: 600;
-}
-
-.subs-table td {
-  text-align: right;
-  font-weight: 700;
-  white-space: nowrap;
-}
-
-.subs-period,
-.subs-note {
-  color: var(--muted);
-  font-weight: 400;
-}
-
-/* On a phone, "a season" drops under the amount so the notes beside it get room to wrap. */
-@media (max-width: 520px) {
-  .subs-period {
-    display: block;
-  }
-
-  .subs-table td {
-    padding-left: var(--space);
-  }
-}
-
-.subs-note {
-  display: block;
-  font-size: 0.9em;
-}
-
 .prose p,
 .prose li {
   color: var(--muted);
@@ -2079,11 +2015,6 @@ button.miss-home {
   }
 }
 
-/* The subs tables keep a readable width, left-aligned with the copy. */
-.subs-block {
-  max-width: 40rem;
-}
-
 /*
  * Reading width. Body copy and ledes stop at 35em, about 72 characters a line
  * at any text size: inside the 45-75 range typographers recommend, and under
@@ -2114,15 +2045,11 @@ h4 {
 }
 
 /*
- * Long pages (Privacy, the 100 Club, Fees) on a wide screen: each section's heading
+ * Long policy pages (Privacy) on a wide screen: each section's heading
  * sits in a left column and its text in a right column at the reading width,
  * so the page fills the layout without long lines. A section's text is either
  * one paragraph or a <div> holding several blocks. One column below 900px.
  */
-.split-sections {
-  margin-top: 40px;
-}
-
 @media (min-width: 900px) {
   .prose.prose-split {
     max-width: none;
@@ -2154,11 +2081,174 @@ h4 {
   .prose-split > section > div > :last-child {
     margin-bottom: 0;
   }
+}
 
-  /* The 100 Club's closing note sits under the sections, in the text column. */
-  .split-sections + .welfare-records {
-    margin-top: 0;
-    padding: 24px max(0px, calc(100% - 15rem - 48px - 35em)) 0 calc(15rem + 48px);
-    border-top: 1px solid var(--line);
+/*
+ * Fees: every subs level is a card, three to a row on a laptop, two on a
+ * tablet and one on a phone. The price is the largest thing on each card.
+ */
+.fees-subs {
+  margin-top: 40px;
+}
+
+.fees-subs h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: clamp(24px, 3vw, 30px);
+  letter-spacing: -0.02em;
+}
+
+.fees-subs-lede {
+  margin: 0;
+  max-width: 35em;
+  color: var(--muted);
+}
+
+.fee-group {
+  margin-top: 28px;
+}
+
+.fee-group h3 {
+  margin: 0 0 12px;
+  font-family: var(--font-heading);
+  font-size: 18px;
+}
+
+.fee-cards {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr));
+  gap: 16px;
+}
+
+.fee-card {
+  display: grid;
+  gap: 4px;
+  align-content: start;
+  padding: 18px 20px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.fee-name {
+  font-weight: 600;
+}
+
+.fee-amount {
+  font-family: var(--font-heading);
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.fee-period {
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--muted);
+}
+
+.fee-note {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+.fees-subs + .fees-actions {
+  justify-content: flex-start;
+  margin-top: 32px;
+}
+
+/*
+ * The 100 Club: the story on the left at the reading width, and a Join card
+ * on the right that stays in view while the story scrolls. On a phone the
+ * card follows the intro, and the story ends with its own Join button.
+ */
+.aside-layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.aside-intro .lede:first-child {
+  margin-top: 0;
+}
+
+.aside-card {
+  padding: 24px;
+  background: var(--bg-raised);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius);
+}
+
+.aside-card h2 {
+  margin: 0 0 8px;
+  font-family: var(--font-heading);
+  font-size: 22px;
+}
+
+.aside-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+}
+
+.aside-card .fees-actions,
+.aside-repeat .fees-actions {
+  margin: 0;
+  justify-content: flex-start;
+}
+
+.aside-body {
+  max-width: 35em;
+}
+
+.aside-body h2 {
+  margin: 36px 0 10px;
+  font-size: clamp(24px, 3vw, 28px);
+}
+
+.aside-body h2:first-child {
+  margin-top: 8px;
+}
+
+.aside-repeat {
+  margin-top: 24px;
+}
+
+@media (min-width: 900px) {
+  .aside-layout {
+    grid-template-columns: minmax(0, 35em) minmax(0, 1fr);
+    grid-template-areas:
+      "intro card"
+      "body card";
+    column-gap: 64px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .aside-intro {
+    grid-area: intro;
+  }
+
+  .aside-body {
+    grid-area: body;
+  }
+
+  .aside-body h2:first-child {
+    margin-top: 36px;
+  }
+
+  .aside-card {
+    grid-area: card;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+
+  .aside-repeat {
+    display: none;
   }
 }

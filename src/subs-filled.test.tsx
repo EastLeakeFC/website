@@ -36,11 +36,13 @@ describe('fees page with subs listed', () => {
   it('shows each section’s subs above the payments button', async () => {
     renderAt('/club/fees');
     expect(await screen.findByRole('heading', { name: 'Current subs, 2026/27' })).toBeInTheDocument();
-    const bantams = screen.getByRole('table', { name: 'Bantams' });
-    expect(within(bantams).getByRole('rowheader', { name: /U7 to U11/ })).toBeInTheDocument();
-    expect(within(bantams).getByText('£15')).toBeInTheDocument();
-    expect(screen.getByRole('table', { name: 'Robins' })).toBeInTheDocument();
-    expect(screen.queryByRole('table', { name: 'Ladies' })).not.toBeInTheDocument();
+    // Each group is a list of fee cards, named by its heading.
+    const bantams = screen.getByRole('list', { name: 'Bantams' });
+    expect(within(bantams).getByText('U7 to U11')).toBeInTheDocument();
+    expect(within(bantams).getByText(/£15/)).toBeInTheDocument();
+    expect(within(bantams).getByText('Sample')).toBeInTheDocument();
+    expect(screen.getByRole('list', { name: 'Robins' })).toBeInTheDocument();
+    expect(screen.queryByRole('list', { name: 'Ladies' })).not.toBeInTheDocument();
     if (FEES_URL) {
       expect(screen.getByRole('link', { name: new RegExp(COPY.join.continue) })).toHaveAttribute('href', FEES_URL);
     }

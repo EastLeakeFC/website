@@ -20,8 +20,10 @@ function FeesActions() {
 }
 
 /**
- * Fees in the split layout: the subs heading on the left, and the tables and
- * the payment buttons beside it. With no subs listed, just the buttons.
+ * Fees: the intro, then every subs level as a card in a grid, grouped under
+ * its heading (Youth football, Senior football), then the payment buttons.
+ * Each group is a list named by its heading. With no subs listed, just the
+ * buttons.
  */
 export function JoinPage() {
   const groups = subsByGroup();
@@ -29,39 +31,29 @@ export function JoinPage() {
     <div className="wrap page">
       <h1>{COPY.join.title}</h1>
       <p className="lede">{COPY.join.intro}</p>
-      {groups.length === 0 ? (
-        <FeesActions />
-      ) : (
-        <div className="prose prose-split split-sections">
-          <section aria-labelledby="subs-title">
-            <h2 id="subs-title">{SUBS.season ? fill(COPY.join.subsSeason, { season: SUBS.season }) : COPY.join.subsTitle}</h2>
-            <div>
-              <p>{COPY.join.subsLede}</p>
-              <div className="subs-block">
-                {groups.map((group) => (
-                  <table key={group.title} className="subs-table">
-                    <caption>{group.title}</caption>
-                    <tbody>
-                      {group.levels.map((level) => (
-                        <tr key={`${level.label}-${level.period}`}>
-                          <th scope="row">
-                            {level.label}
-                            {level.note ? <span className="subs-note">{level.note}</span> : null}
-                          </th>
-                          <td>
-                            {level.amount} <span className="subs-period">{level.period}</span>
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+      {groups.length > 0 ? (
+        <section className="fees-subs" aria-labelledby="subs-title">
+          <h2 id="subs-title">{SUBS.season ? fill(COPY.join.subsSeason, { season: SUBS.season }) : COPY.join.subsTitle}</h2>
+          <p className="fees-subs-lede">{COPY.join.subsLede}</p>
+          {groups.map((group, index) => (
+            <div key={group.title} className="fee-group">
+              <h3 id={`fee-group-${index}`}>{group.title}</h3>
+              <ul className="fee-cards" aria-labelledby={`fee-group-${index}`}>
+                {group.levels.map((level) => (
+                  <li key={`${level.label}-${level.period}`} className="fee-card">
+                    <span className="fee-name">{level.label}</span>
+                    <span className="fee-amount">
+                      {level.amount} <span className="fee-period">{level.period}</span>
+                    </span>
+                    {level.note ? <span className="fee-note">{level.note}</span> : null}
+                  </li>
                 ))}
-              </div>
-              <FeesActions />
+              </ul>
             </div>
-          </section>
-        </div>
-      )}
+          ))}
+        </section>
+      ) : null}
+      <FeesActions />
     </div>
   );
 }
