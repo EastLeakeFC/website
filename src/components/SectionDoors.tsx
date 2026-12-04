@@ -12,9 +12,13 @@ export function SectionDoors() {
     <div className="doors doors-two">
       {COPY.home.sectionCards.map((card) => {
         const section = sectionById(card.sectionId as SectionId);
+        // No aria-label: the link is named by its visible words (kicker, name,
+        // line), so what a screen reader or voice control hears matches the card.
         return (
-          <Link key={section.id} to={teamPath(section.id)} className="door" aria-label={section.name}>
-            <span className="door-kicker">{card.kicker}</span>
+          <Link key={section.id} to={teamPath(section.id)} className="door">
+            <span className="door-kicker">
+              {card.kicker}
+            </span>
             <span className="door-mark">
               {section.crest ? (
                 <Crest crest={section.crest} variant="door" />
@@ -24,8 +28,14 @@ export function SectionDoors() {
                 </span>
               )}
             </span>
-            {section.crest ? <span className="door-name">{section.name}</span> : null}
-            <span className="door-line">{card.line}</span>
+            {section.crest ? (
+              <span className="door-name">
+                {section.name}
+              </span>
+            ) : null}
+            <span className="door-line">
+              {card.line}
+            </span>
           </Link>
         );
       })}

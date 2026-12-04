@@ -3,6 +3,10 @@
 # script-src/connect-src, and no inline-script hash) and no API to call.
 #
 # 'unsafe-inline' in style-src is required — Mantine injects inline styles.
+# challenges.cloudflare.com in script-src and frame-src is Turnstile, the
+# contact form's spam check (src/components/Turnstile.tsx). It loads only on
+# /contact, and only once turnstileSiteKey is set in links.json.
+# Fonts are self-hosted (src/fonts.ts), so style-src and font-src are 'self'.
 # img-src allows this origin (the crests) and public.eastleakefc.co.uk,
 # where the club keeps matchday sheets and other public files.
 # connect-src stays 'self'. The fixture feed is fetched server-side by
@@ -14,7 +18,7 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://public.eastleakefc.co.uk; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: https://public.eastleakefc.co.uk; connect-src 'self'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; frame-src https://challenges.cloudflare.com
 
 # The site's address is https://eastleakefc.co.uk. Cloudflare also serves it on
 # the *.pages.dev hostname it assigns, and these rules keep that copy out of

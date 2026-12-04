@@ -1,4 +1,5 @@
-# SPA fallback. A file that exists (crests, favicon, share image) is served as itself.
-# The build prepends one rewrite per public page so crawlers get that page's
-# head, not the home page. Unknown paths still fall through to this rule.
+# SPA fallback. A file that exists is served as itself: the crests, the share
+# image, and each public page's own HTML (`club.html` for /club), which the
+# build writes so crawlers get that page's head. Unknown paths and side pages
+# fall through to this rule, and functions/_middleware.ts decides their status.
 /*    /index.html   200
