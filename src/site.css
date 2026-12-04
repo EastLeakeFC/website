@@ -526,6 +526,50 @@ a.fixture-row .external-mark {
   }
 }
 
+/* The feed is down: each featured card is a name and a way to the team page. */
+.featured-down-A .featured-name,
+.featured-down-C .featured-name {
+  margin: 0;
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: clamp(24px, 3vw, 34px);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.featured-down .featured-more {
+  margin-top: 10px;
+}
+
+.featured-down-note {
+  margin: 4px 0 0;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.featured-crest img {
+  display: block;
+  height: 64px;
+  width: auto;
+  margin-bottom: 14px;
+}
+
+.featured-about {
+  margin: -6px 0 0;
+  max-width: 35em;
+}
+
+@media (min-width: 800px) {
+  .featured-down-A > li,
+  .featured-down-A .featured-card,
+  .featured-down-C > li,
+  .featured-down-C .featured-card {
+    grid-row: span 2;
+  }
+}
+
 .fixture-rows {
   list-style: none;
   margin: 4px 0 0;

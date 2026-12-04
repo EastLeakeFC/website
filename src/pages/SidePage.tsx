@@ -35,6 +35,8 @@ function SideView({ sectionId, sideSlug }: { sectionId: SectionId; sideSlug: str
         : null,
     pathname,
   );
+  // With the feed down there is no side to show: the section page still works.
+  if (status === 'down') return <Navigate to={teamPath(sectionId)} replace />;
   if (onlySide && side && !side.fixturesHidden) return <Navigate to={teamPath(sectionId)} replace />;
   if (missing) return <NotFoundPage />;
   if (!side) return null;

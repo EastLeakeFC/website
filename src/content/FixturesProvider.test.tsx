@@ -41,6 +41,15 @@ describe('fixtures provider with an injected source', () => {
     expect(await screen.findByText('ready:cached')).toBeInTheDocument();
   });
 
+  it('reports the feed as down when a load fails with nothing to fall back on', async () => {
+    render(
+      <FixturesProvider source={stub('test', async () => Promise.reject(new Error('down')))}>
+        <Probe />
+      </FixturesProvider>,
+    );
+    expect(await screen.findByText('down:')).toBeInTheDocument();
+  });
+
   it('does not show another source’s card after a switch', async () => {
     localStorage.setItem(FEED_CACHE_KEY, JSON.stringify({ source: 'touchline', fixtures: CARD }));
     render(
@@ -48,7 +57,7 @@ describe('fixtures provider with an injected source', () => {
         <Probe />
       </FixturesProvider>,
     );
-    expect(await screen.findByText('ready:')).toBeInTheDocument();
+    expect(await screen.findByText('down:')).toBeInTheDocument();
   });
 
   it('ignores a load that finishes after the page has gone, and aborts it', async () => {

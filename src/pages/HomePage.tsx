@@ -1,7 +1,7 @@
 import { useFixtures } from '../content/FixturesProvider';
 import { featuredTeams, formatMatchDate, inLastDays, latestResults, scoreLine, shortTeam, tie, type FeaturedTeam, type Fixture } from '../content/fixtures';
 import { Link } from 'react-router-dom';
-import { COPY, fill, HUNDRED_CLUB, LINKS, sectionById, sidePath, STAGE_LIST, type SectionId } from '../content/site';
+import { COPY, fill, HUNDRED_CLUB, LINKS, SECTIONS, sectionById, sidePath, STAGE_LIST, teamPath, type SectionId } from '../content/site';
 import { Crest } from '../components/Crest';
 import { FixtureRows } from '../components/FixtureRows';
 import { SectionDoors } from '../components/SectionDoors';
@@ -61,6 +61,47 @@ function FeaturedTeams({ teams }: { teams: readonly FeaturedTeam[] }) {
   );
 }
 
+const DOWN_VARIANT = 'A' as 'A' | 'B' | 'C';
+
+/**
+ * The featured teams while the feed is down: no fixture lines, and each card
+ * links to its section page, which works without the feed. A side page would not.
+ */
+function FeaturedTeamsDown() {
+  const copy = COPY.home.featured;
+  const teams = SECTIONS.filter((section) => section.lead && section.leadTeam).sort(
+    (a, b) => Number(b.poster) - Number(a.poster),
+  );
+  return (
+    <>
+      {DOWN_VARIANT === 'C' ? <p className="featured-down-note">{copy.down}</p> : null}
+      <ul className={`featured-next featured-teams featured-down featured-down-${DOWN_VARIANT}`}>
+        {teams.map((section) => {
+          const name = shortTeam(section.leadTeam!);
+          return (
+            <li key={section.id}>
+              <article className="featured-card" aria-labelledby={`featured-${section.id}`}>
+                {DOWN_VARIANT === 'B' && section.crest ? (
+                  <span className="featured-crest">
+                    <Crest crest={section.crest} variant="door" />
+                  </span>
+                ) : null}
+                <h3 className="door-kicker featured-name" id={`featured-${section.id}`}>
+                  {name}
+                </h3>
+                {DOWN_VARIANT === 'B' ? <p className="featured-meta featured-about">{section.about}</p> : null}
+                <Link className="featured-more" to={teamPath(section.id)}>
+                  {fill(copy.more, { team: name })} <span aria-hidden="true">→</span>
+                </Link>
+              </article>
+            </li>
+          );
+        })}
+      </ul>
+    </>
+  );
+}
+
 export function HomePage() {
   const { status, fixtures } = useFixtures();
   const now = new Date();
@@ -91,7 +132,15 @@ export function HomePage() {
         <SectionDoors />
       </section>
 
-      {featured.length > 0 ? (
+      {status === 'down' ? (
+        <section className="wrap result-section" aria-labelledby="featured-title">
+          <h2 className="block-title" id="featured-title">
+            {COPY.home.featured.title}
+          </h2>
+          <p className="lede">{COPY.home.featured.lede}</p>
+          <FeaturedTeamsDown />
+        </section>
+      ) : featured.length > 0 ? (
         <section className="wrap result-section" aria-labelledby="featured-title">
           <h2 className="block-title" id="featured-title">
             {COPY.home.featured.title}
