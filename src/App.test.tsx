@@ -720,6 +720,7 @@ describe('public site', () => {
       ['/club/documents', 'Documents'],
       ['/club/welfare', 'Welfare and safeguarding'],
       ['/club/fees', 'Fees and registration'],
+      ['/club/100-club', '100 Club'],
       ['/club/privacy', 'Privacy'],
     ];
     for (const [path, title] of pages) {
@@ -733,11 +734,25 @@ describe('public site', () => {
         '/club/documents',
         '/club/welfare',
         '/club/fees',
+        '/club/100-club',
       ]);
       const current = within(sub).queryByRole('link', { current: 'page' });
       expect(current?.getAttribute('href') ?? null, path).toBe(path === '/club/privacy' ? null : path);
       // Club stays lit in the main nav on every page under it.
       expect(within(screen.getByRole('navigation', { name: 'Primary' })).getByRole('link', { name: 'Club' })).toHaveClass('active');
+      unmount();
+    }
+  });
+
+  // `.prose` caps width at 40rem. On the page column itself it shrinks and
+  // centres the whole page, so it belongs on an inner block, as on Welfare.
+  it('gives every club page the full page column, with prose only inside it', async () => {
+    for (const path of ['/club', '/club/find-a-team', '/club/committee', '/club/documents', '/club/welfare', '/club/fees', '/club/100-club', '/club/privacy']) {
+      const { unmount } = renderAt(path);
+      const heading = await screen.findByRole('heading', { level: 1 });
+      expect(heading.closest('.wrap'), path).not.toBeNull();
+      expect(heading.closest('.prose'), path).toBeNull();
+      expect(document.querySelector('.wrap.prose'), path).toBeNull();
       unmount();
     }
   });
@@ -761,11 +776,37 @@ describe('public site', () => {
       '/club/documents',
       '/club/welfare',
       '/club/fees',
+      '/club/100-club',
       LINKS.trainingAppUrl,
     ]);
     club.unmount();
     renderAt('/');
     expect(await screen.findByRole('link', { name: /^Find a team/ })).toHaveAttribute('href', '/club/find-a-team');
+  });
+
+  it('promotes the 100 Club from the home page and the club, and sends entries to Team Fee Pay', async () => {
+    const home = renderAt('/');
+    const band = await screen.findByRole('region', { name: 'Support the club' });
+    expect(within(band).getByRole('link', { name: /100 Club/ })).toHaveAttribute('href', '/club/100-club');
+    home.unmount();
+
+    renderAt('/club/100-club');
+    expect(await screen.findByRole('heading', { level: 1, name: '100 Club' })).toBeInTheDocument();
+    expect(document.title).toBe('100 Club — East Leake FC');
+    const joins = screen.getAllByRole('link', { name: /Join the 100 Club/ });
+    expect(joins).toHaveLength(2);
+    for (const link of joins) {
+      expect(link).toHaveAttribute('href', 'https://app2.teamfeepay.com/6481/fundraisers/prize_draw_campaigns/4720');
+      expect(link).toHaveAttribute('target', '_blank');
+      expect(link).toHaveAttribute('rel', 'noopener noreferrer');
+    }
+    expect(screen.getByRole('heading', { name: 'Where the money goes' })).toBeInTheDocument();
+    expect(screen.getByText(/match recording equipment/)).toBeInTheDocument();
+    // Prizes and draw dates belong to Team Fee Pay, which runs the draw. Here they would go stale.
+    const main = screen.getByRole('main').textContent ?? '';
+    expect(main).not.toMatch(/£\s?\d/);
+    expect(main).not.toMatch(/\d{1,2}(st|nd|rd|th)? (Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)|\d{1,2}\/\d{1,2}\/\d{2,4}/);
+    expect(document.querySelector('form')).toBeNull();
   });
 
   it('names no league on a section page with several sides', async () => {

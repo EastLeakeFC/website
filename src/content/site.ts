@@ -9,6 +9,7 @@ import sectionsJson from './sections.json';
 import trainingJson from './training.json';
 import subsJson from './subs.json';
 import welfareJson from './welfare.json';
+import hundredClubJson from './hundredClub.json';
 import findATeamJson from './findATeam.json';
 import stagesJson from './stages.json';
 
@@ -152,6 +153,12 @@ export const WELFARE = {
   documents: (welfareJson.documents satisfies readonly WelfareLink[]) as readonly WelfareLink[],
   guidance: welfareJson.guidance satisfies readonly WelfareLink[],
 };
+
+/**
+ * The 100 Club page. Kept general on purpose: prizes, draw dates, entry options,
+ * terms and licensing are on the Team Fee Pay campaign (`joinUrl`), which runs the draw.
+ */
+export const HUNDRED_CLUB = hundredClubJson;
 
 /**
  * A stage from the club's core values. stages.json is the one place its name,

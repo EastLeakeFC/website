@@ -76,7 +76,7 @@ an explicit reason, not a quiet addition.
   not disallow `pages.dev`; those hostnames stay `noindex`.
 - Club pages live under `/club`: an overview (one card per page), then
   `/club/find-a-team`, `/club/committee`, `/club/documents`,
-  `/club/welfare`, `/club/fees` and `/club/privacy`. Each has the club
+  `/club/welfare`, `/club/fees`, `/club/100-club` and `/club/privacy`. Each has the club
   sub-nav (the same bar as the `/teams` section switch, `src/components/SubNav.tsx`),
   and Club stays lit in the main nav. The main nav is Home, Find us, Club and
   Contact. Find a team is signposted from the homepage band, not the nav.
@@ -135,6 +135,15 @@ an explicit reason, not a quiet addition.
   stays, reached through the Robins, Seniors and Find a team. The stage
   names, ages and "who plays" lines come from `src/content/stages.json`,
   the same file Find a team reads. Find a team is in the main nav.
+- `/club/100-club` promotes the club's 100 Club prize draw, and a "Support
+  the club" band below "Looking for a team?" on the home page links to it.
+  The page stays general: what the 100 Club is, where the money goes, and a
+  "Join the 100 Club" link out to the Team Fee Pay campaign (`joinUrl` in
+  `src/content/hundredClub.json`). Prizes, draw dates, entry options (monthly
+  or one-off, one or two numbers), eligibility, terms and the gambling licence
+  are all Team Fee Pay's, so none of them are written here, and a test fails
+  if a £ amount or a date appears. No entry form on this site. All the page's
+  words are in `hundredClub.json`.
 - `/club/welfare` is public information only: the Welfare Officer (read from
   `committee` by role), the Play Safe expectations, the FA guidance and, once
   uploaded, the club's own policies. Safeguarding records, DBS checks and

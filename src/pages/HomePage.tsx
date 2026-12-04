@@ -1,7 +1,7 @@
 import { useFixtures } from '../content/FixturesProvider';
 import { featuredTeams, formatMatchDate, inLastDays, latestResults, scoreLine, shortTeam, tie, type FeaturedTeam, type Fixture } from '../content/fixtures';
 import { Link } from 'react-router-dom';
-import { COPY, fill, LINKS, sectionById, sidePath, STAGE_LIST, type SectionId } from '../content/site';
+import { COPY, fill, HUNDRED_CLUB, LINKS, sectionById, sidePath, STAGE_LIST, type SectionId } from '../content/site';
 import { Crest } from '../components/Crest';
 import { FixtureRows } from '../components/FixtureRows';
 import { SectionDoors } from '../components/SectionDoors';
@@ -125,6 +125,20 @@ export function HomePage() {
               </li>
             ))}
           </ul>
+        </div>
+      </section>
+
+      <section className="wrap find-band-section" aria-labelledby="hundred-club-title">
+        <div className="find-band">
+          <div className="find-band-head">
+            <div>
+              <h2 id="hundred-club-title">{HUNDRED_CLUB.homeTitle}</h2>
+              <p>{HUNDRED_CLUB.homeLede}</p>
+            </div>
+            <Link className="find-band-button" to={LINKS.routes.hundredClub}>
+              {HUNDRED_CLUB.homeButton} <span aria-hidden="true">→</span>
+            </Link>
+          </div>
         </div>
       </section>
 
