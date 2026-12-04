@@ -61,8 +61,6 @@ function FeaturedTeams({ teams }: { teams: readonly FeaturedTeam[] }) {
   );
 }
 
-const DOWN_VARIANT = 'A' as 'A' | 'B' | 'C';
-
 /**
  * The featured teams while the feed is down: no fixture lines, and each card
  * links to its section page, which works without the feed. A side page would not.
@@ -73,32 +71,23 @@ function FeaturedTeamsDown() {
     (a, b) => Number(b.poster) - Number(a.poster),
   );
   return (
-    <>
-      {DOWN_VARIANT === 'C' ? <p className="featured-down-note">{copy.down}</p> : null}
-      <ul className={`featured-next featured-teams featured-down featured-down-${DOWN_VARIANT}`}>
-        {teams.map((section) => {
-          const name = shortTeam(section.leadTeam!);
-          return (
-            <li key={section.id}>
-              <article className="featured-card" aria-labelledby={`featured-${section.id}`}>
-                {DOWN_VARIANT === 'B' && section.crest ? (
-                  <span className="featured-crest">
-                    <Crest crest={section.crest} variant="door" />
-                  </span>
-                ) : null}
-                <h3 className="door-kicker featured-name" id={`featured-${section.id}`}>
-                  {name}
-                </h3>
-                {DOWN_VARIANT === 'B' ? <p className="featured-meta featured-about">{section.about}</p> : null}
-                <Link className="featured-more" to={teamPath(section.id)}>
-                  {fill(copy.more, { team: name })} <span aria-hidden="true">→</span>
-                </Link>
-              </article>
-            </li>
-          );
-        })}
-      </ul>
-    </>
+    <ul className="featured-next featured-teams featured-down">
+      {teams.map((section) => {
+        const name = shortTeam(section.leadTeam!);
+        return (
+          <li key={section.id}>
+            <article className="featured-card" aria-labelledby={`featured-${section.id}`}>
+              <h3 className="door-kicker featured-name" id={`featured-${section.id}`}>
+                {name}
+              </h3>
+              <Link className="featured-more" to={teamPath(section.id)}>
+                {fill(copy.more, { team: name })} <span aria-hidden="true">→</span>
+              </Link>
+            </article>
+          </li>
+        );
+      })}
+    </ul>
   );
 }
 

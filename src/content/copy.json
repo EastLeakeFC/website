@@ -66,8 +66,7 @@
       "last": "Last result",
       "none": "No game listed.",
       "noResult": "No result yet.",
-      "more": "{team} page",
-      "down": "Fixtures and results can’t be loaded right now."
+      "more": "{team} page"
     }
   },
   "teams": {
