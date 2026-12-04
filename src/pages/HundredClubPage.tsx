@@ -18,7 +18,7 @@ function JoinButton() {
  */
 export function HundredClubPage() {
   return (
-    <div className="wrap page">
+    <div className="wrap page page-wide">
       <h1>{HUNDRED_CLUB.title}</h1>
       <p className="lede">{HUNDRED_CLUB.lede}</p>
       <JoinButton />

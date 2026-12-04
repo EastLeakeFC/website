@@ -2069,3 +2069,18 @@ button.miss-home {
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+/*
+ * A page whose words run the full column (100 Club, Fees) instead of wrapping
+ * at the reading width that .lede and .prose otherwise set.
+ */
+.page-wide .lede,
+.page-wide .prose {
+  max-width: none;
+}
+
+/* The subs tables and their buttons: a readable width, centred in the column. */
+.page-wide .subs-block {
+  max-width: 40rem;
+  margin-inline: auto;
+}
