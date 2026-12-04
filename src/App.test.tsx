@@ -181,6 +181,33 @@ describe('public site', () => {
     expect(screen.getByRole('link', { name: /^Youth & Inters Bantams/ })).toBeInTheDocument();
   });
 
+  it('keeps the featured teams, without fixtures, when the feed is down and nothing is saved', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('down');
+      }),
+    );
+    renderAt('/');
+    const featured = await screen.findByRole('region', { name: 'Featured teams' });
+    expect(within(featured).getByRole('link', { name: /Robins page/ })).toHaveAttribute('href', '/teams/robins');
+    expect(within(featured).getByRole('link', { name: /Ladies page/ })).toHaveAttribute('href', '/teams/ladies');
+    expect(within(featured).queryByText('Last result')).not.toBeInTheDocument();
+    expect(within(featured).queryByText('Next game')).not.toBeInTheDocument();
+    expect(screen.queryByRole('heading', { name: 'Last 7 days' })).not.toBeInTheDocument();
+  });
+
+  it('sends a side page to its section page when the feed is down', async () => {
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => {
+        throw new Error('down');
+      }),
+    );
+    renderAt('/teams/robins/east-leake-robins');
+    expect(await screen.findByRole('heading', { level: 1, name: 'East Leake Robins' })).toBeInTheDocument();
+  });
+
   it('shows the crest while the feed is still coming', () => {
     vi.stubGlobal(
       'fetch',

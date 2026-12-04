@@ -2,7 +2,8 @@ import { createContext, useContext, useEffect, useState, type ReactNode } from '
 import type { Fixture } from './fixtures';
 import { fixturesSource, type FixturesSource } from './fixturesSource';
 
-export type FeedStatus = 'loading' | 'ready';
+/** `down`: the feed failed and this browser has no earlier card to fall back on. */
+export type FeedStatus = 'loading' | 'ready' | 'down';
 
 interface FeedState {
   status: FeedStatus;
@@ -62,10 +63,10 @@ export function FixturesProvider({
     let cancelled = false;
     let timer = 0;
 
-    const reveal = (fixtures: readonly Fixture[]) => {
+    const reveal = (fixtures: readonly Fixture[], status: FeedStatus = 'ready') => {
       const wait = feedRevealDelay(started, Date.now());
       const show = () => {
-        if (!cancelled) setState({ status: 'ready', fixtures });
+        if (!cancelled) setState({ status, fixtures });
       };
       if (wait === 0) {
         show();
@@ -94,7 +95,8 @@ export function FixturesProvider({
       })
       .catch(() => {
         if (cancelled) return;
-        reveal(cached ?? []);
+        if (cached) reveal(cached);
+        else reveal([], 'down');
       });
 
     return () => {

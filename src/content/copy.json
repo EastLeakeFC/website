@@ -47,8 +47,16 @@
     "findLede": "Girls’, boys’ and mixed football from U6 to adults. Tell us an age and we’ll show you where to start.",
     "findButton": "Find a team",
     "sectionCards": [
-      { "sectionId": "bantams", "kicker": "Youth & Inters", "line": "U6 to U15." },
-      { "sectionId": "robins", "kicker": "Inters & Seniors", "line": "U16 to U18 and seniors." }
+      {
+        "sectionId": "bantams",
+        "kicker": "Youth & Inters",
+        "line": "U6 to U15."
+      },
+      {
+        "sectionId": "robins",
+        "kicker": "Inters & Seniors",
+        "line": "U16 to U18 and seniors."
+      }
     ],
     "latest": "Last 7 days",
     "featured": {
@@ -74,7 +82,15 @@
     "nothingYet": "No game listed.",
     "noUpcoming": "No game listed.",
     "trainingOnly": "Training only.",
-    "weekdays": ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
+    "weekdays": [
+      "Sunday",
+      "Monday",
+      "Tuesday",
+      "Wednesday",
+      "Thursday",
+      "Friday",
+      "Saturday"
+    ],
     "noSides": "No teams listed yet.",
     "nextLine": "Next · {date} · {time} · {where}",
     "lastLine": "Last · {where} · {score} against {opponent}",
@@ -111,12 +127,36 @@
     "sectionsTitle": "Sections",
     "contact": "Contact the club",
     "cards": [
-      { "to": "findTeam", "title": "Find a team", "line": "Pick an age and see the teams, from U6 to the senior sides." },
-      { "to": "committee", "title": "Committee", "line": "Who runs the club, and how to reach them." },
-      { "to": "documents", "title": "Documents", "line": "The matchday sheet, privacy notice and other club papers." },
-      { "to": "welfare", "title": "Welfare and safeguarding", "line": "The Welfare Officer, and how the club keeps players safe." },
-      { "to": "join", "title": "Fees and registration", "line": "This season’s subs, and where to pay." },
-      { "to": "hundredClub", "title": "100 Club", "line": "A monthly prize draw that raises money for every team." }
+      {
+        "to": "findTeam",
+        "title": "Find a team",
+        "line": "Pick an age and see the teams, from U6 to the senior sides."
+      },
+      {
+        "to": "committee",
+        "title": "Committee",
+        "line": "Who runs the club, and how to reach them."
+      },
+      {
+        "to": "documents",
+        "title": "Documents",
+        "line": "The matchday sheet, privacy notice and other club papers."
+      },
+      {
+        "to": "welfare",
+        "title": "Welfare and safeguarding",
+        "line": "The Welfare Officer, and how the club keeps players safe."
+      },
+      {
+        "to": "join",
+        "title": "Fees and registration",
+        "line": "This season’s subs, and where to pay."
+      },
+      {
+        "to": "hundredClub",
+        "title": "100 Club",
+        "line": "A monthly prize draw that raises money for every team."
+      }
     ],
     "committeeTitle": "Committee",
     "committeeEmpty": "Names aren’t on this page yet.",
@@ -157,11 +197,26 @@
     "failed": "That didn’t send. Email {email} instead.",
     "privacy": "What happens to this is on the privacy page.",
     "topics": [
-      { "id": "general", "label": "General" },
-      { "id": "bantams", "label": "Bantams" },
-      { "id": "ladies", "label": "Ladies" },
-      { "id": "robins", "label": "Robins" },
-      { "id": "fees", "label": "Fees and registration" }
+      {
+        "id": "general",
+        "label": "General"
+      },
+      {
+        "id": "bantams",
+        "label": "Bantams"
+      },
+      {
+        "id": "ladies",
+        "label": "Ladies"
+      },
+      {
+        "id": "robins",
+        "label": "Robins"
+      },
+      {
+        "id": "fees",
+        "label": "Fees and registration"
+      }
     ]
   },
   "privacy": {
@@ -209,12 +264,36 @@
     "back": "Back home",
     "code": "404",
     "calls": [
-      { "mark": "pitch", "stat": "Pitch not found", "line": "No page at that address." },
-      { "mark": "ball", "stat": "Striker not found", "line": "Nobody in the box." },
-      { "mark": "pass", "stat": "Wrong pass", "line": "That link didn’t connect." },
-      { "mark": "flag", "stat": "Offside", "line": "You’ve gone too far." },
-      { "mark": "shield", "stat": "Clean sheet not found", "line": "No defence for that address." },
-      { "mark": "wide", "stat": "Shot wide", "line": "None of them on target." }
+      {
+        "mark": "pitch",
+        "stat": "Pitch not found",
+        "line": "No page at that address."
+      },
+      {
+        "mark": "ball",
+        "stat": "Striker not found",
+        "line": "Nobody in the box."
+      },
+      {
+        "mark": "pass",
+        "stat": "Wrong pass",
+        "line": "That link didn’t connect."
+      },
+      {
+        "mark": "flag",
+        "stat": "Offside",
+        "line": "You’ve gone too far."
+      },
+      {
+        "mark": "shield",
+        "stat": "Clean sheet not found",
+        "line": "No defence for that address."
+      },
+      {
+        "mark": "wide",
+        "stat": "Shot wide",
+        "line": "None of them on target."
+      }
     ]
   },
   "fault": {
@@ -224,10 +303,26 @@
     "retry": "Try again",
     "code": "Error",
     "calls": [
-      { "mark": "x", "stat": "Goal denied", "line": "That one was ruled out." },
-      { "mark": "whistle", "stat": "VAR check", "line": "The decision didn’t stand." },
-      { "mark": "flag", "stat": "Pulled up", "line": "The page didn’t finish." },
-      { "mark": "card", "stat": "Red card", "line": "Play stopped. Kick off again." }
+      {
+        "mark": "x",
+        "stat": "Goal denied",
+        "line": "That one was ruled out."
+      },
+      {
+        "mark": "whistle",
+        "stat": "VAR check",
+        "line": "The decision didn’t stand."
+      },
+      {
+        "mark": "flag",
+        "stat": "Pulled up",
+        "line": "The page didn’t finish."
+      },
+      {
+        "mark": "card",
+        "stat": "Red card",
+        "line": "Play stopped. Kick off again."
+      }
     ]
   }
 }
