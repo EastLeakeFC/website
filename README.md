@@ -189,7 +189,7 @@ and `functions/api/contact.ts` emails the club. There is no D1 and no KV.
 
 The contact function is `functions/api/contact.ts`. Pages uploads that directory with the site, which is the server-side function for this project. It only accepts a request whose address is one of our deployments (`*.eastleakefc.pages.dev`, `eastleakefc.co.uk`, or local dev) and whose `Origin` is that same host. It only sends to `info@eastleakefc.co.uk`.
 
-It logs in to the club’s Purelymail mailbox (`smtp.purelymail.com`, port 465). Cloudflare Email Sending is a paid Workers plan, and the Variables and secrets list on the project settings page is not passed into this function or the build. The login has to be set on the Pages deployment itself (`SMTP_USER`, `SMTP_PASSWORD`). Until both are there the form says it didn’t send.
+It logs in to the club’s Purelymail mailbox (`smtp.purelymail.com`, port 465). Cloudflare Email Sending is a paid Workers plan. The login is set under the Pages project's *Settings → Variables and secrets*, separately for **Production** and **Preview** (the dropdown at the top of that page): `SMTP_USER` as text, `SMTP_PASSWORD` as a secret. A deployment only sees variables that existed when it was built, so redeploy after changing them. Until both are there the form says it didn’t send.
 
 #### Spam protection
 
@@ -197,8 +197,8 @@ The form has a hidden honeypot field, and optionally Cloudflare Turnstile. Turns
 
 1. Create a Turnstile widget in the Cloudflare dashboard for `eastleakefc.co.uk` (and the `pages.dev` preview hostname if you want it there). Use the "Managed" mode.
 2. Put its **site key** (public) in `turnstileSiteKey` in `src/content/links.json`. The form then shows the check, and the privacy page gains its "Spam check" section.
-3. Put its **secret key** on the Pages deployment as `TURNSTILE_SECRET_KEY`, in the same place as the SMTP login.
+3. Put its **secret key** in *Variables and secrets* as `TURNSTILE_SECRET_KEY` (a secret), for Production and Preview, in the same place as the SMTP login.
 
 With only one of the two set, the function logs `turnstile half-configured` and the form works without the check, rather than refusing every message. The CSP already allows `challenges.cloudflare.com` in `script-src` and `frame-src` for this.
 
-Also add a rate-limiting rule on `/api/contact` under *Security → WAF → Rate limiting rules* (the free plan includes one), for example 5 requests per 10 seconds per IP. That needs no code.
+A rate-limiting rule on `/api/contact` is set on the `eastleakefc.co.uk` zone, under *Domains → eastleakefc.co.uk → Security → Security rules*. It uses the free plan's one rate-limiting rule. It covers the custom domain, not previews.

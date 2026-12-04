@@ -162,7 +162,7 @@ Nothing below is guessed in the UI.
 | # | Decision | Where it lands | Blocked on |
 | --- | --- | --- | --- |
 | 1 | Replace the current payments link with Team Fee Pay | `feesUrl` in `src/content/links.json` | Whoever sets the club up on Team Fee Pay. Until then Pay fees opens `https://clubs.touchlinehq.co.uk/east-leake-fc/payments` |
-| 2 | A club-wide email, or “section emails only” | `/contact`, and a link from Find us, the club page, fees and each section | Done: `functions/api/contact.ts` is uploaded with the site. It only accepts our own deployments and only emails `info@eastleakefc.co.uk` through the Purelymail mailbox. The settings-page variables are not passed in; `SMTP_USER` and `SMTP_PASSWORD` have to be on the Pages deployment. |
+| 2 | A club-wide email, or “section emails only” | `/contact`, and a link from Find us, the club page, fees and each section | Done: `functions/api/contact.ts` is uploaded with the site. It only accepts our own deployments and only emails `info@eastleakefc.co.uk` through the Purelymail mailbox. `SMTP_USER` and `SMTP_PASSWORD` are set under the Pages project's *Settings → Variables and secrets*, for Production and Preview. |
 | 3 | Which ground each section actually uses | `ground` on each section in `src/content/sections.json` | Done for now: Bantams, Ladies and Robins all use East Leake Playing Fields, Costock Road |
 | 4 | Full-Time table URL per section | Team pages | Section leads. League names now come from the feed |
 | 5 | Training nights worth publishing | Team pages, one line each, once someone writes them | Section leads. U6 is marked training-only, with no night |
@@ -178,28 +178,28 @@ that is actually collecting, then stop sending anyone to clubsPlatform to pay.
 
 ## Go-live checklist
 
-`main` goes live when PR #1 merges. These are the steps code can't do. Each
-one is a dashboard setting or a club decision.
+`main` goes live when PR #1 merges. This is a soft launch: the site goes up
+with what it has, and is improved once it is live.
 
-- [ ] **Cloudflare build is green** on the latest `mvp-public-site` commit, and the preview loads. A failed build on `a0b3e65` was never re-run. Read its log in the Pages dashboard if it fails again.
-- [ ] **Contact form sends.** `SMTP_USER` and `SMTP_PASSWORD` are set for Production on the Pages project, and a test message from the preview reaches `info@`.
-- [ ] **Spam protection**, recommended: a WAF rate-limiting rule on `/api/contact`, and optionally Turnstile (see the README, "Spam protection").
-- [ ] **Safeguarding.** The Welfare Officer and chair sign off the Play Safe wording (`signedOff: true` in `welfare.json`), and the safeguarding policy is uploaded to `public.eastleakefc.co.uk` and listed in `welfare.json` `documents`.
-- [ ] **Privacy notice read by the committee.** It now names the club as data controller, says why messages are kept and for how long ("while it’s needed to deal with your enquiry"), what the browser stores, people's rights and the ICO. If the club keeps contact emails for a set period, write that period into `copy.json`.
-- [ ] **Committee page.** Everyone named on `/club/committee` has agreed to their name and role being public.
-- [ ] **Links clicked through** on the preview: Pay fees, Shop, 100 Club, Coaches, WhatsApp, Facebook, the matchday sheet, Full-Time and the FA links.
+- [x] **Cloudflare build is green** on the go-live PR (#25).
+- [x] **Contact form sends.** `SMTP_USER` and `SMTP_PASSWORD` are set for Production and Preview, and a test message from the preview reached `info@`.
+- [x] **Spam protection.** A rate-limiting rule on `/api/contact` is active on the `eastleakefc.co.uk` zone. Turnstile is built in but off. See the README, "Spam protection", to switch it on.
+- [x] **Privacy notice.** Agreed: emails are kept until the enquiry is dealt with, or longer if they hold information the club may need. No fixed period, and no promise to delete. People are told they have rights, and that the club will respond to a request as the law requires.
+- [x] **Committee page.** Everyone named knows they are listed.
+- [x] **Links and phone width** checked on the preview.
+- [ ] **Safeguarding, after launch.** The Welfare Officer is on `/club/welfare` with the FA guidance. When the Welfare Officer and chair sign off the Play Safe wording, set `signedOff: true` in `welfare.json`. Once the safeguarding policy is uploaded to `public.eastleakefc.co.uk`, list it in `welfare.json` `documents`.
 
 ## Todos
 
-- [ ] Answer the open decisions above before this replaces the holding page on `main`.
+- [ ] Answer the open decisions above. The go-live checklist covers launch; the rest can follow.
 - [ ] Replace `feesUrl` with the club’s Team Fee Pay link when that is collecting. Until then it stays on the current payments page.
 - [x] Add the current subs to `src/content/subs.json`. Each line has a `group` heading (e.g. "Youth football"), `label`, `amount`, `period` and an optional `note`, and `season` names the year. They show on `/club/fees` above the payments button, and every Pay fees link opens `/club/fees` first. Update them each season. If the list is ever emptied, Pay fees goes straight to payments again.
 - [ ] Add a mailbox for any committee role that still has none, if the club wants one published. Do not add phone numbers, `admin@`, or the Purelymail address.
 - [ ] Upload welfare (and anything else) to `public.eastleakefc.co.uk`, then add it to `documents`. The Bantams matchday sheet is already linked.
 - [ ] Add each section’s Full-Time URL once decision 4 is known.
 - [x] Drop a Ladies crest in `public/images/` and point the Ladies section at it, or record that the wordmark stays.
-- [ ] Read the privacy page once before this is the live site. It now says the contact form emails `info@` and keeps nothing.
-- [ ] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop. The menu is portalled onto the page so it sits above the content.
+- [x] Read the privacy page once before this is the live site.
+- [x] Confirm Cloudflare’s preview build of this pull request, on a phone width as well as a laptop.
 - [ ] When the training app trial ends, keep `trainingAppUrl` or set it to `null`.
 - [ ] Leave clubsPlatform in place until Team Fee Pay is actually collecting, then stop sending anyone there to pay.
 
