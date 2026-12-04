@@ -79,3 +79,25 @@ describe('page meta', () => {
     expect(bytes.subarray(0, 8).toString('hex')).toBe('89504e470d0a1a0a');
   });
 });
+
+// The CSP in public/_headers is `script-src 'self'`, so an inline <script> in the
+// page template is silently blocked in production. Every page is built from this
+// template, so one check here covers them all.
+describe('page template', () => {
+  const html = readFileSync('index.html', 'utf8');
+
+  it('has no inline script for the CSP to block', () => {
+    const scripts = html.match(/<script\b[^>]*>/g) ?? [];
+    expect(scripts.length).toBeGreaterThan(0);
+    for (const tag of scripts) expect(tag, tag).toMatch(/\ssrc="/);
+  });
+
+  it('loads the theme boot file after the icons it switches', () => {
+    const boot = html.indexOf('<script src="/theme-boot.js"></script>');
+    expect(boot).toBeGreaterThan(-1);
+    expect(boot).toBeGreaterThan(html.indexOf('rel="icon"'));
+    expect(boot).toBeGreaterThan(html.indexOf('rel="apple-touch-icon"'));
+    expect(boot).toBeGreaterThan(html.indexOf('name="theme-color"'));
+    expect(readFileSync('public/theme-boot.js', 'utf8')).toContain("localStorage.setItem('eastleake-theme'");
+  });
+});
