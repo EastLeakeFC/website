@@ -675,7 +675,6 @@ a.side-card:hover {
 
 .lede {
   margin: 12px 0 0;
-  max-width: 38rem;
   color: var(--muted);
 }
 
@@ -1300,10 +1299,6 @@ a.side-card:hover {
 .subs-note {
   display: block;
   font-size: 0.9em;
-}
-
-.prose {
-  max-width: 40rem;
 }
 
 .prose p,
@@ -2034,7 +2029,6 @@ button.miss-home {
 .find-band-head p {
   margin: 0;
   color: var(--muted);
-  max-width: 38rem;
 }
 
 .find-band-button {
@@ -2074,16 +2068,27 @@ button.miss-home {
   }
 }
 
-/*
- * A page whose words run the full column (100 Club, Fees) instead of wrapping
- * at the reading width that .lede and .prose otherwise set.
- */
-.page-wide .lede,
-.page-wide .prose {
-  max-width: none;
-}
-
 /* The subs tables and their buttons keep a readable width, left-aligned with the copy. */
 .page-wide .subs-block {
   max-width: 40rem;
+}
+
+/*
+ * Copy runs the full page column on every page; nothing caps .lede or .prose.
+ * To keep those long lines tidy, paragraphs avoid leaving one word on their
+ * last line, and headings share their words evenly between lines. Browsers
+ * without text-wrap simply wrap as before.
+ */
+p,
+li,
+dd,
+blockquote {
+  text-wrap: pretty;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
 }
