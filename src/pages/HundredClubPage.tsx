@@ -1,42 +1,47 @@
 import { ExternalLink } from '../components/ExternalLink';
 import { HUNDRED_CLUB } from '../content/site';
 
-/**
- * The 100 Club, kept general: what it is and where the money goes. Prizes, draw
- * dates, entry options, terms and licensing are on Team Fee Pay, which runs the
- * draw, so nothing here goes stale when they change.
- */
-export function HundredClubPage() {
-  const join = (
+function JoinButton() {
+  return (
     <div className="fees-actions">
       <ExternalLink className="fees-link" href={HUNDRED_CLUB.joinUrl}>
         {HUNDRED_CLUB.join}
       </ExternalLink>
     </div>
   );
+}
 
+/**
+ * The 100 Club, kept general: what it is and where the money goes. Prizes, draw
+ * dates, entry options, terms and licensing are on Team Fee Pay, which runs the
+ * draw, so nothing here goes stale when they change.
+ */
+export function HundredClubPage() {
   return (
-    <div className="wrap page prose">
+    <div className="wrap page">
       <h1>{HUNDRED_CLUB.title}</h1>
       <p className="lede">{HUNDRED_CLUB.lede}</p>
-      {join}
-      <p>{HUNDRED_CLUB.entry}</p>
+      <JoinButton />
+      <p className="lede">{HUNDRED_CLUB.entry}</p>
 
       <h2 className="block-title block-follow">{HUNDRED_CLUB.moneyTitle}</h2>
-      <p>{HUNDRED_CLUB.moneyLede}</p>
-      <ul>
-        {HUNDRED_CLUB.money.map((line) => (
-          <li key={line}>{line}</li>
-        ))}
-      </ul>
+      <div className="prose">
+        <p>{HUNDRED_CLUB.moneyLede}</p>
+        <ul>
+          {HUNDRED_CLUB.money.map((line) => (
+            <li key={line}>{line}</li>
+          ))}
+        </ul>
+      </div>
 
       <h2 className="block-title block-follow">{HUNDRED_CLUB.teamTitle}</h2>
-      <p>{HUNDRED_CLUB.teamLine}</p>
-
-      <p>
-        <strong>{HUNDRED_CLUB.thanks}</strong>
-      </p>
-      {join}
+      <div className="prose">
+        <p>{HUNDRED_CLUB.teamLine}</p>
+        <p>
+          <strong>{HUNDRED_CLUB.thanks}</strong>
+        </p>
+      </div>
+      <JoinButton />
       <p className="welfare-records">{HUNDRED_CLUB.note}</p>
     </div>
   );

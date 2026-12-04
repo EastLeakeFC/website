@@ -4,21 +4,23 @@ import { COPY, FEES_URL, fill, LINKS, SUBS, subsByGroup } from '../content/site'
 
 export function JoinPage() {
   return (
-    <div className="wrap page prose">
+    <div className="wrap page">
       <h1>{COPY.join.title}</h1>
-      <p>{COPY.join.intro}</p>
-      <SubsTable />
-      <div className="fees-actions">
-        {FEES_URL ? (
-          <ExternalLink className="fees-link" href={FEES_URL}>
-            {COPY.join.continue}
-          </ExternalLink>
-        ) : (
-          <p>{COPY.join.notConnected}</p>
-        )}
-        <Link className="contact-button" to={LINKS.routes.contact}>
-          {COPY.contact.link}
-        </Link>
+      <p className="lede">{COPY.join.intro}</p>
+      <div className="prose">
+        <SubsTable />
+        <div className="fees-actions">
+          {FEES_URL ? (
+            <ExternalLink className="fees-link" href={FEES_URL}>
+              {COPY.join.continue}
+            </ExternalLink>
+          ) : (
+            <p>{COPY.join.notConnected}</p>
+          )}
+          <Link className="contact-button" to={LINKS.routes.contact}>
+            {COPY.contact.link}
+          </Link>
+        </div>
       </div>
     </div>
   );

@@ -744,6 +744,19 @@ describe('public site', () => {
     }
   });
 
+  // `.prose` caps width at 40rem. On the page column itself it shrinks and
+  // centres the whole page, so it belongs on an inner block, as on Welfare.
+  it('gives every club page the full page column, with prose only inside it', async () => {
+    for (const path of ['/club', '/club/find-a-team', '/club/committee', '/club/documents', '/club/welfare', '/club/fees', '/club/100-club', '/club/privacy']) {
+      const { unmount } = renderAt(path);
+      const heading = await screen.findByRole('heading', { level: 1 });
+      expect(heading.closest('.wrap'), path).not.toBeNull();
+      expect(heading.closest('.prose'), path).toBeNull();
+      expect(document.querySelector('.wrap.prose'), path).toBeNull();
+      unmount();
+    }
+  });
+
   it('has no old addresses: Find a team, welfare, fees and privacy live under /club only', async () => {
     for (const path of ['/find-a-team', '/pathways', '/welfare', '/join', '/privacy']) {
       const { unmount } = renderAt(path);
