@@ -2287,3 +2287,87 @@ h4 {
     display: none;
   }
 }
+
+/*
+ * Fees: the payment buttons sit on the right of a wide screen. On a phone
+ * they follow the intro, and the fees end with them again.
+ */
+.fees-layout {
+  display: grid;
+  gap: 24px;
+  margin-top: 12px;
+}
+
+.fees-intro .lede {
+  margin-top: 0;
+}
+
+.fees-card .fees-actions,
+.fees-quick .fees-actions,
+.fees-repeat .fees-actions {
+  margin: 0;
+  justify-content: flex-start;
+}
+
+.fees-repeat {
+  margin-top: 32px;
+}
+
+@media (min-width: 900px) {
+  .fees-layout {
+    column-gap: 64px;
+    row-gap: 0;
+    align-items: start;
+  }
+
+  .fees-intro { grid-area: intro; }
+  .fees-card,
+  .fees-quick { grid-area: card; }
+  .fees-body { grid-area: body; }
+
+  .fees-repeat {
+    display: none;
+  }
+
+  /* A: the card beside the intro, the fees full width below. */
+  .fees-layout-A {
+    grid-template-columns: minmax(0, 35em) minmax(0, 1fr);
+    grid-template-areas:
+      "intro card"
+      "body body";
+  }
+
+  .fees-layout-A .fees-card {
+    justify-self: end;
+    max-width: 26rem;
+  }
+
+  /* B: as the 100 Club, the card stays in view beside the fees. */
+  .fees-layout-B {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 22rem);
+    grid-template-areas:
+      "intro card"
+      "body card";
+  }
+
+  .fees-layout-B .fees-intro {
+    max-width: 35em;
+  }
+
+  .fees-layout-B .fees-card {
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+  }
+
+  /* C: no card, just the two buttons on the right of the intro. */
+  .fees-layout-C {
+    grid-template-columns: minmax(0, 35em) minmax(0, 1fr);
+    grid-template-areas:
+      "intro card"
+      "body body";
+  }
+
+  .fees-layout-C .fees-quick {
+    justify-self: end;
+  }
+}
