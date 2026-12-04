@@ -33,7 +33,7 @@ describe('fees page with subs listed', () => {
     vi.unstubAllGlobals();
   });
 
-  it('shows each section’s subs above the payments button', async () => {
+  it('shows each section’s subs, with the payment buttons beside them and again after', async () => {
     renderAt('/club/fees');
     expect(await screen.findByRole('heading', { name: 'Current subs, 2026/27' })).toBeInTheDocument();
     // Each group is a list of fee cards, named by its heading.
@@ -43,12 +43,15 @@ describe('fees page with subs listed', () => {
     expect(within(bantams).getByText('Sample')).toBeInTheDocument();
     expect(screen.getByRole('list', { name: 'Robins' })).toBeInTheDocument();
     expect(screen.queryByRole('list', { name: 'Ladies' })).not.toBeInTheDocument();
-    if (FEES_URL) {
-      expect(screen.getByRole('link', { name: new RegExp(COPY.join.continue) })).toHaveAttribute('href', FEES_URL);
+    // Once beside the intro (on the right of a wide screen) and once after the fees, for a phone.
+    const actions = [...document.querySelectorAll<HTMLElement>('.fees-actions')];
+    expect(actions).toHaveLength(2);
+    for (const group of actions) {
+      if (FEES_URL) {
+        expect(within(group).getByRole('link', { name: new RegExp(COPY.join.continue) })).toHaveAttribute('href', FEES_URL);
+      }
+      expect(within(group).getByRole('link', { name: COPY.contact.link })).toHaveAttribute('href', '/contact');
     }
-    // Contact sits beside Open payments; the Facebook block is gone.
-    const actions = document.querySelector('.fees-actions')!;
-    expect(within(actions as HTMLElement).getByRole('link', { name: COPY.contact.link })).toHaveAttribute('href', '/contact');
     expect(screen.queryByText('Sections on Facebook')).not.toBeInTheDocument();
   });
 
