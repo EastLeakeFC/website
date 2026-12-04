@@ -7,38 +7,10 @@
     <meta name="description" content="East Leake FC — Bantams & Robins. Teams and how to find the club." />
     <link rel="canonical" href="https://eastleakefc.co.uk/" />
     <meta name="theme-color" content="#0d0d0d" />
-    <script>
-      (function () {
-        var theme = 'bantams';
-        var stored = null;
-        try { stored = localStorage.getItem('eastleake-theme'); } catch (e) {}
-        var linked = (location.search.match(/[?&]theme=([^&#]*)/i) || [])[1];
-        try { linked = linked && decodeURIComponent(linked.replace(/\+/g, ' ')).trim().toLowerCase(); } catch (e) { linked = null; }
-        var match = location.pathname.match(/^\/teams\/(bantams|ladies|robins)(\/|$)/);
-        // The Ladies are part of the Robins: an old ladies theme opens as Robins.
-        if (linked === 'ladies') linked = 'robins';
-        if (stored === 'ladies' || stored === 'light') stored = 'robins';
-        if (linked === 'bantams' || linked === 'robins') theme = linked;
-        else if (match) theme = match[1] === 'ladies' ? 'robins' : match[1];
-        else if (stored === 'robins' || stored === 'bantams') theme = stored;
-        var colors = { bantams: '#0d0d0d', robins: '#f5f5f5' };
-        var favicons = { bantams: '/favicon-bantams.png', robins: '/favicon-robins.png' };
-        document.documentElement.dataset.theme = theme;
-        var meta = document.querySelector('meta[name="theme-color"]');
-        if (meta) meta.setAttribute('content', colors[theme]);
-        var icon = document.querySelector('link[rel="icon"]');
-        if (icon) {
-          icon.type = 'image/png';
-          icon.href = favicons[theme] + '?t=' + theme;
-        }
-        var apple = document.querySelector('link[rel="apple-touch-icon"]');
-        if (apple) apple.href = favicons[theme];
-        try { localStorage.setItem('eastleake-theme', theme); } catch (e) {}
-      })();
-    </script>
-
     <link rel="icon" type="image/png" href="/favicon-bantams.png" />
     <link rel="apple-touch-icon" href="/favicon-bantams.png" />
+    <!-- Theme before first paint. A file, not inline: the CSP blocks inline scripts. -->
+    <script src="/theme-boot.js"></script>
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="East Leake FC" />

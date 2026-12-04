@@ -2,10 +2,10 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { COPY, fill, SECTIONS } from '../content/site';
 import {
+  applyTheme,
   isThemeId,
   nextTheme,
-  THEME_COLOR,
-  THEME_KEY,
+  storedTheme,
   THEME_PARAM,
   themeForLanding,
   themeFromSearch,
@@ -14,15 +14,10 @@ import {
 } from '../content/themes';
 
 function initialTheme(pathname: string, search: string): ThemeId {
+  // The boot script has normally set it already, before first paint.
   const applied = document.documentElement.dataset.theme;
   if (isThemeId(applied)) return applied;
-  let stored: string | null = null;
-  try {
-    stored = localStorage.getItem(THEME_KEY);
-  } catch {
-    stored = null;
-  }
-  return themeForLanding(pathname, stored, search);
+  return themeForLanding(pathname, storedTheme(), search);
 }
 
 /**
@@ -43,14 +38,7 @@ export function ThemeSwitch() {
   const crest = SECTIONS.find((section) => section.id === theme)?.crest;
 
   useEffect(() => {
-    document.documentElement.dataset.theme = theme;
-    const meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', THEME_COLOR[theme]);
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch {
-      // A private window can refuse storage. The switch still works for this visit.
-    }
+    applyTheme(theme);
   }, [theme]);
 
   useEffect(() => {
